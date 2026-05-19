@@ -1,26 +1,577 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Calendar,
+  Mic,
+  Users,
+  Compass,
+  Sparkles,
+  Mail,
+  Phone,
+  MessageCircle,
+  Quote,
+} from "lucide-react";
+import heroImg from "@/assets/hero.jpg";
+import estherImg from "@/assets/esther.jpg";
+import speakingImg from "@/assets/speaking.jpg";
+import coachingImg from "@/assets/coaching.jpg";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "The Esther Festus Consultancy — Leadership & Wellness" },
+      {
+        name: "description",
+        content:
+          "Helping CEOs, founders and organizations build healthy leadership cultures, improve team performance, and lead without burnout.",
+      },
+      { property: "og:title", content: "The Esther Festus Consultancy" },
+      {
+        property: "og:description",
+        content:
+          "Leadership and wellness consulting for executives, founders and organizations.",
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Nav() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
+    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2">
+          <span className="font-display text-lg tracking-tight">Esther Festus</span>
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
+            Consultancy
+          </span>
+        </a>
+        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+          <a href="#problem" className="hover:text-foreground transition">Approach</a>
+          <a href="#services" className="hover:text-foreground transition">Services</a>
+          <a href="#about" className="hover:text-foreground transition">About</a>
+          <a href="#contact" className="hover:text-foreground transition">Contact</a>
+        </nav>
+        <a
+          href="#contact"
+          className="inline-flex items-center gap-2 text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
+        >
+          Book Consultation <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative min-h-screen flex items-end overflow-hidden">
       <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+        src={heroImg}
+        alt="Executives in calm thoughtful discussion"
+        width={1920}
+        height={1080}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pb-20 pt-32 w-full">
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="h-px w-10 bg-gold" />
+            <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              Leadership · Wellness · Culture
+            </span>
+          </div>
+          <h1 className="font-display text-[2.5rem] sm:text-5xl lg:text-[4.25rem] leading-[1.05] text-foreground">
+            Great leadership is not built on pressure.
+            <span className="block italic text-foreground/80">
+              It is built on clarity, wellness, and structure.
+            </span>
+          </h1>
+          <p className="mt-8 text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            We help leaders and organizations build healthier leadership cultures that
+            improve performance, strengthen teams, and prevent burnout.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+            >
+              Book a Consultation <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 border border-foreground/30 text-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-foreground hover:text-background transition"
+            >
+              Explore Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Problem() {
+  const items = [
+    "Burnout",
+    "Poor communication",
+    "Culture misalignment",
+    "Emotional pressure",
+    "Lack of clarity in expectations",
+    "Weak team structure",
+  ];
+  return (
+    <section id="problem" className="py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">01 — The Reality</span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            Most leadership problems are not skill problems.
+          </h2>
+        </div>
+        <div className="lg:col-span-7 lg:pl-10 lg:border-l border-border">
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Most organizations struggle not because their leaders are incompetent.
+            They struggle because the weight beneath the role is rarely addressed.
+          </p>
+          <ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-5">
+            {items.map((item, i) => (
+              <li key={item} className="flex items-baseline gap-4 py-3 border-b border-border/70">
+                <span className="text-xs text-gold tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-foreground/90">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Solution() {
+  const focus = [
+    "Leadership development",
+    "Team culture transformation",
+    "Executive coaching",
+    "Organizational alignment",
+    "Leadership wellness systems",
+  ];
+  return (
+    <section className="relative py-28 lg:py-36 bg-primary text-primary-foreground">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-3xl">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
+            02 — The Approach
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            A healthier way to lead and grow organizations.
+          </h2>
+          <p className="mt-8 text-lg text-primary-foreground/70 leading-relaxed">
+            The Esther Festus Consultancy helps leaders build systems that improve
+            both performance and wellbeing — so growth is sustainable, and culture is
+            something people actually want to belong to.
+          </p>
+        </div>
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-primary-foreground/10">
+          {focus.map((f) => (
+            <div
+              key={f}
+              className="bg-primary p-8 hover:bg-primary-foreground/5 transition group"
+            >
+              <Sparkles className="h-5 w-5 text-gold mb-6 opacity-80" />
+              <h3 className="font-display text-xl leading-snug">{f}</h3>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  const services = [
+    {
+      title: "Executive Coaching",
+      desc: "For leaders who want clarity, confidence, and emotional stability.",
+      icon: Compass,
+    },
+    {
+      title: "Leadership Workshops",
+      desc: "For organizations building strong leadership culture.",
+      icon: Users,
+    },
+    {
+      title: "Team Development Programs",
+      desc: "For improving collaboration and performance.",
+      icon: Users,
+    },
+    {
+      title: "Leadership Retreats",
+      desc: "For deep transformation and alignment.",
+      icon: Sparkles,
+    },
+    {
+      title: "Speaking Engagements",
+      desc: "For conferences, churches, and corporate events.",
+      icon: Mic,
+    },
+  ];
+  return (
+    <section id="services" className="py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="flex items-end justify-between flex-wrap gap-6 mb-16">
+          <div className="max-w-2xl">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+              03 — Services
+            </span>
+            <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+              Engagements built around the leader and the system around them.
+            </h2>
+          </div>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+          {services.map((s) => {
+            const Icon = s.icon;
+            return (
+              <article
+                key={s.title}
+                className="bg-background p-10 group hover:bg-secondary/60 transition"
+              >
+                <Icon className="h-6 w-6 text-gold mb-8" strokeWidth={1.25} />
+                <h3 className="font-display text-2xl mb-3">{s.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
+                <a
+                  href="#contact"
+                  className="mt-8 inline-flex items-center gap-2 text-sm text-foreground opacity-0 group-hover:opacity-100 transition"
+                >
+                  Inquire <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </article>
+            );
+          })}
+          <div className="bg-secondary/40 p-10 flex flex-col justify-between">
+            <p className="font-display text-2xl leading-snug">
+              "If leadership is heavy, it may be time for a different approach."
+            </p>
+            <a
+              href="#contact"
+              className="mt-8 inline-flex items-center gap-2 text-sm text-foreground"
+            >
+              Start a conversation <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="py-28 lg:py-36 bg-secondary/40">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="lg:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <img
+              src={estherImg}
+              alt="Esther Festus, leadership and wellness consultant"
+              width={1024}
+              height={1280}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background/80 to-transparent">
+              <p className="font-display text-lg">Esther Festus</p>
+              <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mt-1">
+                Founder & Lead Consultant
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            04 — About
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            Leadership begins with the leader.
+          </h2>
+          <div className="mt-8 space-y-6 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              Esther Festus is a leadership and wellness consultant committed to helping
+              leaders grow from a place of clarity, emotional strength, and
+              sustainability — not pressure and burnout.
+            </p>
+            <p>
+              Her work sits at the intersection of executive performance and human
+              wholeness, equipping CEOs, founders, and organizations with the
+              structure, language, and inner steadiness required to lead well over time.
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg">
+            {[
+              { k: "12+", v: "Years guiding leaders" },
+              { k: "40+", v: "Organizations served" },
+              { k: "100%", v: "Confidential engagements" },
+            ].map((s) => (
+              <div key={s.v}>
+                <p className="font-display text-3xl text-foreground">{s.k}</p>
+                <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground mt-2">
+                  {s.v}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const items = [
+    {
+      q: "Improved leadership clarity within weeks.",
+      a: "Executive Team",
+      role: "Financial Services",
+    },
+    {
+      q: "Better team communication and stronger alignment across departments.",
+      a: "HR Director",
+      role: "Growth-stage Company",
+    },
+    {
+      q: "Reduced burnout and a measurably healthier performance culture.",
+      a: "Founder",
+      role: "Faith-based Organization",
+    },
+  ];
+  return (
+    <section className="py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl mb-16">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            05 — Impact
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            Outcomes leaders quietly describe.
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-px bg-border">
+          {items.map((t) => (
+            <figure key={t.q} className="bg-background p-10">
+              <Quote className="h-6 w-6 text-gold mb-6" strokeWidth={1.25} />
+              <blockquote className="font-display text-2xl leading-snug">
+                {t.q}
+              </blockquote>
+              <figcaption className="mt-8 pt-6 border-t border-border text-sm">
+                <span className="text-foreground">{t.a}</span>
+                <span className="block text-muted-foreground text-xs uppercase tracking-[0.2em] mt-1">
+                  {t.role}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-16 grid md:grid-cols-2 gap-px bg-border">
+          <img
+            src={speakingImg}
+            alt="Esther speaking at a leadership conference"
+            width={1280}
+            height={896}
+            loading="lazy"
+            className="w-full h-72 object-cover"
+          />
+          <img
+            src={coachingImg}
+            alt="One-on-one executive coaching session"
+            width={1280}
+            height={896}
+            loading="lazy"
+            className="w-full h-72 object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="py-28 lg:py-36 bg-primary text-primary-foreground">
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
+        <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
+          06 — Next Step
+        </span>
+        <h2 className="font-display text-4xl lg:text-6xl mt-6 leading-[1.05]">
+          If leadership is heavy, it may be time for a different approach.
+        </h2>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 bg-gold text-primary px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+          >
+            <Calendar className="h-4 w-4" /> Book a Consultation
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
+          >
+            <Mic className="h-4 w-4" /> Invite Esther to Speak
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
+          >
+            <Users className="h-4 w-4" /> Request a Workshop
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false);
+  return (
+    <section id="contact" className="py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+        <div className="lg:col-span-5">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            07 — Contact
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            Begin a quiet conversation.
+          </h2>
+          <p className="mt-6 text-muted-foreground leading-relaxed">
+            Share a few details about your organization or the season you are leading
+            through. Every enquiry is read personally and answered within two business
+            days.
+          </p>
+          <div className="mt-10 space-y-5 text-sm">
+            <a href="mailto:hello@estherfestus.com" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+              <Mail className="h-4 w-4 text-gold" /> hello@estherfestus.com
+            </a>
+            <a href="tel:+10000000000" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+              <Phone className="h-4 w-4 text-gold" /> +1 (000) 000-0000
+            </a>
+            <a href="#" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+              <Calendar className="h-4 w-4 text-gold" /> Open booking calendar
+            </a>
+          </div>
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSent(true);
+          }}
+          className="lg:col-span-7 bg-card border border-border p-8 lg:p-10 space-y-6"
+        >
+          <div className="grid sm:grid-cols-2 gap-6">
+            <Field label="Name" name="name" required />
+            <Field label="Email" name="email" type="email" required />
+          </div>
+          <Field label="Organization" name="org" />
+          <div>
+            <label className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+              Message
+            </label>
+            <textarea
+              required
+              rows={5}
+              className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground resize-none"
+              placeholder="What are you leading through right now?"
+            />
+          </div>
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+          >
+            {sent ? "Thank you — we’ll be in touch" : "Send & Request Booking"}
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground"
       />
     </div>
   );
 }
 
-function Index() {
-  return <PlaceholderIndex />;
+function Footer() {
+  return (
+    <footer className="border-t border-border py-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-sm text-muted-foreground">
+        <div>
+          <p className="font-display text-foreground text-lg">The Esther Festus Consultancy</p>
+          <p className="text-xs mt-1">Leadership · Wellness · Organizational Culture</p>
+        </div>
+        <p className="text-xs">© {new Date().getFullYear()} The Esther Festus Consultancy. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}
+
+function WhatsApp() {
+  return (
+    <a
+      href="https://wa.me/10000000000"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat on WhatsApp"
+      className="fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-105 transition"
+    >
+      <MessageCircle className="h-5 w-5" />
+    </a>
+  );
+}
+
+function Home() {
+  return (
+    <div className="min-h-screen">
+      <Nav />
+      <main>
+        <Hero />
+        <Problem />
+        <Solution />
+        <Services />
+        <About />
+        <Testimonials />
+        <CTASection />
+        <Contact />
+      </main>
+      <Footer />
+      <WhatsApp />
+    </div>
+  );
 }
