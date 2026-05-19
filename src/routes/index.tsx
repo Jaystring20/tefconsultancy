@@ -535,6 +535,140 @@ function Field({
 }
 
 function Footer() {
+  return footerEl();
+}
+
+function LeadMagnet() {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const bullets = [
+    "Audit your own clarity, energy, and emotional bandwidth",
+    "Replace pressure with structure that scales",
+    "Build a culture people actually want to belong to",
+    "Protect leadership wellness as a strategic discipline",
+  ];
+
+  return (
+    <section id="guide" className="py-28 lg:py-36 bg-secondary/40">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="lg:col-span-6">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            Complimentary Guide
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            Leading From Wholeness.
+            <span className="block italic text-foreground/70">
+              A quiet handbook for executives.
+            </span>
+          </h2>
+          <p className="mt-6 text-muted-foreground leading-relaxed max-w-lg">
+            A five-part guide drawn from years of coaching CEOs and founders —
+            practical frameworks for sustainable performance, healthier teams, and
+            leadership that does not cost you your wellbeing.
+          </p>
+          <ul className="mt-8 space-y-3 max-w-lg">
+            {bullets.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-sm text-foreground/90">
+                <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" strokeWidth={1.75} />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-6">
+          <div className="bg-background border border-border p-8 lg:p-10 relative">
+            <div className="flex items-center gap-3 mb-6">
+              <BookOpen className="h-5 w-5 text-gold" strokeWidth={1.5} />
+              <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                Free PDF · 6 pages
+              </span>
+            </div>
+
+            {submitted ? (
+              <div className="py-6">
+                <h3 className="font-display text-2xl mb-3">Your guide is ready.</h3>
+                <p className="text-muted-foreground mb-8">
+                  We have also sent a copy to {email}. Read it slowly — it is meant to
+                  be returned to.
+                </p>
+                <a
+                  href="/leadership-wellness-guide.pdf"
+                  download
+                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Download the Guide</span>
+                </a>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!email.trim()) return;
+                  setSubmitted(true);
+                  if (typeof window !== "undefined") {
+                    const link = document.createElement("a");
+                    link.href = "/leadership-wellness-guide.pdf";
+                    link.download = "leadership-wellness-guide.pdf";
+                    link.click();
+                  }
+                }}
+                className="space-y-5"
+              >
+                <h3 className="font-display text-2xl leading-snug">
+                  Receive the guide.
+                </h3>
+                <div>
+                  <label htmlFor="lm-name" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                    Name
+                  </label>
+                  <input
+                    id="lm-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value.slice(0, 100))}
+                    maxLength={100}
+                    className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="lm-email" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                    Email
+                  </label>
+                  <input
+                    id="lm-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value.slice(0, 255))}
+                    maxLength={255}
+                    placeholder="you@company.com"
+                    className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground placeholder:text-muted-foreground/60"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Send Me the Guide</span>
+                </button>
+                <p className="text-xs text-muted-foreground pt-2">
+                  One email. No follow-up sequences. Unsubscribe any time.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function footerEl() {
   return (
     <footer className="border-t border-border py-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-sm text-muted-foreground">
