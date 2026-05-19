@@ -11,6 +11,9 @@ import {
   Phone,
   MessageCircle,
   Quote,
+  Download,
+  BookOpen,
+  Check,
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import estherImg from "@/assets/esther.jpg";
@@ -455,13 +458,16 @@ function Contact() {
           </p>
           <div className="mt-10 space-y-5 text-sm">
             <a href="mailto:hello@estherfestus.com" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
-              <Mail className="h-4 w-4 text-gold" /> hello@estherfestus.com
+              <Mail className="h-4 w-4 text-gold" />
+              <span>hello@estherfestus.com</span>
             </a>
             <a href="tel:+10000000000" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
-              <Phone className="h-4 w-4 text-gold" /> +1 (000) 000-0000
+              <Phone className="h-4 w-4 text-gold" />
+              <span>+1 (000) 000-0000</span>
             </a>
             <a href="#" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
-              <Calendar className="h-4 w-4 text-gold" /> Open booking calendar
+              <Calendar className="h-4 w-4 text-gold" />
+              <span>Open booking calendar</span>
             </a>
           </div>
         </div>
@@ -568,6 +574,7 @@ function Home() {
         <About />
         <Testimonials />
         <CTASection />
+        <LeadMagnet />
         <Contact />
       </main>
       <Footer />
