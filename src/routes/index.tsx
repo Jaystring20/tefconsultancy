@@ -549,6 +549,10 @@ function Footer() {
 }
 
 function WhatsApp() {
+  return whatsappEl();
+}
+
+function whatsappEl() {
   return (
     <a
       href="https://wa.me/10000000000"
