@@ -16,7 +16,7 @@ import {
   Check,
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
-import estherImg from "@/assets/esther.jpg";
+import estherImg from "@/assets/esther.png";
 import speakingImg from "@/assets/speaking.jpg";
 import coachingImg from "@/assets/coaching.jpg";
 import logoImg from "@/assets/logo.png";
@@ -93,7 +93,7 @@ function Hero() {
           <div className="flex items-center gap-3 mb-8">
             <span className="h-px w-10 bg-gold" />
             <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-              Leadership · Wellness · Culture
+              Leadership · Wellness · Impact
             </span>
           </div>
           <h1 className="font-display text-[2.5rem] sm:text-5xl lg:text-[4.25rem] leading-[1.05] text-foreground">
@@ -267,7 +267,7 @@ function Services() {
             );
           })}
           <div className="bg-secondary/40 p-10 flex flex-col justify-between">
-            <p className="font-display text-2xl leading-snug">
+            <p className="font-display leading-snug text-xl">
               "If leadership is heavy, it may be time for a different approach."
             </p>
             <a
