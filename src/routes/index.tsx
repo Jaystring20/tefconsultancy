@@ -67,6 +67,7 @@ function Nav() {
         </nav>
         <a
           href="#contact"
+          onClick={() => trackEvent("consultation_click", { source: "nav" })}
           className="inline-flex items-center gap-2 text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
         >
           Book Consultation <ArrowRight className="h-3.5 w-3.5" />
