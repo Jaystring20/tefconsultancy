@@ -32,7 +32,7 @@ export async function trackEvent(
   try {
     await supabase.from("form_events").insert({
       event_type,
-      metadata,
+      metadata: metadata as never,
       session_id: getSessionId(),
       referrer: document.referrer.slice(0, 512) || null,
     });
