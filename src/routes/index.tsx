@@ -483,7 +483,7 @@ function Contact() {
               <Calendar className="h-4 w-4 text-gold" />
               <span>Open booking calendar</span>
             </a>
-            <a href="https://instagram.com/theestherfestus" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+            <a href="https://instagram.com/theestherfestus" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("instagram_click")} className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
               <svg className="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -496,6 +496,7 @@ function Contact() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            trackEvent("contact_submit");
             setSent(true);
           }}
           className="lg:col-span-7 bg-card border border-border p-8 lg:p-10 space-y-6"
