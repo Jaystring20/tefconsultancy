@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import {
   ArrowRight,
   Calendar,
@@ -425,18 +426,21 @@ function CTASection() {
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <a
             href="#contact"
+            onClick={() => trackEvent("consultation_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 bg-gold text-primary px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
           >
             <Calendar className="h-4 w-4" /> Book a Consultation
           </a>
           <a
             href="#contact"
+            onClick={() => trackEvent("speaking_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
           >
             <Mic className="h-4 w-4" /> Invite Esther to Speak
           </a>
           <a
             href="#contact"
+            onClick={() => trackEvent("workshop_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
           >
             <Users className="h-4 w-4" /> Request a Workshop
