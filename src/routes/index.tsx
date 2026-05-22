@@ -110,6 +110,7 @@ function Hero() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a
               href="#contact"
+              onClick={() => trackEvent("consultation_click", { source: "hero" })}
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
             >
               Book a Consultation <ArrowRight className="h-4 w-4" />
