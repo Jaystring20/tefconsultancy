@@ -19,6 +19,7 @@ import heroImg from "@/assets/hero.jpg";
 import estherImg from "@/assets/esther.jpg";
 import speakingImg from "@/assets/speaking.jpg";
 import coachingImg from "@/assets/coaching.jpg";
+import logoImg from "@/assets/logo.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,6 +46,13 @@ function Nav() {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2">
+          <img
+            src={logoImg}
+            alt="The Esther Festus Consultancy logo"
+            width={36}
+            height={36}
+            className="h-9 w-9 object-contain"
+          />
           <span className="font-display text-lg tracking-tight">&nbsp;The Esther Festus</span>
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
             Consultancy
