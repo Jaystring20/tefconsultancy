@@ -45,7 +45,7 @@ function Nav() {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2">
-          <span className="font-display text-lg tracking-tight">Esther Festus</span>
+          <span className="font-display text-lg tracking-tight">&nbsp;The Esther Festus</span>
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
             Consultancy
           </span>
