@@ -558,6 +558,7 @@ function LeadMagnet() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
 
   const bullets = [
     "Audit your own clarity, energy, and emotional bandwidth",
@@ -623,7 +624,7 @@ function LeadMagnet() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (!email.trim()) return;
+                  if (!email.trim() || !consent) return;
                   setSubmitted(true);
                   if (typeof window !== "undefined") {
                     const link = document.createElement("a");
@@ -665,14 +666,30 @@ function LeadMagnet() {
                     className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground placeholder:text-muted-foreground/60"
                   />
                 </div>
+                <label className="flex items-start gap-3 pt-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-primary"
+                  />
+                  <span className="text-xs text-muted-foreground leading-relaxed">
+                    I agree to receive this guide and understand my data will be handled according to the privacy notice below.
+                  </span>
+                </label>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+                  disabled={!consent}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Download className="h-4 w-4" />
                   <span>Send Me the Guide</span>
                 </button>
-                <p className="text-xs text-muted-foreground pt-2">
+                <p className="text-xs text-muted-foreground/70 pt-1 leading-relaxed">
+                  Your information is kept confidential. We collect only your name and email to deliver the guide. You may unsubscribe at any time. We do not share your data with third parties.
+                </p>
+                <p className="text-xs text-muted-foreground pt-1">
                   One email. No follow-up sequences. Unsubscribe any time.
                 </p>
               </form>
