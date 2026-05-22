@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import {
   ArrowRight,
   Calendar,
@@ -66,6 +67,7 @@ function Nav() {
         </nav>
         <a
           href="#contact"
+          onClick={() => trackEvent("consultation_click", { source: "nav" })}
           className="inline-flex items-center gap-2 text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
         >
           Book Consultation <ArrowRight className="h-3.5 w-3.5" />
@@ -109,6 +111,7 @@ function Hero() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a
               href="#contact"
+              onClick={() => trackEvent("consultation_click", { source: "hero" })}
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
             >
               Book a Consultation <ArrowRight className="h-4 w-4" />
@@ -425,18 +428,21 @@ function CTASection() {
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <a
             href="#contact"
+            onClick={() => trackEvent("consultation_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 bg-gold text-primary px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
           >
             <Calendar className="h-4 w-4" /> Book a Consultation
           </a>
           <a
             href="#contact"
+            onClick={() => trackEvent("speaking_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
           >
             <Mic className="h-4 w-4" /> Invite Esther to Speak
           </a>
           <a
             href="#contact"
+            onClick={() => trackEvent("workshop_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
           >
             <Users className="h-4 w-4" /> Request a Workshop
@@ -477,7 +483,7 @@ function Contact() {
               <Calendar className="h-4 w-4 text-gold" />
               <span>Open booking calendar</span>
             </a>
-            <a href="https://instagram.com/theestherfestus" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+            <a href="https://instagram.com/theestherfestus" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("instagram_click")} className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
               <svg className="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -490,6 +496,7 @@ function Contact() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            trackEvent("contact_submit");
             setSent(true);
           }}
           className="lg:col-span-7 bg-card border border-border p-8 lg:p-10 space-y-6"
@@ -560,6 +567,22 @@ function LeadMagnet() {
   const [submitted, setSubmitted] = useState(false);
   const [consent, setConsent] = useState(false);
 
+  useEffect(() => {
+    const el = document.getElementById("guide");
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          trackEvent("guide_view");
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const bullets = [
     "Audit your own clarity, energy, and emotional bandwidth",
     "Replace pressure with structure that scales",
@@ -614,6 +637,7 @@ function LeadMagnet() {
                 <a
                   href="/leadership-wellness-guide.pdf"
                   download
+                  onClick={() => trackEvent("guide_download", { source: "post_submit" })}
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
                 >
                   <Download className="h-4 w-4" />
@@ -625,6 +649,8 @@ function LeadMagnet() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!email.trim() || !consent) return;
+                  trackEvent("guide_submit");
+                  trackEvent("guide_download", { source: "auto" });
                   setSubmitted(true);
                   if (typeof window !== "undefined") {
                     const link = document.createElement("a");
