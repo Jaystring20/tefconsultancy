@@ -567,6 +567,22 @@ function LeadMagnet() {
   const [submitted, setSubmitted] = useState(false);
   const [consent, setConsent] = useState(false);
 
+  useEffect(() => {
+    const el = document.getElementById("guide");
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          trackEvent("guide_view");
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const bullets = [
     "Audit your own clarity, energy, and emotional bandwidth",
     "Replace pressure with structure that scales",
@@ -621,6 +637,7 @@ function LeadMagnet() {
                 <a
                   href="/leadership-wellness-guide.pdf"
                   download
+                  onClick={() => trackEvent("guide_download", { source: "post_submit" })}
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
                 >
                   <Download className="h-4 w-4" />
@@ -632,6 +649,8 @@ function LeadMagnet() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!email.trim() || !consent) return;
+                  trackEvent("guide_submit");
+                  trackEvent("guide_download", { source: "auto" });
                   setSubmitted(true);
                   if (typeof window !== "undefined") {
                     const link = document.createElement("a");
