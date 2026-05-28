@@ -17,7 +17,7 @@ import {
   Check,
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
-import estherImg from "@/assets/esther.png";
+import estherImg from "@/assets/esther.jpg";
 import speakingImg from "@/assets/speaking.jpg";
 import coachingImg from "@/assets/coaching.jpg";
 import logoImg from "@/assets/logo.png";
