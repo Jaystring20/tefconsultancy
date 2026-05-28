@@ -605,9 +605,9 @@ function LeadMagnet() {
             </span>
           </h2>
           <p className="mt-6 text-muted-foreground leading-relaxed max-w-lg">
-            A five-part guide drawn from years of coaching CEOs and founders —
-            practical frameworks for sustainable performance, healthier teams, and
-            leadership that does not cost you your wellbeing.
+            A five-part guide drawn from years of coaching CEOs and founders. This
+            is a practical framework for sustainable performance, healthier teams,
+            and leadership that does not cost you your wellbeing.
           </p>
           <ul className="mt-8 space-y-3 max-w-lg">
             {bullets.map((b) => (
