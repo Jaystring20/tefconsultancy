@@ -142,7 +142,7 @@ function Problem() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">01 — The Reality</span>
-          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Most leadership problems are not skill problems.
           </h2>
         </div>
@@ -182,7 +182,7 @@ function Solution() {
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
             02 — The Approach
           </span>
-          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             A healthier way to lead and grow organizations.
           </h2>
           <p className="mt-8 text-lg text-primary-foreground/70 leading-relaxed">
@@ -243,7 +243,7 @@ function Services() {
             <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
               03 — Services
             </span>
-            <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+            <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
               Engagements built around the leader and the system around them.
             </h2>
           </div>
@@ -311,7 +311,7 @@ function About() {
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
             04 — About
           </span>
-          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Leadership begins with the leader.
           </h2>
           <div className="mt-8 space-y-6 text-lg text-muted-foreground leading-relaxed">
@@ -371,8 +371,8 @@ function Testimonials() {
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
             05 — Impact
           </span>
-          <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
-            Outcomes leaders quietly describe.
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
+            Outcomes leaders confidently describe.
           </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-px bg-border">
