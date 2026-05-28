@@ -437,7 +437,7 @@ function CTASection() {
             onClick={() => trackEvent("speaking_click", { source: "cta_section" })}
             className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3.5 rounded-sm text-sm tracking-wide hover:bg-primary-foreground hover:text-primary transition"
           >
-            <Mic className="h-4 w-4" /> Invite Esther to Speak
+            <Mic className="h-4 w-4" /> Invite The Esther Festus to Speak
           </a>
           <a
             href="#contact"
