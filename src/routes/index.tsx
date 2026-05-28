@@ -329,8 +329,8 @@ function About() {
           </div>
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg">
             {[
-              { k: "12+", v: "Years guiding leaders" },
-              { k: "40+", v: "Organizations served" },
+              { k: "5+", v: "Years guiding leaders" },
+              { k: "13+", v: "Organizations served" },
               { k: "100%", v: "Confidential engagements" },
             ].map((s) => (
               <div key={s.v}>
