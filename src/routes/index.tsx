@@ -363,6 +363,21 @@ function Testimonials() {
       a: "Hotel Operations Supervisor",
       role: "MICHAEL OLAOLUWA",
     },
+    {
+      q: "I struggled with confidence, structure, and consistency as a young leader. Working with The Esther Festus Consultancy helped me understand leadership beyond titles. I became more disciplined, emotionally aware, and intentional in the way I lead and relate with people. Esther has a way of helping me through my issues and bring up solutions I did not know I was capable of. She is always calm, understanding and helpful with strategic solutions while guiding me through implementation.",
+      a: "Team Lead, Media & Communications",
+      role: "YOHANNA MUSA",
+    },
+    {
+      q: "As a growing church, we thought we knew how to lead effectively until Esther using her unique ability helped us combine leadership development with personal wellness and emotional intelligence. Our team became more united, more self-aware, and more committed after the workshop. It sparked conversations and changes we genuinely needed as leaders. She helped train our church leaders and guided us and now we have better relationships amongst church leadership and the congregation. The congregation celebrates the change and is impressed by the leadership sudden change.",
+      a: "Church Media Coordinator",
+      role: "JOHN IREOLUWA AJAGBE",
+    },
+    {
+      q: "The leadership workshop organized by The Esther Festus Consultancy was one of the most impactful sessions I've attended in years. It was practical, deeply reflective, and professionally delivered. Esther created an atmosphere where leaders could honestly evaluate themselves, improve communication, and learn how to lead without losing themselves in the process. Our team left with clarity, renewed motivation, and actionable strategies. The improvement was reflected in our team even months after the workshop.",
+      a: "Senior Administrative Officer",
+      role: "IKECHUKWU OBINNA",
+    },
   ];
   return (
     <section className="py-28 lg:py-36">
