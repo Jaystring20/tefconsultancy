@@ -359,9 +359,9 @@ function Testimonials() {
       role: "JANE EMMANUEL",
     },
     {
-      q: "Reduced burnout and a measurably healthier performance culture.",
-      a: "Founder",
-      role: "Faith-based Organization",
+      q: "Our hotel needed more than staff training; we needed a leadership culture shift, although we didn't know it at the time. Esther brought clarity, professionalism, and wellness-focused leadership strategies that helped our supervisors manage people more effectively without burnout. The impact was visible almost immediately. Our guests review improved and we have more returning guests than before all within 3 months.",
+      a: "Hotel Operations Supervisor",
+      role: "MICHAEL OLAOLUWA",
     },
   ];
   return (
