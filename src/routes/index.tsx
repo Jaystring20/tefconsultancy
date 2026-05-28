@@ -349,9 +349,9 @@ function About() {
 function Testimonials() {
   const items = [
     {
-      q: "Improved leadership clarity within weeks.",
-      a: "Executive Team",
-      role: "Financial Services",
+      q: "Before working with The Esther Festus Consultancy, I was constantly exhausted trying to lead my team while managing my personal responsibilities. Esther helped me build healthier leadership habits, improve communication with my staff, and become more intentional about my wellbeing. The transformation in my confidence, structure, and effectiveness has been remarkable.",
+      a: "Operations Manager, Ibadan",
+      role: "FEMI LAWAL",
     },
     {
       q: "Better team communication and stronger alignment across departments.",
