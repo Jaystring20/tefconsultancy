@@ -354,9 +354,9 @@ function Testimonials() {
       role: "FEMI LAWAL",
     },
     {
-      q: "Better team communication and stronger alignment across departments.",
-      a: "HR Director",
-      role: "Growth-stage Company",
+      q: "What stood out for me was how practical the sessions were. This was not just motivational speaking. TEF helped me identify leadership gaps affecting my business growth and team culture. Within weeks, I noticed better staff accountability, clearer communication, and improved productivity",
+      a: "Founder, Business Owner",
+      role: "JANE EMMANUEL",
     },
     {
       q: "Reduced burnout and a measurably healthier performance culture.",
