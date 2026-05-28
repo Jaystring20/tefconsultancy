@@ -76,10 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Leadership and wellness consulting for executives, founders and organizations." },
       { name: "author", content: "The Esther Festus Consultancy" },
       { property: "og:title", content: "The Esther Festus Consultancy" },
-      { property: "og:description", content: "Build healthier leadership cultures that improve performance and prevent burnout." },
+      { property: "og:description", content: "Leadership and wellness consulting for executives, founders and organizations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "The Esther Festus Consultancy" },
+      { name: "twitter:description", content: "Leadership and wellness consulting for executives, founders and organizations." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JnmqKDcHMfcXRvZPrFqitsaODF02/social-images/social-1779985169407-OrPyf.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JnmqKDcHMfcXRvZPrFqitsaODF02/social-images/social-1779985169407-OrPyf.webp" },
     ],
     links: [
       {
