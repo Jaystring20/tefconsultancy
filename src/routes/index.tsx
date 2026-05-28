@@ -379,7 +379,7 @@ function Testimonials() {
           {items.map((t) => (
             <figure key={t.q} className="bg-background p-10">
               <Quote className="h-6 w-6 text-gold mb-6" strokeWidth={1.25} />
-              <blockquote className="font-display text-2xl leading-snug">
+              <blockquote className="font-display leading-snug text-lg font-normal">
                 {t.q}
               </blockquote>
               <figcaption className="mt-8 pt-6 border-t border-border text-sm">
