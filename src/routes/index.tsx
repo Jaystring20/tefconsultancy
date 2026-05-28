@@ -471,13 +471,13 @@ function Contact() {
             days.
           </p>
           <div className="mt-10 space-y-5 text-sm">
-            <a href="mailto:hello@estherfestus.com" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+            <a href="mailto:theestherfestus@gmail.com" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
               <Mail className="h-4 w-4 text-gold" />
-              <span>hello@estherfestus.com</span>
+              <span>theestherfestus@gmail.com</span>
             </a>
-            <a href="tel:+10000000000" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
+            <a href="tel:+2347034747571" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
               <Phone className="h-4 w-4 text-gold" />
-              <span>+1 (000) 000-0000</span>
+              <span>+2347034747571</span>
             </a>
             <a href="#" className="flex items-center gap-3 text-foreground/90 hover:text-foreground">
               <Calendar className="h-4 w-4 text-gold" />
@@ -744,7 +744,7 @@ function footerEl() {
 function WhatsApp() {
   return (
     <a
-      href="https://wa.me/10000000000"
+      href="https://wa.me/2347034747571"
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
