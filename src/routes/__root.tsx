@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "Leadership and wellness consulting for executives, founders and organizations." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JnmqKDcHMfcXRvZPrFqitsaODF02/social-images/social-1779985169407-OrPyf.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JnmqKDcHMfcXRvZPrFqitsaODF02/social-images/social-1779985169407-OrPyf.webp" },
+      { name: "google-site-verification", content: "pRVCGrJI9JfrLeXgN-rIMq45Cm5pAa7x_IEBKFxhbnw" },
     ],
     links: [
       {
