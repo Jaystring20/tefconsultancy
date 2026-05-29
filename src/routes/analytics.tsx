@@ -4,7 +4,27 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/analytics")({
-  head: () => ({ meta: [{ title: "Analytics — The Esther Festus Consultancy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Analytics — The Esther Festus Consultancy" },
+      {
+        name: "description",
+        content:
+          "Private analytics dashboard for tracking form events and conversions on The Esther Festus Consultancy website.",
+      },
+      { property: "og:title", content: "Analytics — The Esther Festus Consultancy" },
+      {
+        property: "og:description",
+        content:
+          "Private analytics dashboard for tracking form events and conversions.",
+      },
+      { property: "og:url", content: "https://whole-leadership-hub.lovable.app/analytics" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://whole-leadership-hub.lovable.app/analytics" },
+    ],
+  }),
   component: AnalyticsPage,
 });
 
@@ -56,8 +76,8 @@ function AnalyticsPage() {
         <form onSubmit={handleAuth} className="w-full max-w-sm bg-card border border-border p-8 space-y-5">
           <h1 className="font-display text-2xl">Analytics access</h1>
           <p className="text-sm text-muted-foreground">Sign in to view event data.</p>
-          <input className="w-full bg-transparent border-b border-border focus:border-gold outline-none py-2" type="email" placeholder="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input className="w-full bg-transparent border-b border-border focus:border-gold outline-none py-2" type="password" placeholder="Password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input aria-label="Email" className="w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 placeholder:text-muted-foreground" type="email" placeholder="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input aria-label="Password" className="w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 placeholder:text-muted-foreground" type="password" placeholder="Password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} />
           {err && <p className="text-xs text-destructive">{err}</p>}
           <button disabled={busy} className="w-full bg-primary text-primary-foreground py-3 text-sm rounded-sm disabled:opacity-50">
             {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
