@@ -30,11 +30,58 @@ export const Route = createFileRoute("/")({
         content:
           "Helping CEOs, founders and organizations build healthy leadership cultures, improve team performance, and lead without burnout.",
       },
-      { property: "og:title", content: "The Esther Festus Consultancy" },
+      { property: "og:title", content: "The Esther Festus Consultancy — Leadership & Wellness" },
       {
         property: "og:description",
         content:
-          "Leadership and wellness consulting for executives, founders and organizations.",
+          "Helping CEOs, founders and organizations build healthy leadership cultures, improve team performance, and lead without burnout.",
+      },
+      { property: "og:url", content: "https://whole-leadership-hub.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://whole-leadership-hub.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "The Esther Festus Consultancy",
+          url: "https://whole-leadership-hub.lovable.app/",
+          logo: "https://whole-leadership-hub.lovable.app/favicon.ico",
+          description:
+            "Leadership and wellness consulting for CEOs, founders and organizations.",
+          founder: { "@type": "Person", name: "Esther Festus" },
+          sameAs: ["https://instagram.com/theestherfestus"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          serviceType: "Leadership and Wellness Consulting",
+          provider: {
+            "@type": "Organization",
+            name: "The Esther Festus Consultancy",
+            url: "https://whole-leadership-hub.lovable.app/",
+          },
+          areaServed: "Global",
+          description:
+            "Executive coaching, leadership workshops, team development programs, leadership retreats, and speaking engagements designed to build healthier leadership cultures and prevent burnout.",
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Engagements",
+            itemListElement: [
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Executive Coaching" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Leadership Workshops" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Team Development Programs" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Leadership Retreats" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Speaking Engagements" } },
+            ],
+          },
+        }),
       },
     ],
   }),
@@ -523,10 +570,12 @@ function Contact() {
           </div>
           <Field label="Organization" name="org" />
           <div>
-            <label className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+            <label htmlFor="contact-message" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
               Message
             </label>
             <textarea
+              id="contact-message"
+              name="message"
               required
               rows={5}
               className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground resize-none"
@@ -705,7 +754,7 @@ function LeadMagnet() {
                     onChange={(e) => setEmail(e.target.value.slice(0, 255))}
                     maxLength={255}
                     placeholder="you@company.com"
-                    className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground placeholder:text-muted-foreground/60"
+                    className="mt-2 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
                 <label className="flex items-start gap-3 pt-1 cursor-pointer">
