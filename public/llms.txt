@@ -1,0 +1,13 @@
+# The Esther Festus Consultancy
+
+> Leadership and wellness consulting for CEOs, founders and organizations — helping leaders build healthier cultures, improve team performance, and lead without burnout.
+
+The Esther Festus Consultancy offers executive coaching, leadership workshops, team development programs, leadership retreats, and speaking engagements. The practice sits at the intersection of executive performance and human wholeness.
+
+## Pages
+
+- [Home](/): Overview of services, approach, about Esther Festus, testimonials, and contact.
+
+## Optional
+
+- [Leadership & Wellness Guide (PDF)](/leadership-wellness-guide.pdf): Complimentary five-part handbook for executives.
