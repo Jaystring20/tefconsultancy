@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, ArrowLeft, Check, Sparkles, Star } from "lucide-react";
+import { ArrowRight, BookOpen, ArrowLeft, Check, Sparkles, Star, Quote, ShoppingBag } from "lucide-react";
 import logoImg from "@/assets/logo.png";
 
 export const Route = createFileRoute("/resources")({
@@ -49,6 +49,37 @@ const resources: Resource[] = [
       "Team & communication exercises",
       "Instant download after purchase",
     ],
+  },
+];
+
+type ResourceTestimonial = {
+  type: string;
+  quote: string;
+  name: string;
+  role: string;
+};
+
+const resourceTestimonials: ResourceTestimonial[] = [
+  {
+    type: "Workbook",
+    quote:
+      "The workbook gave me language for things I'd been feeling for years. After two weeks of using it, my team noticed I was calmer and more decisive.",
+    name: "Femi Lawal",
+    role: "Operations Manager, Ibadan",
+  },
+  {
+    type: "Book",
+    quote:
+      "Reading this felt like having a conversation with a mentor. It rewired how I think about pressure, performance and people.",
+    name: "Yohanna Musa",
+    role: "Team Lead, Media & Communications",
+  },
+  {
+    type: "Guide",
+    quote:
+      "Practical, no fluff. I used the exercises with my supervisors and within a month our guest reviews visibly improved.",
+    name: "Michael Olaoluwa",
+    role: "Hotel Operations Supervisor",
   },
 ];
 
@@ -188,6 +219,111 @@ function Resources() {
           >
             Work directly with Esther <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-border/60">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="h-px w-10 bg-gold" />
+            <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              What readers are saying
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] max-w-3xl">
+            Real words from leaders using these resources.
+          </h2>
+          <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {resourceTestimonials.map((t) => (
+              <figure
+                key={t.name}
+                className="border border-border/70 rounded-sm p-8 bg-card flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-gold">
+                    {t.type}
+                  </span>
+                  <div className="flex gap-0.5 text-gold">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-3 w-3 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <Quote className="h-5 w-5 text-gold/60 mb-4" />
+                <blockquote className="text-sm sm:text-base text-foreground/90 leading-relaxed flex-1">
+                  {t.quote}
+                </blockquote>
+                <figcaption className="mt-8 pt-6 border-t border-border/60">
+                  <p className="font-display text-base">{t.name}</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground mt-1">
+                    {t.role}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border/60 bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24">
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3 mb-8">
+                <span className="h-px w-10 bg-gold" />
+                <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                  Selar Reviews
+                </span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl leading-[1.1]">
+                Verified ratings from Selar customers.
+              </h2>
+              <p className="mt-6 text-muted-foreground leading-relaxed">
+                Bought a resource? Your review helps other leaders find what
+                they need. Ratings and reviews left on Selar will appear here.
+              </p>
+              <a
+                href="https://selar.com/5819d69352"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
+              >
+                <ShoppingBag className="h-4 w-4" /> Leave a review on Selar
+              </a>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="border border-dashed border-border/70 rounded-sm p-10 bg-background text-center">
+                <div className="flex justify-center gap-1 mb-6 text-gold/40">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-5 w-5 fill-current" />
+                  ))}
+                </div>
+                <p className="font-display text-2xl leading-snug">
+                  Be the first to leave a Selar review.
+                </p>
+                <p className="mt-4 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                  Reviews and star ratings from verified Selar buyers will be
+                  featured in this space as they come in.
+                </p>
+                <div className="mt-10 grid sm:grid-cols-3 gap-4">
+                  {Array.from({ length: 3 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="border border-border/60 rounded-sm p-5 text-left bg-card/40"
+                    >
+                      <div className="flex gap-0.5 text-gold/30 mb-3">
+                        {Array.from({ length: 5 }).map((_, j) => (
+                          <Star key={j} className="h-3 w-3 fill-current" />
+                        ))}
+                      </div>
+                      <div className="h-2 w-3/4 bg-muted rounded-sm mb-2" />
+                      <div className="h-2 w-1/2 bg-muted rounded-sm" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
