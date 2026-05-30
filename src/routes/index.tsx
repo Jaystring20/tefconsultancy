@@ -15,6 +15,7 @@ import {
   BookOpen,
   Check,
 } from "lucide-react";
+import estherImg from "@/assets/esther.jpg";
 import heroConsultationImg from "@/assets/hero-consultation.jpg";
 const heroImg = heroConsultationImg;
 import speakingImg from "@/assets/speaking.jpg";
