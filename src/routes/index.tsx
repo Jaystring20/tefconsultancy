@@ -15,8 +15,8 @@ import {
   BookOpen,
   Check,
 } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
 import estherImg from "@/assets/esther.jpg";
+const heroImg = estherImg;
 import speakingImg from "@/assets/speaking.jpg";
 import coachingImg from "@/assets/coaching.png";
 import logoImg from "@/assets/logo.png";
@@ -109,6 +109,7 @@ function Nav() {
           <a href="#problem" className="hover:text-foreground transition">Approach</a>
           <a href="#services" className="hover:text-foreground transition">Services</a>
           <a href="#about" className="hover:text-foreground transition">About</a>
+          <a href="/resources" className="hover:text-foreground transition">Resources</a>
           <a href="#contact" className="hover:text-foreground transition">Contact</a>
         </nav>
         <a
@@ -128,10 +129,10 @@ function Hero() {
     <section id="top" className="relative min-h-screen flex items-end overflow-hidden">
       <img
         src={heroImg}
-        alt="Executives in calm thoughtful discussion"
+        alt="Esther Festus in consultation"
         width={1920}
         height={1080}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-top"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/20" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
