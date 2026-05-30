@@ -283,6 +283,12 @@ function Services() {
       desc: "For conferences, churches, and corporate events.",
       icon: Mic,
     },
+    {
+      title: "Leadership Resources",
+      desc: "Workbooks and books to help you lead with clarity — anywhere, anytime.",
+      icon: BookOpen,
+      href: "/resources",
+    },
   ];
   return (
     <section id="services" className="py-28 lg:py-36">
@@ -300,6 +306,8 @@ function Services() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
           {services.map((s) => {
             const Icon = s.icon;
+            const linkHref = (s as { href?: string }).href ?? "#contact";
+            const linkLabel = (s as { href?: string }).href ? "Browse resources" : "Inquire";
             return (
               <article
                 key={s.title}
@@ -309,10 +317,10 @@ function Services() {
                 <h3 className="font-display text-2xl mb-3">{s.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
                 <a
-                  href="#contact"
+                  href={linkHref}
                   className="mt-8 inline-flex items-center gap-2 text-sm text-foreground opacity-0 group-hover:opacity-100 transition"
                 >
-                  Inquire <ArrowRight className="h-3.5 w-3.5" />
+                  {linkLabel} <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </article>
             );
