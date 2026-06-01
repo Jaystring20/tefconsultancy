@@ -285,7 +285,7 @@ function Services() {
     },
     {
       title: "Leadership Resources",
-      desc: "Workbooks and books to help you lead with clarity — anywhere, anytime.",
+      desc: "Workbooks and books to help you lead with clarity anywhere, anytime.",
       icon: BookOpen,
       href: "/resources",
     },
