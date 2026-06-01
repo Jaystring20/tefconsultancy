@@ -18,7 +18,7 @@ import {
 import estherImg from "@/assets/esther.jpg";
 import heroConsultationImg from "@/assets/hero-consultation.jpg";
 const heroImg = heroConsultationImg;
-import speakingImg from "@/assets/speaking-mic.jpg";
+import speakingImg from "@/assets/speaking-new.png";
 import coachingImg from "@/assets/coaching.png";
 import logoImg from "@/assets/logo.png";
 
@@ -236,7 +236,7 @@ function Solution() {
           </h2>
           <p className="mt-8 text-lg text-primary-foreground/70 leading-relaxed">
             The Esther Festus Consultancy helps leaders build systems that improve
-            both performance and wellbeing so growth is sustainable, and culture is
+            both performance and wellbeing — so growth is sustainable, and culture is
             something people actually want to belong to.
           </p>
         </div>
@@ -285,7 +285,7 @@ function Services() {
     },
     {
       title: "Leadership Resources",
-      desc: "Workbooks and books to help you lead with clarity anywhere, anytime.",
+      desc: "Workbooks and books to help you lead with clarity — anywhere, anytime.",
       icon: BookOpen,
       href: "/resources",
     },
@@ -808,7 +808,7 @@ function footerEl() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-sm text-muted-foreground">
         <div>
           <p className="font-display text-foreground text-lg">The Esther Festus Consultancy</p>
-          <p className="text-xs mt-1">Leadership · Wellness · Impact</p>
+          <p className="text-xs mt-1">Leadership · Wellness · Organizational Culture</p>
         </div>
         <p className="text-xs">© {new Date().getFullYear()} The Esther Festus Consultancy. All rights reserved.</p>
       </div>
