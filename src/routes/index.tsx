@@ -236,7 +236,7 @@ function Solution() {
           </h2>
           <p className="mt-8 text-lg text-primary-foreground/70 leading-relaxed">
             The Esther Festus Consultancy helps leaders build systems that improve
-            both performance and wellbeing — so growth is sustainable, and culture is
+            both performance and wellbeing so growth is sustainable, and culture is
             something people actually want to belong to.
           </p>
         </div>
