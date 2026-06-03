@@ -133,7 +133,7 @@ function Hero() {
         alt="Esther Festus in consultation"
         width={1920}
         height={1080}
-        className="absolute inset-0 h-full w-full object-cover object-top"
+        className="absolute inset-0 h-full w-full object-cover object-[20%_30%] lg:object-top"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/20" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
