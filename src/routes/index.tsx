@@ -136,7 +136,8 @@ function Hero() {
         className="absolute inset-0 h-full w-full object-cover object-[20%_30%] lg:object-top"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/20" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
+      <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-background/60 via-background/20 to-transparent pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pb-20 pt-32 w-full">
         <div className="max-w-3xl">
