@@ -881,7 +881,7 @@ function footerEl() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-sm text-muted-foreground">
         <div>
           <p className="font-display text-foreground text-lg">The Esther Festus Consultancy</p>
-          <p className="text-xs mt-1">Leadership · Wellness · Organizational Culture</p>
+          <p className="text-xs mt-1">Leadership · Wellness · Impact</p>
         </div>
         <p className="text-xs">© {new Date().getFullYear()} The Esther Festus Consultancy. All rights reserved.</p>
       </div>
