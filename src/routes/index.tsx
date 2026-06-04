@@ -311,7 +311,7 @@ function Solution() {
           </h2>
           <p className="mt-8 text-lg text-primary-foreground/70 leading-relaxed">
             The Esther Festus Consultancy helps leaders build systems that improve
-            both performance and wellbeing — so growth is sustainable, and culture is
+            both performance and wellbeing so growth is sustainable, and culture is
             something people actually want to belong to.
           </p>
         </div>
@@ -360,7 +360,7 @@ function Services() {
     },
     {
       title: "Leadership Resources",
-      desc: "Workbooks and books to help you lead with clarity — anywhere, anytime.",
+      desc: "Workbooks and books to help you lead with clarity anywhere, anytime.",
       icon: BookOpen,
       href: "/resources",
     },
@@ -450,7 +450,7 @@ function About() {
             <p>
               Esther Festus is a leadership and wellness consultant committed to helping
               leaders grow from a place of clarity, emotional strength, and
-              sustainability — not pressure and burnout.
+              sustainability not pressure and burnout.
             </p>
             <p>
               Her work sits at the intersection of executive performance and human
