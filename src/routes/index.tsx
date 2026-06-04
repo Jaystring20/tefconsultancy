@@ -125,6 +125,79 @@ function Nav() {
   );
 }
 
+function HeroLeadForm() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), source: "hero", interests: ["consultation", "workshop"] }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitted(true);
+        trackEvent("lead_capture", { source: "hero" });
+      } else {
+        setError(data.error || "Something went wrong.");
+      }
+    } catch {
+      setError("Unable to submit. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="mt-8 p-4 border border-gold/40 rounded-sm bg-gold/5">
+        <p className="text-sm text-foreground">
+          <span className="font-medium">Thank you.</span> You will receive updates on consultations and workshops.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-8">
+      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">
+        Get consultation & workshop updates
+      </p>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value.slice(0, 255))}
+          maxLength={255}
+          placeholder="you@company.com"
+          className="flex-1 min-w-0 bg-transparent border-b border-border focus:border-gold outline-none py-2.5 text-foreground placeholder:text-muted-foreground text-sm"
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+        >
+          {loading ? "Saving..." : "Stay Updated"}
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
+      {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
+      <p className="mt-2 text-[11px] text-muted-foreground/60 leading-relaxed">
+        One email when it matters. No sequences. Unsubscribe any time.
+      </p>
+    </form>
+  );
+}
+
 function Hero() {
   return (
     <section id="top" className="relative min-h-screen flex items-end overflow-hidden">
@@ -172,6 +245,7 @@ function Hero() {
               Explore Services
             </a>
           </div>
+          <HeroLeadForm />
         </div>
       </div>
     </section>
