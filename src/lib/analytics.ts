@@ -8,7 +8,8 @@ export type EventType =
   | "workshop_click"
   | "speaking_click"
   | "contact_submit"
-  | "instagram_click";
+  | "instagram_click"
+  | "lead_capture";
 
 function getSessionId(): string {
   if (typeof window === "undefined") return "";
