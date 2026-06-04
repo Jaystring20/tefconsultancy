@@ -17,10 +17,18 @@ export const Route = createFileRoute("/resources")({
         content:
           "Workbooks, books and guided resources from Esther Festus to help leaders build clarity, wellness and stronger teams.",
       },
-      { property: "og:url", content: "https://whole-leadership-hub.lovable.app/resources" },
+      { property: "og:url", content: "https://tefconsultancy.lovable.app/resources" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Leadership Resources — The Esther Festus Consultancy" },
+      {
+        name: "twitter:description",
+        content:
+          "Workbooks, books and guided resources from Esther Festus to help leaders build clarity, wellness and stronger teams.",
+      },
     ],
     links: [
-      { rel: "canonical", href: "https://whole-leadership-hub.lovable.app/resources" },
+      { rel: "canonical", href: "https://tefconsultancy.lovable.app/resources" },
     ],
   }),
   component: Resources,

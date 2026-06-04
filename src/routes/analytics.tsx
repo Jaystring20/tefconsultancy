@@ -18,11 +18,11 @@ export const Route = createFileRoute("/analytics")({
         content:
           "Private analytics dashboard for tracking form events and conversions.",
       },
-      { property: "og:url", content: "https://whole-leadership-hub.lovable.app/analytics" },
+      { property: "og:url", content: "https://tefconsultancy.lovable.app/analytics" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
-      { rel: "canonical", href: "https://whole-leadership-hub.lovable.app/analytics" },
+      { rel: "canonical", href: "https://tefconsultancy.lovable.app/analytics" },
     ],
   }),
   component: AnalyticsPage,
