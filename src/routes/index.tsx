@@ -447,10 +447,8 @@ function About() {
             Leadership begins with the leader.
           </h2>
           <div className="mt-8 space-y-6 text-lg text-muted-foreground leading-relaxed">
-            <p>
-              Esther Festus is a leadership and wellness consultant committed to helping
-              leaders grow from a place of clarity, emotional strength, and
-              sustainability not pressure and burnout.
+            <p className="text-gold font-medium tracking-wide">
+              Leadership · Wellness · Impact
             </p>
             <p>
               Her work sits at the intersection of executive performance and human
