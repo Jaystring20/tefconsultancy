@@ -94,10 +94,17 @@ function renderMarkdown(md: string): string {
   const lines = md.split("\n");
   const out: string[] = [];
   let para: string[] = [];
+  let list: string[] = [];
   const flushPara = () => {
     if (para.length) {
       out.push(`<p>${inline(para.join(" "))}</p>`);
       para = [];
+    }
+  };
+  const flushList = () => {
+    if (list.length) {
+      out.push(`<ul>${list.join("")}</ul>`);
+      list = [];
     }
   };
 
@@ -105,28 +112,27 @@ function renderMarkdown(md: string): string {
     const line = raw.trimEnd();
     if (!line.trim()) {
       flushPara();
+      flushList();
       continue;
     }
     if (line.startsWith("## ")) {
       flushPara();
+      flushList();
       out.push(`<h2>${inline(line.slice(3))}</h2>`);
     } else if (line.startsWith("# ")) {
       flushPara();
+      flushList();
       out.push(`<h2>${inline(line.slice(2))}</h2>`);
     } else if (/^[-*]\s+/.test(line)) {
       flushPara();
-      const items: string[] = [];
-      let i = lines.indexOf(raw);
-      // simple grouping: gather contiguous list items via lookahead string match
-      items.push(`<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`);
-      // mark consumed by replacing — simpler: just emit single-item lists per line; CSS-friendly
-      out.push(`<ul>${items.join("")}</ul>`);
-      void i;
+      list.push(`<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`);
     } else {
+      flushList();
       para.push(line);
     }
   }
   flushPara();
+  flushList();
   return out.join("\n");
 }
 
