@@ -118,6 +118,7 @@ function Nav() {
           <a href="#problem" className="hover:text-foreground transition">Approach</a>
           <a href="#services" className="hover:text-foreground transition">Services</a>
           <a href="#about" className="hover:text-foreground transition">About</a>
+          <a href="/blog" className="hover:text-foreground transition">Journal</a>
           <a href="/resources" className="hover:text-foreground transition">Resources</a>
           <a href="#contact" className="hover:text-foreground transition">Contact</a>
         </nav>
