@@ -913,6 +913,84 @@ function WhatsApp() {
   );
 }
 
+function GroundedEducator() {
+  const pillars = [
+    {
+      icon: Users,
+      t: "Leadership Skills",
+      d: "Practical classroom and team leadership training that helps teachers lead with confidence beyond the blackboard.",
+    },
+    {
+      icon: Sparkles,
+      t: "Wellness Support",
+      d: "Emotional strength and burnout-prevention tools, because teachers who are well raise students who thrive.",
+    },
+    {
+      icon: BookOpen,
+      t: "Gifts & Souvenirs",
+      d: "Thoughtful gifts and souvenirs that remind every teacher they are seen, valued, and celebrated.",
+    },
+  ];
+  return (
+    <section id="grounded-educator" className="py-28 lg:py-36 bg-secondary/40">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="lg:col-span-7 order-2 lg:order-1">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            06 — Social Impact
+          </span>
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
+            The Grounded Educator Initiative.
+          </h2>
+          <div className="mt-8 space-y-6 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              Our social project dedicated to the teachers who shape the
+              future. The Grounded Educator Initiative appreciates, equips,
+              and celebrates public school educators — helping them lead from
+              wholeness, not exhaustion.
+            </p>
+            <p>
+              Held three to four times a year with the backing of the{" "}
+              <span className="text-foreground font-medium">
+                Ministry of Education, Oyo State
+              </span>
+              , each edition combines leadership training, wellness support,
+              and gifts and souvenirs that make every teacher feel seen.
+            </p>
+          </div>
+          <div className="mt-10 grid sm:grid-cols-3 gap-8">
+            {pillars.map((p) => (
+              <div key={p.t}>
+                <p.icon className="h-5 w-5 text-gold" />
+                <p className="font-display text-lg mt-3">{p.t}</p>
+                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                  {p.d}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="lg:col-span-5 order-1 lg:order-2">
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <img
+              src={teacherImg}
+              alt="A public school teacher smiling in her classroom"
+              width={1024}
+              height={1024}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background/80 to-transparent">
+              <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                3–4 editions a year · Oyo State
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <div className="min-h-screen">
@@ -924,6 +1002,7 @@ function Home() {
         <Services />
         <About />
         <Testimonials />
+        <GroundedEducator />
         <CTASection />
         <LeadMagnet />
         <Contact />
