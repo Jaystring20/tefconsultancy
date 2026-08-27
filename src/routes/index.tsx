@@ -19,6 +19,7 @@ import estherImg from "@/assets/esther.jpg";
 import heroConsultationImg from "@/assets/hero-consultation.jpg";
 const heroImg = heroConsultationImg;
 import speakingImg from "@/assets/speaking-new.png";
+import teacherImg from "@/assets/teacher.jpg";
 import coachingImg from "@/assets/coaching.png";
 import logoImg from "@/assets/logo.png";
 
