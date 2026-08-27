@@ -9,6 +9,7 @@ export type EventType =
   | "speaking_click"
   | "contact_submit"
   | "instagram_click"
+  | "partner_click"
   | "lead_capture";
 
 function getSessionId(): string {
