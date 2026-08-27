@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { saveLead } from "@/lib/leads.functions";
 import {
   ArrowRight,
   Calendar,
@@ -986,8 +987,133 @@ function GroundedEducator() {
             </div>
           </div>
         </div>
+        <div className="lg:col-span-12 grid lg:grid-cols-2 gap-10 lg:gap-16 mt-4">
+          <div className="border border-border bg-card p-8 lg:p-10">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+              Partner With Us
+            </span>
+            <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
+              Sponsor an edition of the initiative.
+            </h3>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              We welcome partnerships from individuals and organizations.
+              Support can be financial, in products, or in refreshments for
+              the teachers — every contribution helps an educator feel seen
+              and equipped.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="https://wa.me/2347034747571?text=Hello%2C%20I%27d%20like%20to%20partner%20with%20The%20Grounded%20Educator%20Initiative."
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("partner_click")}
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition"
+              >
+                Become a Partner <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="mailto:theestherfestus@gmail.com?subject=Partnership%20with%20The%20Grounded%20Educator%20Initiative"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3 text-sm uppercase tracking-[0.15em] hover:bg-secondary transition"
+              >
+                <Mail className="h-4 w-4" /> Email Us
+              </a>
+            </div>
+          </div>
+          <VolunteerForm />
+        </div>
       </div>
     </section>
+  );
+}
+
+function VolunteerForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (status === "loading") return;
+    setStatus("loading");
+    const res = await saveLead({
+      data: {
+        name: name.trim().slice(0, 100),
+        email: email.trim().toLowerCase().slice(0, 255),
+        source: "grounded-educator",
+        interests: ["volunteer"],
+      },
+    });
+    if (res.success) {
+      trackEvent("lead_capture");
+      setStatus("done");
+    } else {
+      setStatus("error");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="border border-border bg-card p-8 lg:p-10 flex flex-col justify-center">
+        <Check className="h-8 w-8 text-gold" />
+        <h3 className="font-display text-2xl mt-4">Thank you for volunteering.</h3>
+        <p className="mt-3 text-muted-foreground leading-relaxed">
+          We have received your registration and will reach out before the
+          next edition of The Grounded Educator Initiative.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      className="border border-border bg-card p-8 lg:p-10"
+    >
+      <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+        Volunteer
+      </span>
+      <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
+        Join us at the next edition.
+      </h3>
+      <p className="mt-4 text-muted-foreground leading-relaxed">
+        Give your time and presence. Register below and we will be in touch
+        with details of upcoming editions.
+      </p>
+      <div className="mt-8 space-y-4">
+        <input
+          type="text"
+          required
+          maxLength={100}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Full name"
+          aria-label="Full name"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="email"
+          required
+          maxLength={255}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email address"
+          aria-label="Email address"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        {status === "error" && (
+          <p className="text-sm text-red-400">
+            Something went wrong. Please try again.
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
+        >
+          {status === "loading" ? "Registering..." : "Register as a Volunteer"}
+        </button>
+      </div>
+    </form>
   );
 }
 
