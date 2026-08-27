@@ -923,13 +923,13 @@ function GroundedEducator() {
     },
     {
       icon: Sparkles,
-      t: "Wellness Support",
-      d: "Emotional strength and burnout-prevention tools, because teachers who are well raise students who thrive.",
+      t: "Wellness & Health Checks",
+      d: "Free health checks, emotional strength and burnout-prevention tools — because teachers who are well raise students who thrive.",
     },
     {
       icon: BookOpen,
-      t: "Gifts & Souvenirs",
-      d: "Thoughtful gifts and souvenirs that remind every teacher they are seen, valued, and celebrated.",
+      t: "Gifts, Souvenirs & Refreshments",
+      d: "Souvenir packs with food and hygiene essentials, plus refreshments — reminders that every teacher is seen, valued, and celebrated.",
     },
   ];
   return (
@@ -950,12 +950,19 @@ function GroundedEducator() {
               wholeness, not exhaustion.
             </p>
             <p>
+              When one teacher is grounded, an entire classroom feels it.
+              When a school of teachers is grounded, a whole community rises.
+              Every edition multiplies outward — into calmer classrooms,
+              stronger families, and a healthier society.
+            </p>
+            <p>
               Held three to four times a year with the backing of the{" "}
               <span className="text-foreground font-medium">
                 Ministry of Education, Oyo State
               </span>
-              , each edition combines leadership training, wellness support,
-              and gifts and souvenirs that make every teacher feel seen.
+              , each edition combines leadership training, wellness support
+              and free health checks, gifts and souvenir packs, and
+              refreshments that make every teacher feel truly seen.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               {[
