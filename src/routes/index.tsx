@@ -445,7 +445,7 @@ function About() {
             <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background/80 to-transparent">
               <p className="font-display text-lg">Esther Festus</p>
               <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mt-1">
-                Founder & Lead Consultant
+                Managing Director
               </p>
             </div>
           </div>
@@ -957,6 +957,25 @@ function GroundedEducator() {
               , each edition combines leadership training, wellness support,
               and gifts and souvenirs that make every teacher feel seen.
             </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              {[
+                { d: "September 22, 2026", l: "Next edition" },
+                { d: "January 2027", l: "Following edition" },
+              ].map((e) => (
+                <div
+                  key={e.d}
+                  className="border border-gold/40 bg-card px-5 py-4 flex items-center gap-4"
+                >
+                  <Calendar className="h-5 w-5 text-gold" />
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                      {e.l}
+                    </p>
+                    <p className="font-display text-lg mt-1">{e.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="mt-10 grid sm:grid-cols-3 gap-8">
             {pillars.map((p) => (
