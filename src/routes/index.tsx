@@ -1189,6 +1189,7 @@ function RsvpForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [organization, setOrganization] = useState("");
   const [school, setSchool] = useState("");
   const [edition, setEdition] = useState("September 22, 2026");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -1204,7 +1205,9 @@ function RsvpForm() {
         source: "grounded-educator-rsvp",
         interests: [
           "rsvp",
+          "sponsor",
           `wa:${whatsapp.trim().slice(0, 30)}`,
+          `org:${organization.trim().slice(0, 40)}`,
           `school:${school.trim().slice(0, 40)}`,
           `edition:${edition.slice(0, 30)}`,
         ],
@@ -1222,11 +1225,11 @@ function RsvpForm() {
     return (
       <div className="border border-border bg-card p-8 lg:p-10 flex flex-col justify-center">
         <Check className="h-8 w-8 text-gold" />
-        <h3 className="font-display text-2xl mt-4">Your seat is reserved.</h3>
+        <h3 className="font-display text-2xl mt-4">Your sponsorship is reserved.</h3>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Thank you for registering for the {edition} edition. We will send
-          your confirmation and reminders by email and WhatsApp as the date
-          approaches.
+          Thank you for committing to the {edition} edition. We will confirm
+          the school details and send your reminders by email and WhatsApp as
+          the date approaches.
         </p>
       </div>
     );
@@ -1238,14 +1241,15 @@ function RsvpForm() {
       className="border border-border bg-card p-8 lg:p-10"
     >
       <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-        RSVP — Teachers
+        RSVP — Sponsors
       </span>
       <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
-        Attend the next edition.
+        Sponsor a school edition.
       </h3>
       <p className="mt-4 text-muted-foreground leading-relaxed">
-        Are you a teacher? Reserve your place and we will confirm your
-        attendance with reminders by email and WhatsApp.
+        The initiative runs school by school. RSVP as a sponsor to commit to
+        an upcoming edition, tell us which school you would like to support,
+        and we will confirm the details by email and WhatsApp.
       </p>
       <div className="mt-8 space-y-4">
         <input
@@ -1269,6 +1273,15 @@ function RsvpForm() {
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
         <input
+          type="text"
+          maxLength={40}
+          value={organization}
+          onChange={(e) => setOrganization(e.target.value)}
+          placeholder="Organization (optional)"
+          aria-label="Organization"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
           type="tel"
           required
           maxLength={20}
@@ -1280,12 +1293,11 @@ function RsvpForm() {
         />
         <input
           type="text"
-          required
           maxLength={40}
           value={school}
           onChange={(e) => setSchool(e.target.value)}
-          placeholder="School name"
-          aria-label="School name"
+          placeholder="School to sponsor (optional)"
+          aria-label="School to sponsor"
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
         <select
@@ -1308,7 +1320,7 @@ function RsvpForm() {
           disabled={status === "loading"}
           className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
         >
-          {status === "loading" ? "Reserving..." : "Reserve My Seat"}
+          {status === "loading" ? "Reserving..." : "RSVP as a Sponsor"}
         </button>
       </div>
     </form>
