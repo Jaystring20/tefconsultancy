@@ -1000,7 +1000,7 @@ function GroundedEducator() {
           <div className="relative aspect-[4/5] overflow-hidden">
             <img
               src={teacherImg}
-              alt="A public school teacher smiling in her classroom"
+              alt="A public school teacher celebrated with a certificate and gift pack while colleagues enjoy refreshments and a health check"
               width={1024}
               height={1024}
               loading="lazy"
@@ -1013,7 +1013,7 @@ function GroundedEducator() {
             </div>
           </div>
         </div>
-        <div className="lg:col-span-12 grid lg:grid-cols-2 gap-10 lg:gap-16 mt-4">
+        <div className="lg:col-span-12 grid lg:grid-cols-3 gap-10 lg:gap-12 mt-4">
           <div className="border border-border bg-card p-8 lg:p-10">
             <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
               Partner With Us
@@ -1046,6 +1046,7 @@ function GroundedEducator() {
             </div>
           </div>
           <VolunteerForm />
+          <RsvpForm />
         </div>
       </div>
     </section>
@@ -1055,6 +1056,9 @@ function GroundedEducator() {
 function VolunteerForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [skills, setSkills] = useState("");
+  const [team, setTeam] = useState("Logistics & Coordination");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   async function submit(e: React.FormEvent) {
@@ -1066,7 +1070,12 @@ function VolunteerForm() {
         name: name.trim().slice(0, 100),
         email: email.trim().toLowerCase().slice(0, 255),
         source: "grounded-educator",
-        interests: ["volunteer"],
+        interests: [
+          "volunteer",
+          `wa:${whatsapp.trim().slice(0, 30)}`,
+          `skills:${skills.trim().slice(0, 44)}`,
+          `team:${team.slice(0, 40)}`,
+        ],
       },
     });
     if (res.success) {
@@ -1126,6 +1135,39 @@ function VolunteerForm() {
           aria-label="Email address"
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
+        <input
+          type="tel"
+          required
+          maxLength={20}
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          placeholder="WhatsApp number"
+          aria-label="WhatsApp number"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="text"
+          required
+          maxLength={44}
+          value={skills}
+          onChange={(e) => setSkills(e.target.value)}
+          placeholder="Your skills (e.g. photography, nursing, logistics)"
+          aria-label="Your skills"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <select
+          required
+          value={team}
+          onChange={(e) => setTeam(e.target.value)}
+          aria-label="Preferred team"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        >
+          <option>Logistics & Coordination</option>
+          <option>Training & Facilitation</option>
+          <option>Wellness & Health Checks</option>
+          <option>Media & Storytelling</option>
+          <option>Gifts & Refreshments</option>
+        </select>
         {status === "error" && (
           <p className="text-sm text-red-400">
             Something went wrong. Please try again.
@@ -1137,6 +1179,136 @@ function VolunteerForm() {
           className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
         >
           {status === "loading" ? "Registering..." : "Register as a Volunteer"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function RsvpForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [school, setSchool] = useState("");
+  const [edition, setEdition] = useState("September 22, 2026");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (status === "loading") return;
+    setStatus("loading");
+    const res = await saveLead({
+      data: {
+        name: name.trim().slice(0, 100),
+        email: email.trim().toLowerCase().slice(0, 255),
+        source: "grounded-educator-rsvp",
+        interests: [
+          "rsvp",
+          `wa:${whatsapp.trim().slice(0, 30)}`,
+          `school:${school.trim().slice(0, 40)}`,
+          `edition:${edition.slice(0, 30)}`,
+        ],
+      },
+    });
+    if (res.success) {
+      trackEvent("lead_capture");
+      setStatus("done");
+    } else {
+      setStatus("error");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="border border-border bg-card p-8 lg:p-10 flex flex-col justify-center">
+        <Check className="h-8 w-8 text-gold" />
+        <h3 className="font-display text-2xl mt-4">Your seat is reserved.</h3>
+        <p className="mt-3 text-muted-foreground leading-relaxed">
+          Thank you for registering for the {edition} edition. We will send
+          your confirmation and reminders by email and WhatsApp as the date
+          approaches.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      className="border border-border bg-card p-8 lg:p-10"
+    >
+      <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+        RSVP — Teachers
+      </span>
+      <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
+        Attend the next edition.
+      </h3>
+      <p className="mt-4 text-muted-foreground leading-relaxed">
+        Are you a teacher? Reserve your place and we will confirm your
+        attendance with reminders by email and WhatsApp.
+      </p>
+      <div className="mt-8 space-y-4">
+        <input
+          type="text"
+          required
+          maxLength={100}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Full name"
+          aria-label="Full name"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="email"
+          required
+          maxLength={255}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email address"
+          aria-label="Email address"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="tel"
+          required
+          maxLength={20}
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          placeholder="WhatsApp number"
+          aria-label="WhatsApp number"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="text"
+          required
+          maxLength={40}
+          value={school}
+          onChange={(e) => setSchool(e.target.value)}
+          placeholder="School name"
+          aria-label="School name"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <select
+          required
+          value={edition}
+          onChange={(e) => setEdition(e.target.value)}
+          aria-label="Edition"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        >
+          <option>September 22, 2026</option>
+          <option>January 2027</option>
+        </select>
+        {status === "error" && (
+          <p className="text-sm text-red-400">
+            Something went wrong. Please try again.
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
+        >
+          {status === "loading" ? "Reserving..." : "Reserve My Seat"}
         </button>
       </div>
     </form>
