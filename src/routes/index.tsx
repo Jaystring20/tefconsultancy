@@ -1055,6 +1055,9 @@ function GroundedEducator() {
 function VolunteerForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [skills, setSkills] = useState("");
+  const [team, setTeam] = useState("Logistics & Coordination");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   async function submit(e: React.FormEvent) {
@@ -1066,7 +1069,12 @@ function VolunteerForm() {
         name: name.trim().slice(0, 100),
         email: email.trim().toLowerCase().slice(0, 255),
         source: "grounded-educator",
-        interests: ["volunteer"],
+        interests: [
+          "volunteer",
+          `wa:${whatsapp.trim().slice(0, 30)}`,
+          `skills:${skills.trim().slice(0, 44)}`,
+          `team:${team.slice(0, 40)}`,
+        ],
       },
     });
     if (res.success) {
