@@ -1013,7 +1013,7 @@ function GroundedEducator() {
             </div>
           </div>
         </div>
-        <div className="lg:col-span-12 grid lg:grid-cols-2 gap-10 lg:gap-16 mt-4">
+        <div className="lg:col-span-12 grid lg:grid-cols-3 gap-10 lg:gap-12 mt-4">
           <div className="border border-border bg-card p-8 lg:p-10">
             <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
               Partner With Us
@@ -1046,6 +1046,7 @@ function GroundedEducator() {
             </div>
           </div>
           <VolunteerForm />
+          <RsvpForm />
         </div>
       </div>
     </section>
