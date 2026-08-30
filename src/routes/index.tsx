@@ -1000,7 +1000,7 @@ function GroundedEducator() {
           <div className="relative aspect-[4/5] overflow-hidden">
             <img
               src={teacherImg}
-              alt="A public school teacher smiling in her classroom"
+              alt="A public school teacher celebrated with a certificate and gift pack while colleagues enjoy refreshments and a health check"
               width={1024}
               height={1024}
               loading="lazy"
@@ -1134,6 +1134,39 @@ function VolunteerForm() {
           aria-label="Email address"
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
+        <input
+          type="tel"
+          required
+          maxLength={20}
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          placeholder="WhatsApp number"
+          aria-label="WhatsApp number"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <input
+          type="text"
+          required
+          maxLength={44}
+          value={skills}
+          onChange={(e) => setSkills(e.target.value)}
+          placeholder="Your skills (e.g. photography, nursing, logistics)"
+          aria-label="Your skills"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        />
+        <select
+          required
+          value={team}
+          onChange={(e) => setTeam(e.target.value)}
+          aria-label="Preferred team"
+          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+        >
+          <option>Logistics & Coordination</option>
+          <option>Training & Facilitation</option>
+          <option>Wellness & Health Checks</option>
+          <option>Media & Storytelling</option>
+          <option>Gifts & Refreshments</option>
+        </select>
         {status === "error" && (
           <p className="text-sm text-red-400">
             Something went wrong. Please try again.
