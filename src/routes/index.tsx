@@ -1240,7 +1240,7 @@ function RsvpForm() {
       onSubmit={submit}
       className="border border-border bg-card p-8 lg:p-10"
     >
-<span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+      <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
         RSVP — Sponsors
       </span>
       <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
@@ -1262,7 +1262,7 @@ function RsvpForm() {
           aria-label="Full name"
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
-<input
+        <input
           type="email"
           required
           maxLength={255}
@@ -1291,7 +1291,7 @@ function RsvpForm() {
           aria-label="WhatsApp number"
           className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
         />
-<input
+        <input
           type="text"
           maxLength={40}
           value={school}
@@ -1315,7 +1315,7 @@ function RsvpForm() {
             Something went wrong. Please try again.
           </p>
         )}
-<button
+        <button
           type="submit"
           disabled={status === "loading"}
           className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
