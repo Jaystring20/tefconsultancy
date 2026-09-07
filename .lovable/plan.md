@@ -1,33 +1,38 @@
-# Sponsorship page with payments and a private status link
+# Sponsorship page with bank transfer and a private status link
 
-Turn the sponsor RSVP card into the first step of a real sponsorship flow: a sponsor chooses a school edition, gives any amount they like, pays, and gets a private link that shows their school's progress and a thank-you message.
+Turn the sponsor RSVP card into a real sponsorship flow: a sponsor picks a school edition, gives any amount they choose, can stay anonymous, pays by bank transfer, and gets a private link that shows their school's status and a thank-you message.
 
 ## What the sponsor experiences
 
-1. On the home page, the sponsor card leads to a new **Sponsor a school** page instead of just saving a name and email.
-2. On that page they enter name, email, organisation (optional), the school or edition they want to support, and the amount they choose.
-3. They pay securely on a hosted checkout page.
-4. After paying they land on a private status page reached by a unique link (no password or account). The link is also shown for them to save.
-5. The status page shows: their school and edition, the date of the session, the amount they gave, the total raised so far for that school, and the message "Thank you for giving to humanity and improving our society." Once the session happens, a short update can be added and it appears here too.
-6. Sponsors who prefer to talk first can still send an enquiry without paying.
+1. The sponsor card on the home page leads to a new **Sponsor a school** page.
+2. They fill in one short form: amount (any amount they like), school or edition, name, email, organisation (optional), and a "Give anonymously" switch.
+3. Choosing anonymous means their name is never shown anywhere public or in any report — an email is still asked for so the gift can be matched to the transfer and the private link can be sent, and it stays private.
+4. On submitting, they go straight to a payment page showing your bank account details and a unique reference code to put on the transfer. The details can be copied with one tap, and a WhatsApp button lets them send the proof of payment instantly.
+5. The same page is their private status page, reachable any time by its unique link. It shows: their reference code, amount pledged, the school and edition, the payment state (awaiting transfer / confirmed), the session date, and the message "Thank you for giving to humanity and improving our society."
+6. You confirm received transfers from a simple private admin list; the sponsor's status page flips to "Confirmed" straight away.
 
 ## What gets built
 
-- A new sponsorship page at `/sponsor` with the give-any-amount form.
-- A new private status page at `/sponsor/status/<unique code>`.
-- Home page sponsor card becomes a short invitation that links to `/sponsor`.
-- Records of each sponsorship: sponsor details, school, edition, amount, payment state (pending / paid), unique link code, and an optional update note.
-- Totals per school so the status page can show progress.
+- New sponsorship page at `/sponsor` with the give-any-amount form and anonymous option.
+- Payment + status page at `/sponsor/<unique code>` with bank details, reference code, copy buttons, WhatsApp proof-of-payment button.
+- Home page sponsor card becomes a short invitation linking to `/sponsor`.
+- A private admin view (in the existing analytics area, admin-only) listing sponsorships with a one-click "Mark as received".
+- Records of each sponsorship: name, email, organisation, anonymous flag, school, edition, amount, reference code, status, and an optional note that appears on the status page.
+
+## What I need from you
+
+Your bank account details for the transfers: account name, account number, bank, and currency (plus anything else sponsors should include).
 
 ## Technical notes
 
-- Payments: Lovable's built-in payments (Stripe) with a custom-amount checkout session created in a server function; a webhook route under `src/routes/api/public/` marks the sponsorship paid after verifying the provider signature. Built-in payments require a paid workspace plan — if the workspace is not eligible, the alternative is connecting a Stripe account with your own keys, and I will confirm this before wiring checkout.
-- Data: new `sponsorships` table (name, email, organisation, school, edition, amount_cents, currency, status, public_code, note) plus a public-safe read path. Only non-sensitive columns are exposed on the status page, keyed by the unguessable `public_code`; sponsor email is never returned to the browser.
-- The existing `leads` capture stays in place for enquiry-only sponsors.
-- SEO metadata added for `/sponsor`; the status page is set to no-index.
+- New `sponsorships` table: `id`, `public_code` (unguessable, used in the URL), `reference` (short human code), `name`, `email`, `organisation`, `is_anonymous`, `school`, `edition`, `amount`, `currency`, `status` (pending / confirmed), `note`, timestamps. RLS: no public read of the table; the status page reads through a server function that looks up by `public_code` and returns only safe fields (name suppressed when anonymous, email never returned). Admin read/update is gated by the existing `has_role(auth.uid(), 'admin')`.
+- Creation goes through a `createServerFn` with Zod validation and rate-sane limits; no client-side inserts.
+- Bank details are stored as configuration, not hardcoded secrets, so they can be changed later.
+- No card processor is involved, so no Stripe/Paddle setup or extra fees; if you later want instant card payments too, that can be added alongside.
+- SEO metadata for `/sponsor`; the status page is set to no-index.
 
 ## Not included unless you ask
 
-- Sponsor logins or dashboards.
-- Automated email or WhatsApp receipts (no sending domain is set up yet); the payment provider's own receipt still reaches the sponsor.
-- A public leaderboard of sponsors.
+- Automatic bank reconciliation (no bank API); confirmation is your one-click action.
+- Automated email receipts — no sending domain is configured yet.
+- A public list or leaderboard of sponsors.
