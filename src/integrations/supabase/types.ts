@@ -116,6 +116,60 @@ export type Database = {
         }
         Relationships: []
       }
+      sponsorships: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          edition: string
+          email: string
+          id: string
+          is_anonymous: boolean
+          name: string | null
+          note: string | null
+          organisation: string | null
+          public_code: string
+          reference: string
+          school: string | null
+          status: Database["public"]["Enums"]["sponsorship_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          edition?: string
+          email: string
+          id?: string
+          is_anonymous?: boolean
+          name?: string | null
+          note?: string | null
+          organisation?: string | null
+          public_code: string
+          reference: string
+          school?: string | null
+          status?: Database["public"]["Enums"]["sponsorship_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          edition?: string
+          email?: string
+          id?: string
+          is_anonymous?: boolean
+          name?: string | null
+          note?: string | null
+          organisation?: string | null
+          public_code?: string
+          reference?: string
+          school?: string | null
+          status?: Database["public"]["Enums"]["sponsorship_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -153,6 +207,7 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user"
       blog_category: "leadership" | "wellness" | "culture" | "growth"
+      sponsorship_status: "pending" | "confirmed" | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -282,6 +337,7 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user"],
       blog_category: ["leadership", "wellness", "culture", "growth"],
+      sponsorship_status: ["pending", "confirmed", "cancelled"],
     },
   },
 } as const
