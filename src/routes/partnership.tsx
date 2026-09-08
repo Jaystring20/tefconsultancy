@@ -91,6 +91,14 @@ const WHY_PARTNER = [
 function PartnershipPage() {
   return (
     <main>
+      <div className="container mx-auto px-6 lg:px-12 pt-8">
+        <Link
+          to="/"
+          className="text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-gold transition"
+        >
+          ← Back to home
+        </Link>
+      </div>
       {/* Hero */}
       <section className="relative py-20 lg:py-28 border-b border-border overflow-hidden">
         <div className="absolute inset-y-0 left-0 w-full lg:w-3/4 bg-gradient-to-r from-secondary via-secondary/60 to-transparent pointer-events-none" />

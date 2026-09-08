@@ -1028,15 +1028,13 @@ function GroundedEducator() {
               and equipped.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="https://wa.me/2347034747571?text=Hello%2C%20I%27d%20like%20to%20partner%20with%20The%20Grounded%20Educator%20Initiative."
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/partnership"
                 onClick={() => trackEvent("partner_click")}
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition"
               >
                 Become a Partner <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
               <a
                 href="mailto:theestherfestus@gmail.com?subject=Partnership%20with%20The%20Grounded%20Educator%20Initiative"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3 text-sm uppercase tracking-[0.15em] hover:bg-secondary transition"
