@@ -1046,7 +1046,7 @@ function GroundedEducator() {
             </div>
           </div>
           <VolunteerForm />
-          <RsvpForm />
+          <SponsorInvite />
         </div>
       </div>
     </section>
@@ -1185,145 +1185,43 @@ function VolunteerForm() {
   );
 }
 
-function RsvpForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
-  const [organization, setOrganization] = useState("");
-  const [school, setSchool] = useState("");
-  const [edition, setEdition] = useState("September 22, 2026");
-  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (status === "loading") return;
-    setStatus("loading");
-    const res = await saveLead({
-      data: {
-        name: name.trim().slice(0, 100),
-        email: email.trim().toLowerCase().slice(0, 255),
-        source: "grounded-educator-rsvp",
-        interests: [
-          "rsvp",
-          "sponsor",
-          `wa:${whatsapp.trim().slice(0, 30)}`,
-          `org:${organization.trim().slice(0, 40)}`,
-          `school:${school.trim().slice(0, 40)}`,
-          `edition:${edition.slice(0, 30)}`,
-        ],
-      },
-    });
-    if (res.success) {
-      trackEvent("lead_capture");
-      setStatus("done");
-    } else {
-      setStatus("error");
-    }
-  }
-
-  if (status === "done") {
-    return (
-      <div className="border border-border bg-card p-8 lg:p-10 flex flex-col justify-center">
-        <Check className="h-8 w-8 text-gold" />
-        <h3 className="font-display text-2xl mt-4">Your sponsorship is reserved.</h3>
-        <p className="mt-3 text-muted-foreground leading-relaxed">
-          Thank you for committing to the {edition} edition. We will confirm
-          the school details and send your reminders by email and WhatsApp as
-          the date approaches.
-        </p>
-      </div>
-    );
-  }
-
+function SponsorInvite() {
   return (
-    <form
-      onSubmit={submit}
-      className="border border-border bg-card p-8 lg:p-10"
-    >
-      <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-        RSVP — Sponsors
-      </span>
-      <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
-        Sponsor a school edition.
-      </h3>
-      <p className="mt-4 text-muted-foreground leading-relaxed">
-        The initiative runs school by school. RSVP as a sponsor to commit to
-        an upcoming edition, tell us which school you would like to support,
-        and we will confirm the details by email and WhatsApp.
-      </p>
-      <div className="mt-8 space-y-4">
-        <input
-          type="text"
-          required
-          maxLength={100}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Full name"
-          aria-label="Full name"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        />
-        <input
-          type="email"
-          required
-          maxLength={255}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address"
-          aria-label="Email address"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        />
-        <input
-          type="text"
-          maxLength={40}
-          value={organization}
-          onChange={(e) => setOrganization(e.target.value)}
-          placeholder="Organization (optional)"
-          aria-label="Organization"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        />
-        <input
-          type="tel"
-          required
-          maxLength={20}
-          value={whatsapp}
-          onChange={(e) => setWhatsapp(e.target.value)}
-          placeholder="WhatsApp number"
-          aria-label="WhatsApp number"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        />
-        <input
-          type="text"
-          maxLength={40}
-          value={school}
-          onChange={(e) => setSchool(e.target.value)}
-          placeholder="School to sponsor (optional)"
-          aria-label="School to sponsor"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        />
-        <select
-          required
-          value={edition}
-          onChange={(e) => setEdition(e.target.value)}
-          aria-label="Edition"
-          className="w-full bg-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
-        >
-          <option>September 22, 2026</option>
-          <option>January 2027</option>
-        </select>
-        {status === "error" && (
-          <p className="text-sm text-red-400">
-            Something went wrong. Please try again.
-          </p>
-        )}
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition disabled:opacity-60"
-        >
-          {status === "loading" ? "Reserving..." : "RSVP as a Sponsor"}
-        </button>
+    <div className="border border-border bg-card p-8 lg:p-10 flex flex-col justify-between">
+      <div>
+        <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+          Sponsors
+        </span>
+        <h3 className="font-display text-2xl lg:text-3xl mt-4 leading-snug">
+          Sponsor a school.
+        </h3>
+        <p className="mt-4 text-muted-foreground leading-relaxed">
+          The initiative runs school by school. Choose an edition, give any
+          amount by bank transfer — anonymously if you prefer — and follow your
+          school's status on a private page of your own.
+        </p>
+        <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+          {[
+            "Give any amount you wish",
+            "Pay by direct bank transfer",
+            "Stay anonymous if you prefer",
+            "Track your school's status privately",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-3">
+              <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
-    </form>
+      <Link
+        to="/sponsor"
+        onClick={() => trackEvent("partner_click", { kind: "sponsor_page" })}
+        className="mt-8 inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-[0.15em] hover:opacity-90 transition"
+      >
+        Sponsor a School <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
   );
 }
 
