@@ -150,7 +150,7 @@ function AnalyticsPage() {
               </table>
             </section>
 
-            <section>
+            <section className="mb-12">
               <h2 className="font-display text-xl mb-4">Event counts</h2>
               <table className="w-full text-sm">
                 <tbody>
@@ -160,6 +160,8 @@ function AnalyticsPage() {
                 </tbody>
               </table>
             </section>
+
+            <Sponsorships />
           </>
         )}
       </div>
