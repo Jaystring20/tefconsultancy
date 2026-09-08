@@ -150,7 +150,7 @@ function AnalyticsPage() {
               </table>
             </section>
 
-            <section>
+            <section className="mb-12">
               <h2 className="font-display text-xl mb-4">Event counts</h2>
               <table className="w-full text-sm">
                 <tbody>
@@ -160,9 +160,117 @@ function AnalyticsPage() {
                 </tbody>
               </table>
             </section>
+
+            <Sponsorships />
           </>
         )}
       </div>
     </main>
+  );
+}
+
+type SponsorshipRow = {
+  id: string;
+  reference: string;
+  name: string | null;
+  email: string;
+  organisation: string | null;
+  is_anonymous: boolean;
+  school: string | null;
+  edition: string;
+  amount: number;
+  currency: string;
+  status: string;
+  created_at: string;
+};
+
+function Sponsorships() {
+  const [rows, setRows] = useState<SponsorshipRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from("sponsorships")
+      .select("id, reference, name, email, organisation, is_anonymous, school, edition, amount, currency, status, created_at")
+      .order("created_at", { ascending: false })
+      .limit(500)
+      .then(({ data, error }) => {
+        if (error) setError(error.message);
+        else setRows(data as unknown as SponsorshipRow[]);
+      });
+  }, []);
+
+  async function setStatus(id: string, status: "confirmed" | "pending") {
+    setBusyId(id);
+    const { error } = await supabase.from("sponsorships").update({ status }).eq("id", id);
+    if (error) setError(error.message);
+    else setRows((prev) => (prev ?? []).map((r) => (r.id === id ? { ...r, status } : r)));
+    setBusyId(null);
+  }
+
+  const total = (rows ?? [])
+    .filter((r) => r.status === "confirmed")
+    .reduce((sum, r) => sum + Number(r.amount), 0);
+
+  return (
+    <section>
+      <div className="flex items-baseline justify-between mb-4">
+        <h2 className="font-display text-xl">Sponsorships</h2>
+        <p className="text-sm text-muted-foreground">
+          Confirmed total: <span className="text-gold tabular-nums">{total.toLocaleString()}</span>
+        </p>
+      </div>
+      {error && <p className="text-sm text-destructive mb-3">{error}</p>}
+      {!rows ? (
+        <p className="text-muted-foreground text-sm">Loading…</p>
+      ) : rows.length === 0 ? (
+        <p className="text-muted-foreground text-sm">No sponsorships yet.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border text-left text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                <th className="py-2">Reference</th>
+                <th className="py-2">Sponsor</th>
+                <th className="py-2">School / Edition</th>
+                <th className="py-2 text-right">Amount</th>
+                <th className="py-2 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id} className="border-b border-border align-top">
+                  <td className="py-3 tabular-nums">{r.reference}</td>
+                  <td className="py-3">
+                    <div>{r.is_anonymous ? "Anonymous" : r.name || "—"}</div>
+                    <div className="text-xs text-muted-foreground">{r.email}</div>
+                    {r.organisation && (
+                      <div className="text-xs text-muted-foreground">{r.organisation}</div>
+                    )}
+                  </td>
+                  <td className="py-3">
+                    <div>{r.school || "To be assigned"}</div>
+                    <div className="text-xs text-muted-foreground">{r.edition}</div>
+                  </td>
+                  <td className="py-3 text-right tabular-nums">
+                    {r.currency} {Number(r.amount).toLocaleString()}
+                  </td>
+                  <td className="py-3 text-right">
+                    <button
+                      disabled={busyId === r.id}
+                      onClick={() => setStatus(r.id, r.status === "confirmed" ? "pending" : "confirmed")}
+                      className="border border-border px-3 py-1.5 text-xs uppercase tracking-[0.15em] hover:bg-secondary transition disabled:opacity-50"
+                    >
+                      {r.status === "confirmed" ? "Confirmed" : "Mark as received"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }

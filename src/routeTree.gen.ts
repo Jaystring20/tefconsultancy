@@ -15,6 +15,7 @@ import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SponsorIndexRouteImport } from './routes/sponsor.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as SponsorCodeRouteImport } from './routes/sponsor.$code'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as BlogCategoryCategoryRouteImport } from './routes/blog.category.$category'
@@ -49,6 +50,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SponsorCodeRoute = SponsorCodeRouteImport.update({
+  id: '/sponsor/$code',
+  path: '/sponsor/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/sponsor/$code': typeof SponsorCodeRoute
   '/blog': typeof BlogIndexRoute
   '/sponsor': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/sponsor/$code'
     | '/blog/'
     | '/sponsor/'
     | '/blog/category/$category'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/sponsor/$code'
     | '/blog'
     | '/sponsor'
     | '/blog/category/$category'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/sponsor/$code'
     | '/blog/'
     | '/sponsor/'
     | '/blog/category/$category'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  SponsorCodeRoute: typeof SponsorCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
   SponsorIndexRoute: typeof SponsorIndexRoute
   BlogCategoryCategoryRoute: typeof BlogCategoryCategoryRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sponsor/$code': {
+      id: '/sponsor/$code'
+      path: '/sponsor/$code'
+      fullPath: '/sponsor/$code'
+      preLoaderRoute: typeof SponsorCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  SponsorCodeRoute: SponsorCodeRoute,
   BlogIndexRoute: BlogIndexRoute,
   SponsorIndexRoute: SponsorIndexRoute,
   BlogCategoryCategoryRoute: BlogCategoryCategoryRoute,

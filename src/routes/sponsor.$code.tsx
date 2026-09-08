@@ -36,7 +36,7 @@ export const Route = createFileRoute("/sponsor/$code")({
   notFoundComponent: () => (
     <Fallback title="Sponsorship not found." body="This link may be incorrect or expired." />
   ),
-  component: SponsorStatusPage;
+  component: SponsorStatusPage,
 });
 
 function Fallback({ title, body }: { title: string; body: string }) {
