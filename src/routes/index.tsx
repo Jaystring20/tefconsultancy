@@ -924,12 +924,12 @@ function GroundedEducator() {
     {
       icon: Sparkles,
       t: "Wellness & Health Checks",
-      d: "Free health checks, emotional strength and burnout-prevention tools — because teachers who are well raise students who thrive.",
+              Free health checks, emotional strength and burnout-prevention tools because teachers who are well, raise students who thrive.
     },
     {
       icon: BookOpen,
       t: "Gifts, Souvenirs & Refreshments",
-      d: "Souvenir packs with food and hygiene essentials, plus refreshments — reminders that every teacher is seen, valued, and celebrated.",
+      d: "Souvenir packs with food and hygiene essentials, plus refreshments reminders that every teacher is seen, valued, and celebrated.",
     },
   ];
   return (
@@ -946,13 +946,13 @@ function GroundedEducator() {
             <p>
               Our social project dedicated to the teachers who shape the
               future. The Grounded Educator Initiative appreciates, equips,
-              and celebrates public school educators — helping them lead from
-              wholeness, not exhaustion.
+               and celebrates school educators helping them lead from
+               wholeness, not exhaustion.
             </p>
             <p>
               When one teacher is grounded, an entire classroom feels it.
               When a school of teachers is grounded, a whole community rises.
-              Every edition multiplies outward — into calmer classrooms,
+               Every edition multiplies outward into calmer classrooms,
               stronger families, and a healthier society.
             </p>
             <p>
@@ -1024,7 +1024,7 @@ function GroundedEducator() {
             <p className="mt-4 text-muted-foreground leading-relaxed">
               We welcome partnerships from individuals and organizations.
               Support can be financial, in products, or in refreshments for
-              the teachers — every contribution helps an educator feel seen
+              the teachers. Every contribution helps an educator feel seen
               and equipped.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -1194,9 +1194,9 @@ function SponsorInvite() {
           Sponsor a school.
         </h3>
         <p className="mt-4 text-muted-foreground leading-relaxed">
-          The initiative runs school by school. Choose an edition, give any
-          amount by bank transfer — anonymously if you prefer — and follow your
-          school's status on a private page of your own.
+           The initiative runs school by school. Choose an edition, give any
+           amount by bank transfer; anonymously if you prefer and follow your
+           school's status on a private page of your own.
         </p>
         <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
           {[
