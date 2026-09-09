@@ -1262,6 +1262,7 @@ function Home() {
         <About />
         <Testimonials />
         <GroundedEducator />
+        <SupportInitiative />
         <CTASection />
         <LeadMagnet />
         <Contact />
