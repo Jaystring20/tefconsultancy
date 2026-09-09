@@ -1013,7 +1013,34 @@ function GroundedEducator() {
             </div>
           </div>
         </div>
-        <div className="lg:col-span-12 grid lg:grid-cols-3 gap-10 lg:gap-12 mt-4">
+      </div>
+    </section>
+  );
+}
+
+function SupportInitiative() {
+  return (
+    <section id="support-initiative" className="py-24 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-3xl">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            07 — Get Involved
+          </span>
+          <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
+            Stand with the teachers.
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+            Partner, sponsor a school, or give your time. Every school we
+            reach begins with someone who chose to show up.
+          </p>
+          <Link
+            to="/schools"
+            className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-gold hover:opacity-80 transition"
+          >
+            View the school dashboard <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid lg:grid-cols-3 gap-10 lg:gap-12 mt-12">
           <div className="border border-border bg-card p-8 lg:p-10">
             <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
               Partner With Us
