@@ -924,7 +924,7 @@ function GroundedEducator() {
     {
       icon: Sparkles,
       t: "Wellness & Health Checks",
-              Free health checks, emotional strength and burnout-prevention tools because teachers who are well, raise students who thrive.
+      d: "Free health checks, emotional strength and burnout-prevention tools because teachers who are well, raise students who thrive.",
     },
     {
       icon: BookOpen,
