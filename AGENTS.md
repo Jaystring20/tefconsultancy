@@ -1,0 +1,1 @@
+- Keep Workforce Check-In definitions and scoring in the client-safe `src/lib/workforce-checkin.ts`, and keep persistence and private team summaries in validated `*.functions.ts` handlers; this keeps scoring reusable while preventing browser access to raw survey rows.
