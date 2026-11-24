@@ -191,6 +191,65 @@ export type Database = {
         }
         Relationships: []
       }
+      workforce_checkin_groups: {
+        Row: {
+          created_at: string
+          id: string
+          invite_token_hash: string
+          leader_email: string
+          leader_token_hash: string
+          organisation_name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invite_token_hash: string
+          leader_email: string
+          leader_token_hash: string
+          organisation_name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invite_token_hash?: string
+          leader_email?: string
+          leader_token_hash?: string
+          organisation_name?: string
+        }
+        Relationships: []
+      }
+      workforce_checkin_responses: {
+        Row: {
+          answers: Json
+          comments: Json
+          created_at: string
+          group_id: string | null
+          id: string
+        }
+        Insert: {
+          answers: Json
+          comments?: Json
+          created_at?: string
+          group_id?: string | null
+          id?: string
+        }
+        Update: {
+          answers?: Json
+          comments?: Json
+          created_at?: string
+          group_id?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workforce_checkin_responses_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "workforce_checkin_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

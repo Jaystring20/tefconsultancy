@@ -69,6 +69,7 @@ export const OUTLOOK_QUESTIONS = [
 
 export const QUESTION_COUNT = 33;
 export const SECTION_QUESTION_COUNT = 5;
+export const TEAM_SUMMARY_MIN_RESPONSES = 5;
 
 export const FREQUENCY_SCALE = [
   "Never",
@@ -95,6 +96,10 @@ export type SectionScore = {
   answered: number;
   band: ScoreBand;
 };
+
+export function canShowTeamSummary(responseCount: number) {
+  return responseCount >= TEAM_SUMMARY_MIN_RESPONSES;
+}
 
 export const SECTION_TIPS: Record<string, string> = {
   Clarity: "Agree on the three most important priorities for the week, then check that everyone can name them.",
