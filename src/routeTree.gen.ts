@@ -18,6 +18,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SponsorIndexRouteImport } from './routes/sponsor.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as SponsorCodeRouteImport } from './routes/sponsor.$code'
+import { Route as ResourcesWorkforceCheckInRouteImport } from './routes/resources.workforce-check-in'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as BlogCategoryCategoryRouteImport } from './routes/blog.category.$category'
@@ -67,6 +68,12 @@ const SponsorCodeRoute = SponsorCodeRouteImport.update({
   path: '/sponsor/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesWorkforceCheckInRoute =
+  ResourcesWorkforceCheckInRouteImport.update({
+    id: '/workforce-check-in',
+    path: '/workforce-check-in',
+    getParentRoute: () => ResourcesRoute,
+  } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -87,11 +94,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
-  '/resources': typeof ResourcesRoute
+  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
@@ -101,11 +109,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
-  '/resources': typeof ResourcesRoute
+  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog': typeof BlogIndexRoute
   '/sponsor': typeof SponsorIndexRoute
@@ -116,11 +125,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
-  '/resources': typeof ResourcesRoute
+  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog/'
     | '/sponsor/'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog'
     | '/sponsor'
@@ -165,6 +177,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog/'
     | '/sponsor/'
@@ -175,7 +188,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalyticsRoute: typeof AnalyticsRoute
   PartnershipRoute: typeof PartnershipRoute
-  ResourcesRoute: typeof ResourcesRoute
+  ResourcesRoute: typeof ResourcesRouteWithChildren
   SchoolsRoute: typeof SchoolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SponsorCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/workforce-check-in': {
+      id: '/resources/workforce-check-in'
+      path: '/workforce-check-in'
+      fullPath: '/resources/workforce-check-in'
+      preLoaderRoute: typeof ResourcesWorkforceCheckInRouteImport
+      parentRoute: typeof ResourcesRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
@@ -275,11 +295,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ResourcesRouteChildren {
+  ResourcesWorkforceCheckInRoute: typeof ResourcesWorkforceCheckInRoute
+}
+
+const ResourcesRouteChildren: ResourcesRouteChildren = {
+  ResourcesWorkforceCheckInRoute: ResourcesWorkforceCheckInRoute,
+}
+
+const ResourcesRouteWithChildren = ResourcesRoute._addFileChildren(
+  ResourcesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
   PartnershipRoute: PartnershipRoute,
-  ResourcesRoute: ResourcesRoute,
+  ResourcesRoute: ResourcesRouteWithChildren,
   SchoolsRoute: SchoolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsRoute: ApiLeadsRoute,

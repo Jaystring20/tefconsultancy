@@ -1,35 +1,30 @@
-import { describe, expect, it } from "bun:test";
 import {
   calculateSectionScores,
   canShowTeamSummary,
   getScoreBand,
 } from "./workforce-checkin";
 
-describe("Workforce Check-In scoring", () => {
-  it("shows a section score when exactly three of five answers are present", () => {
-    const answers = [5, 4, 3, null, null];
-    const [clarity] = calculateSectionScores(answers);
+function assertEqual<T>(actual: T, expected: T, message: string) {
+  if (actual !== expected) {
+    throw new Error(`${message}: expected ${String(expected)}, received ${String(actual)}`);
+  }
+}
 
-    expect(clarity?.score).toBe(4);
-    expect(clarity?.band).toBe("strong");
-  });
+const answersWithThree = [5, 4, 3, null, null];
+const clarityWithThree = calculateSectionScores(answersWithThree)[0];
+assertEqual(clarityWithThree?.score, 4, "three answers should be averaged");
+assertEqual(clarityWithThree?.band, "strong", "a score of 4 should be strong");
 
-  it("marks a section not enough when more than two of five answers are skipped", () => {
-    const answers = [5, 4, null, null, null];
-    const [clarity] = calculateSectionScores(answers);
+const answersWithTwo = [5, 4, null, null, null];
+const clarityWithTwo = calculateSectionScores(answersWithTwo)[0];
+assertEqual(clarityWithTwo?.score, null, "three skipped answers should hide the score");
+assertEqual(clarityWithTwo?.band, "not-enough", "three skipped answers should be not enough");
 
-    expect(clarity?.score).toBeNull();
-    expect(clarity?.band).toBe("not-enough");
-  });
+assertEqual(getScoreBand(4), "strong", "4.0 begins the strong band");
+assertEqual(getScoreBand(3), "steady", "3.0 begins the steady band");
+assertEqual(getScoreBand(2.9), "attention", "scores below 3.0 need attention");
 
-  it("uses the requested score bands at their exact boundaries", () => {
-    expect(getScoreBand(4)).toBe("strong");
-    expect(getScoreBand(3)).toBe("steady");
-    expect(getScoreBand(2.9)).toBe("attention");
-  });
+assertEqual(canShowTeamSummary(4), false, "four responses must stay hidden");
+assertEqual(canShowTeamSummary(5), true, "five responses unlock a group summary");
 
-  it("withholds group summaries until five responses are received", () => {
-    expect(canShowTeamSummary(4)).toBe(false);
-    expect(canShowTeamSummary(5)).toBe(true);
-  });
-});
+console.log("Workforce Check-In rules verified.");
