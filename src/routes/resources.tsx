@@ -1,30 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, ArrowLeft, Check, Sparkles, Star, Quote, ShoppingBag } from "lucide-react";
+import { ArrowRight, BookOpen, ArrowLeft, Check, Clock3, Sparkles, Star, Quote, ShoppingBag } from "lucide-react";
 import logoImg from "@/assets/logo.png";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
-      { title: "Leadership Resources — The Esther Festus Consultancy" },
+      { title: "Free Resources — The Esther Festus Consultancy" },
       {
         name: "description",
         content:
-          "Workbooks, books and guided resources from Esther Festus to help leaders build clarity, wellness and stronger teams.",
+          "Free tools from The Esther Festus for leaders, teams and families. Practical resources, ready in minutes.",
       },
-      { property: "og:title", content: "Leadership Resources — The Esther Festus Consultancy" },
+      { property: "og:title", content: "Free Resources — The Esther Festus Consultancy" },
       {
         property: "og:description",
         content:
-          "Workbooks, books and guided resources from Esther Festus to help leaders build clarity, wellness and stronger teams.",
+          "Free tools from The Esther Festus for leaders, teams and families. Practical resources, ready in minutes.",
       },
       { property: "og:url", content: "https://tefconsultancy.lovable.app/resources" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Leadership Resources — The Esther Festus Consultancy" },
+      { name: "twitter:title", content: "Free Resources — The Esther Festus Consultancy" },
       {
         name: "twitter:description",
         content:
-          "Workbooks, books and guided resources from Esther Festus to help leaders build clarity, wellness and stronger teams.",
+          "Free tools from The Esther Festus for leaders, teams and families. Practical resources, ready in minutes.",
       },
     ],
     links: [
@@ -91,6 +92,36 @@ const resourceTestimonials: ResourceTestimonial[] = [
   },
 ];
 
+type FreeResource = {
+  title: string;
+  description: string;
+  time: string;
+  category: string;
+  href?: "/resources/workforce-check-in";
+};
+
+const freeResources: FreeResource[] = [
+  {
+    title: "Workforce Check-In",
+    description: "A 15-minute, anonymous check-in on how work is really going for you and your people.",
+    time: "15 minutes",
+    category: "Leadership and Wellness",
+    href: "/resources/workforce-check-in",
+  },
+  {
+    title: "New leadership resource",
+    description: "A practical tool to support your next step is on its way.",
+    time: "Coming soon",
+    category: "Leadership",
+  },
+  {
+    title: "New wellbeing resource",
+    description: "A simple resource for healthier work and life is on its way.",
+    time: "Coming soon",
+    category: "Wellness",
+  },
+];
+
 function Resources() {
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -115,36 +146,47 @@ function Resources() {
         </div>
       </header>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-10 pt-24 pb-16">
-        <div className="flex items-center gap-3 mb-8">
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-12 sm:pt-24">
+        <div className="flex items-center gap-3 mb-7">
           <span className="h-px w-10 bg-gold" />
-          <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            Leadership Resources
-          </span>
+          <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Free resources</span>
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] max-w-3xl">
-          Lead better.{" "}
-          <span className="italic text-foreground/80">Without the burnout.</span>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] max-w-4xl">
+          Free tools to help you lead well and live well.
         </h1>
         <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-          Practical workbooks and books distilled from years of coaching CEOs,
-          founders and teams. Use them in your own time — and start seeing
-          clarity, confidence and healthier rhythms within weeks.
+          Practical resources from The Esther Festus for leaders, teams and families. Free to use, ready in minutes.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Check className="h-3.5 w-3.5 text-gold" /> Instant download
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Check className="h-3.5 w-3.5 text-gold" /> Secure checkout via Selar
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Check className="h-3.5 w-3.5 text-gold" /> Trusted by 13+ organizations
-          </span>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-16">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {freeResources.map((resource) => (
+            <article key={resource.title} className={`flex min-h-72 flex-col border border-border/70 rounded-sm p-6 sm:p-7 ${resource.href ? "bg-card" : "bg-secondary/40 text-muted-foreground opacity-70"}`}>
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-[10px] uppercase tracking-[0.18em]">{resource.category}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs"><Clock3 className="h-3.5 w-3.5" />{resource.time}</span>
+              </div>
+              <h2 className="mt-8 font-display text-2xl leading-tight">{resource.title}</h2>
+              <p className="mt-3 flex-1 text-sm leading-relaxed">{resource.description}</p>
+              {resource.href ? (
+                <Button asChild className="mt-7 h-11 w-full rounded-sm">
+                  <Link to={resource.href}>Start the check-in <ArrowRight /></Link>
+                </Button>
+              ) : (
+                <Button disabled className="mt-7 h-11 w-full rounded-sm">Coming soon</Button>
+              )}
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-16">
+        <div className="mb-8 max-w-2xl">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">More from Esther</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Books and workbooks for going deeper.</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Practical workbooks and books for leaders who want healthier rhythms and stronger teams.</p>
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {resources.map((r) => (
             <a
@@ -185,23 +227,6 @@ function Resources() {
             </a>
           ))}
 
-          <div className="border border-dashed border-border/70 rounded-sm p-8 flex flex-col justify-between bg-secondary/30">
-            <div>
-              <Sparkles className="h-5 w-5 text-gold mb-6" />
-              <h3 className="font-display text-2xl leading-tight">More resources on the way</h3>
-              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                New workbooks and books are released regularly. Want to be the
-                first to know when the next one drops?
-              </p>
-            </div>
-            <Link
-              to="/"
-              hash="contact"
-              className="mt-8 inline-flex items-center gap-2 text-sm text-foreground hover:gap-3 transition-all"
-            >
-              Get notified <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -334,6 +359,20 @@ function Resources() {
           </div>
         </div>
       </section>
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-4xl px-6 py-16 text-center lg:px-10">
+          <h2 className="font-display text-3xl leading-tight sm:text-4xl">Want help turning your results into change?</h2>
+          <Button asChild size="lg" className="mt-7 h-12 rounded-sm px-7">
+            <Link to="/" hash="contact">Book a free 30-minute conversation <ArrowRight /></Link>
+          </Button>
+        </div>
+      </section>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl justify-between px-6 py-6 text-xs text-muted-foreground lg:px-10">
+          <Link to="/" className="hover:text-foreground">The Esther Festus Consultancy</Link>
+          <Link to="/privacy" className="hover:text-foreground">Privacy Notice</Link>
+        </div>
+      </footer>
     </main>
   );
 }
