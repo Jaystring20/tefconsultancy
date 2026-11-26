@@ -2,6 +2,8 @@ import {
   calculateSectionScores,
   canShowTeamSummary,
   getScoreBand,
+  calculateOutlookScores,
+  needsWellbeingGuidance,
 } from "./workforce-checkin";
 
 function assertEqual<T>(actual: T, expected: T, message: string) {
@@ -26,5 +28,13 @@ assertEqual(getScoreBand(2.9), "attention", "scores below 3.0 need attention");
 
 assertEqual(canShowTeamSummary(4), false, "four responses must stay hidden");
 assertEqual(canShowTeamSummary(5), true, "five responses unlock a group summary");
+
+assertEqual(needsWellbeingGuidance(3), true, "wellbeing of 3.0 should show support guidance");
+assertEqual(needsWellbeingGuidance(3.1), false, "wellbeing above 3.0 should not show the guidance");
+assertEqual(needsWellbeingGuidance(null), false, "unanswered wellbeing should not trigger guidance");
+const outlook = calculateOutlookScores([...Array.from({ length: 30 }, () => null), 1, 3, 5]);
+assertEqual(outlook[0]?.score, 1, "question 31 is scored separately");
+assertEqual(outlook[1]?.score, 3, "question 32 is scored separately");
+assertEqual(outlook[2]?.score, 5, "question 33 is scored separately");
 
 console.log("Workforce Check-In rules verified.");

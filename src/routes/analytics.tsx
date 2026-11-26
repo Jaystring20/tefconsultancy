@@ -19,6 +19,8 @@ export const Route = createFileRoute("/analytics")({
           "Private analytics dashboard for tracking form events and conversions.",
       },
       { property: "og:url", content: "https://tefconsultancy.lovable.app/analytics" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [

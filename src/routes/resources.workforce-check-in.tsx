@@ -34,6 +34,7 @@ import {
   OUTLOOK_SCALE,
   QUESTION_COUNT,
   SECTION_TIPS,
+  needsWellbeingGuidance,
   type CheckinAnswer,
   type ScoreBand,
   type SectionScore,
@@ -103,7 +104,7 @@ function PageHeader() {
 function WorkforceCheckinPage() {
   const { team, leader } = Route.useSearch();
   if (leader) return <LeaderResults token={leader} />;
-  return <CheckinExperience teamToken={team} />;
+  return <CheckinExperience key={team ?? "individual"} teamToken={team} />;
 }
 
 function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
@@ -127,7 +128,14 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
   const [leaderToken, setLeaderToken] = useState("");
   const [copied, setCopied] = useState("");
 
-  const setAnswer = (questionNumber: number, value: number) => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const heading = document.querySelector<HTMLElement>("main h1");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus({ preventScroll: true });
+  }, [view, sectionIndex]);
+
+  const setAnswer = (questionNumber: number, value: number | null) => {
     setAnswers((current) => current.map((answer, index) => (index === questionNumber - 1 ? value : answer)));
   };
 
@@ -196,9 +204,9 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
       <main className="min-h-screen bg-background text-foreground">
         <PageHeader />
         <section className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
-          <button type="button" onClick={() => setView("overview")} className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" type="button" onClick={() => setView("overview")} className="mb-8 px-0 text-muted-foreground">
             <ArrowLeft className="h-4 w-4" /> Back
-          </button>
+          </Button>
           <p className="text-xs uppercase tracking-[0.2em] text-gold">Before you begin</p>
           <h1 className="mt-4 font-display text-3xl leading-tight sm:text-4xl">A quiet check-in with yourself.</h1>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
@@ -299,6 +307,9 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
     const sectionScores = calculateSectionScores(answers);
     const outlookScores = calculateOutlookScores(answers);
     const wellbeingScore = sectionScores[2]?.score ?? null;
+    const answeredSections = sectionScores.filter((section) => section.score !== null);
+    const strengths = [...answeredSections].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 2);
+    const priorities = [...answeredSections].sort((a, b) => (a.score ?? 0) - (b.score ?? 0)).slice(0, 2);
     return (
       <main className="min-h-screen bg-background text-foreground">
         <PageHeader />
@@ -309,6 +320,10 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
           {saveNote && <p role="status" className="mt-5 border-l-2 border-score-steady pl-4 text-sm text-muted-foreground">{saveNote}</p>}
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {sectionScores.map((section) => <ScoreCard key={section.title} section={section} tip={SECTION_TIPS[section.title]} />)}
+          </div>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <section><h2 className="font-display text-2xl">Strengths to protect</h2><p className="mt-3 text-sm text-muted-foreground">{strengths.map((section) => section.title).join(" · ") || "Answer at least three questions in an area to see your strengths."}</p></section>
+            <section><h2 className="font-display text-2xl">Priorities to act on first</h2><p className="mt-3 text-sm text-muted-foreground">{priorities.map((section) => section.title).join(" · ") || "Answer at least three questions in an area to see your priorities."}</p></section>
           </div>
           <section className="mt-12">
             <h2 className="font-display text-2xl sm:text-3xl">Looking ahead</h2>
@@ -322,7 +337,7 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
               ))}
             </div>
           </section>
-          {wellbeingScore !== null && wellbeingScore <= 3 && (
+          {needsWellbeingGuidance(wellbeingScore) && (
             <p className="mt-10 border-l-2 border-score-attention pl-4 text-sm leading-relaxed text-muted-foreground">
               If you are struggling, please talk to someone you trust or a health professional. If something is urgent, contact your local emergency number.
             </p>
@@ -342,13 +357,13 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
                     I agree to receive my full report by email. See the <Link to="/privacy" className="text-gold underline underline-offset-4">Privacy Notice</Link>.
                   </Label>
                 </div>
-                <Button disabled={!reportEmail.trim() || !reportConsent} className="h-11 w-full rounded-sm">Email my full report</Button>
+                <Button disabled className="h-11 w-full rounded-sm">Email my full report</Button>
                 <p className="text-xs leading-relaxed text-muted-foreground">Email delivery is not available yet. Your address will not be sent or saved from this page until a sender domain is set up.</p>
               </div>
             </div>
           </section>
           <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <Button asChild size="lg" className="h-12 rounded-sm px-6"><Link to="/" hash="contact">Book a free 30-minute conversation <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="min-h-12 h-auto max-w-full whitespace-normal rounded-sm px-5 py-3"><Link to="/" hash="contact">Book a free 30-minute conversation <ArrowRight /></Link></Button>
             <Link to="/resources" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Back to free resources</Link>
           </div>
         </section>
@@ -405,7 +420,7 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
           {copied && <p role="status" className="mt-3 text-sm text-muted-foreground">{copied}</p>}
           <p className="mt-6 border-l-2 border-score-steady pl-4 text-sm leading-relaxed text-muted-foreground">Email delivery is not available yet. The links are shown here so you can copy them; leader notifications will need a sender domain.</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button asChild className="h-12 rounded-sm px-6"><Link to="/resources/workforce-check-in" search={{ team: undefined, leader: undefined }}>Open the staff check-in <ArrowRight /></Link></Button>
+            <Button asChild className="h-12 rounded-sm px-6"><Link to="/resources/workforce-check-in" search={{ team: participantToken, leader: undefined }}>Open the staff check-in <ArrowRight /></Link></Button>
             <Button asChild variant="outline" className="h-12 rounded-sm px-6"><Link to="/resources/workforce-check-in" search={{ team: undefined, leader: leaderToken }}>View private results <ArrowRight /></Link></Button>
           </div>
         </section>
@@ -430,9 +445,9 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
             <Button onClick={startCheckin} size="lg" className="h-12 rounded-sm px-7">Start the check-in <ArrowRight /></Button>
             <span className="text-sm text-muted-foreground">No right answers. Skip any question.</span>
           </div>
-          <button type="button" onClick={() => setView("leader-form")} className="mt-8 inline-flex items-center gap-2 text-sm text-gold underline underline-offset-4 hover:text-foreground">
+          <Button variant="link" type="button" onClick={() => setView("leader-form")} className="mt-8 h-auto max-w-full whitespace-normal p-0 text-left text-gold underline underline-offset-4 hover:text-foreground">
             <UsersRound className="h-4 w-4" /> I am a leader and want to invite my team
-          </button>
+          </Button>
         </div>
       </section>
 
@@ -495,7 +510,7 @@ function CheckinExperience({ teamToken }: { teamToken: string | undefined }) {
 
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <p className="text-sm text-muted-foreground">A small check-in can open an honest conversation.</p>
-        <Button onClick={() => setView("leader-form")} variant="outline" className="mt-4 h-11 rounded-sm"><HeartHandshake /> I am a leader and want to invite my team</Button>
+        <Button onClick={() => setView("leader-form")} variant="outline" className="mt-4 min-h-11 h-auto max-w-full whitespace-normal rounded-sm py-3"><HeartHandshake /> I am a leader and want to invite my team</Button>
       </section>
     </main>
   );
@@ -512,7 +527,7 @@ function QuestionRow({
   text: string;
   scale: readonly string[];
   value: CheckinAnswer;
-  onChange: (value: number) => void;
+  onChange: (value: number | null) => void;
 }) {
   return (
     <fieldset className="py-5">
@@ -527,6 +542,7 @@ function QuestionRow({
           </label>
         ))}
       </div>
+      <Button type="button" variant="link" onClick={() => onChange(null)} className="mt-2 h-8 px-0 text-xs text-muted-foreground">{value === null ? "Skipped" : "Skip this question"}</Button>
     </fieldset>
   );
 }

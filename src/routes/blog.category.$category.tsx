@@ -24,7 +24,15 @@ export const Route = createFileRoute("/blog/category/$category")({
     return context.queryClient.ensureQueryData(categoryQuery(params.category));
   },
   head: ({ params }) => {
-    if (!isCategory(params.category)) return { meta: [{ title: "Not found" }] };
+    if (!isCategory(params.category)) return { meta: [
+      { title: "Unavailable Category — The Esther Festus Consultancy Journal" },
+      { name: "description", content: "This category is unavailable in The Esther Festus Consultancy Journal." },
+      { property: "og:title", content: "Unavailable Category — The Esther Festus Consultancy Journal" },
+      { property: "og:description", content: "This category is currently unavailable in the Journal." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ] };
     const meta = CATEGORY_META[params.category];
     const url = `https://tefconsultancy.lovable.app/blog/category/${params.category}`;
     return {
@@ -44,7 +52,7 @@ export const Route = createFileRoute("/blog/category/$category")({
   },
   errorComponent: ({ error }) => (
     <main className="min-h-screen flex items-center justify-center px-6">
-      <p className="text-sm text-muted-foreground">{error.message}</p>
+      <p className="text-sm text-muted-foreground">{error instanceof Error ? error.message : "This page could not be loaded."}</p>
     </main>
   ),
   notFoundComponent: () => (
