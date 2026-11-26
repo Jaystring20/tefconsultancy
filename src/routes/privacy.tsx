@@ -106,7 +106,7 @@ function PrivacyPage() {
       </section>
       <footer className="border-t border-border">
         <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted-foreground sm:px-8">
-          <Link to="/resources/workforce-check-in" className="text-gold underline underline-offset-4">Return to the Workforce Check-In</Link>
+          <Link to="/resources/workforce-check-in" search={{ team: undefined, leader: undefined }} className="text-gold underline underline-offset-4">Return to the Workforce Check-In</Link>
         </div>
       </footer>
     </main>

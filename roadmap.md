@@ -6,4 +6,4 @@
 - [ ] Add an editable `/privacy` notice with this site’s real data practices and route metadata.
 - [ ] Apply the survey database migration with service-only access and explicit grants/RLS.
 - [ ] Verify the survey flow, team threshold, mobile layout, tests, preview logs, and route metadata.
-- [ ] Enable report and leader emails only after the user obtains a domain; they do not currently own one. Until then, show a clear email-unavailable state and point them to domain setup.
+- [ ] Enable report and leader emails only after the user obtains a domain; they do not currently own one. Until then, show a clear email-unavailable state and point them to domain setup.- [ ] Connect Google Search Console in the new workspace.

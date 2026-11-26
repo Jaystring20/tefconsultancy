@@ -171,7 +171,7 @@ function Resources() {
               <p className="mt-3 flex-1 text-sm leading-relaxed">{resource.description}</p>
               {resource.href ? (
                 <Button asChild className="mt-7 h-11 w-full rounded-sm">
-                  <Link to={resource.href}>Start the check-in <ArrowRight /></Link>
+                  <Link to={resource.href} search={{ team: undefined, leader: undefined }}>Start the check-in <ArrowRight /></Link>
                 </Button>
               ) : (
                 <Button disabled className="mt-7 h-11 w-full rounded-sm">Coming soon</Button>
