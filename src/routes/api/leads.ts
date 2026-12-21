@@ -7,11 +7,14 @@ export const Route = createFileRoute("/api/leads")({
       POST: async ({ request }) => {
         const body = await request.json();
         const email = String(body.email || "").trim().toLowerCase();
-        const name = String(body.name || "").trim();
-        const source = String(body.source || "hero").trim();
-        const interests = Array.isArray(body.interests) ? body.interests.map((s: unknown) => String(s).slice(0, 50)) : [];
+        const name = String(body.name || "").trim().slice(0, 100);
+        const source = String(body.source || "hero").trim().slice(0, 50);
+        const interests = Array.isArray(body.interests)
+          ? body.interests.slice(0, 20).map((s: unknown) => String(s).slice(0, 50))
+          : [];
 
-        if (!email || !email.includes("@")) {
+        // Same limits as saveLead in leads.functions.ts (server inserts bypass the database policy).
+        if (!email || email.length > 255 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
           return Response.json({ success: false, error: "Valid email is required." }, { status: 400 });
         }
 

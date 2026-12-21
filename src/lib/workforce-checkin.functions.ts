@@ -130,7 +130,8 @@ export type WorkforceTeamSummary = {
   };
 };
 
-export const getWorkforceTeamSummary = createServerFn({ method: "GET" })
+// POST keeps the leader token out of the request URL (GET puts inputs in the query string).
+export const getWorkforceTeamSummary = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leaderTokenSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -174,6 +175,12 @@ export const getWorkforceTeamSummary = createServerFn({ method: "GET" })
 
     if (responseError || !rows) {
       console.error("Workforce team summary could not be read.");
+      return null;
+    }
+
+    // Never show a summary built from part of the responses: the read is capped, so refuse rather than mislead.
+    if (rows.length < responseCount) {
+      console.error("Workforce team summary is too large to read in one request.");
       return null;
     }
 

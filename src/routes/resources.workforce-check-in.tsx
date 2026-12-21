@@ -561,6 +561,19 @@ function LeaderResults({ token }: { token: string }) {
   const [summary, setSummary] = useState<WorkforceTeamSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+
+  // Keep the secret out of the address bar and browser history once it has been read.
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("leader")) {
+        url.searchParams.delete("leader");
+        window.history.replaceState(window.history.state, "", url.toString());
+      }
+    } catch {
+      // Stripping the URL is best-effort; the token stays in memory either way.
+    }
+  }, []);
   const refresh = useCallback(async () => {
     setLoading(true);
     setLoadError(false);
