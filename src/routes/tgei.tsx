@@ -46,7 +46,7 @@ const PALETTE = {
   "--gold": "#D4A437",
   "--gold-text": "#7A5600",
   "--navy": "#0E1B36",
-  "--muted": "#B8C2D6",
+  "--muted": "#4A5670",
   "--navy-2": "#16294F",
   "--body": "#D7DCE8",
 } as const;
@@ -86,7 +86,34 @@ function useTgeiMotion() {
   }, []);
 }
 
-// Arch-shaped photo with a gold frame set behind it, as in the brochure.
+// Tile motif from the Ogun site: a 4 by 2 block of quarter circles, half circles,
+// triangles and squares. Decorative only, hidden from screen readers. One per section at most.
+const TILE_COLORS = { gold: "#D4A437", navy: "#0E1B36", sand: "#EFE4CE", cream: "#FBF8F1", navy2: "#16294F" };
+const TILE_PATTERN: [string, string][] = [
+  ["quarter", "gold"], ["square", "navy2"], ["tri", "cream"], ["half", "sand"],
+  ["half", "gold"], ["quarter", "navy"], ["square", "sand"], ["tri", "gold"],
+];
+
+function TileBlock({ className = "" }: { className?: string }) {
+  const size = 80;
+  return (
+    <svg viewBox={`0 0 ${size * 4} ${size * 2}`} className={className} aria-hidden="true" focusable="false">
+      {TILE_PATTERN.map(([shape, color], i) => {
+        const x = (i % 4) * size;
+        const y = Math.floor(i / 4) * size;
+        const fill = TILE_COLORS[color as keyof typeof TILE_COLORS];
+        let d = "";
+        if (shape === "square") d = `M${x} ${y}h${size}v${size}h-${size}Z`;
+        if (shape === "quarter") d = `M${x} ${y}h${size}A${size} ${size} 0 0 1 ${x} ${y + size}Z`;
+        if (shape === "half") d = `M${x} ${y + size}A${size / 2} ${size / 2} 0 0 1 ${x + size} ${y + size}Z`;
+        if (shape === "tri") d = `M${x} ${y + size}L${x + size / 2} ${y}L${x + size} ${y + size}Z`;
+        return <path key={i} d={d} fill={fill} />;
+      })}
+    </svg>
+  );
+}
+
+// Photo with a gold frame set behind it, as on the Ogun site.
 function ArchPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`relative ${className}`}>
@@ -94,7 +121,7 @@ function ArchPhoto({ src, alt, className = "" }: { src: string; alt: string; cla
       <img
         src={src}
         alt={alt}
-        className="relative h-full w-full rounded-t-[999px] object-cover"
+        className="relative h-full w-full object-cover"
         loading="lazy"
       />
     </div>
@@ -176,7 +203,7 @@ function TgeiPage() {
   useTgeiMotion();
   return (
     <main
-      className="min-h-screen bg-[var(--navy)] text-[var(--cream)]"
+      className="min-h-screen bg-[var(--cream)] text-[var(--navy)]"
       style={{ ...(PALETTE as CSSProperties), fontFamily: "'Hanken Grotesk', system-ui, sans-serif" }}
     >
       <style>{REVEAL_CSS}</style>
@@ -188,7 +215,7 @@ function TgeiPage() {
       </a>
 
       <header
-        className="sticky top-0 z-50 bg-[var(--navy)] text-[var(--cream)] border-b border-[var(--gold)]/30"
+        className="sticky top-0 z-50 bg-[var(--cream)] text-[var(--navy)] border-b border-[var(--gold)]/30"
         style={{
           ["--nav-panel" as string]: "var(--cream)",
           ["--nav-ink" as string]: "var(--teal-ink)",
@@ -211,11 +238,11 @@ function TgeiPage() {
         {/* Hero */}
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-12 lg:pb-28 lg:pt-14">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">
               A leadership development and appreciation programme
             </p>
             <h1
-              className="mt-5 text-4xl font-bold leading-[1.05] text-[var(--cream)] sm:text-5xl lg:text-6xl"
+              className="mt-5 text-4xl font-bold leading-[1.05] text-[var(--navy)] sm:text-5xl lg:text-6xl"
               style={{ fontFamily: DISPLAY }}
             >
               Honouring the teachers who shape every classroom.
@@ -226,7 +253,7 @@ function TgeiPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#partner"
-                className="inline-flex items-center gap-2 rounded-sm bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--cream)] hover:brightness-95"
+                className="inline-flex items-center gap-2 rounded-sm bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--navy)] hover:brightness-95"
               >
                 Partner with us <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -239,11 +266,11 @@ function TgeiPage() {
             </div>
             <dl className="mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-[var(--gold)]/40 pt-6">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">Edition One</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">Edition One</dt>
                 <dd className="mt-1 text-sm">22 September 2026, two schools in Ibadan</dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">Edition Two</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">Edition Two</dt>
                 <dd className="mt-1 text-sm">March 2027, five schools, 30 veteran teachers</dd>
               </div>
             </dl>
@@ -255,9 +282,10 @@ function TgeiPage() {
           />
         </section>
 
-        {/* The chain: the teal band */}
+        {/* The chain: the one navy band */}
         <section className="bg-[var(--navy-2)] text-[var(--cream)]">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="relative overflow-hidden mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+            <TileBlock className="pointer-events-none absolute right-5 top-10 w-40 sm:right-8 sm:w-56" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">The case</p>
             <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl" style={{ fontFamily: DISPLAY }}>
               When teachers grow, classrooms, schools and communities grow with them.
@@ -278,8 +306,8 @@ function TgeiPage() {
 
         {/* Problem */}
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">The problem</p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-[var(--cream)] sm:text-4xl lg:text-5xl" style={{ fontFamily: DISPLAY }}>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">The problem</p>
+          <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-[var(--navy)] sm:text-4xl lg:text-5xl" style={{ fontFamily: DISPLAY }}>
             Teachers hold every school together. Few are invested in.
           </h2>
           <div data-reveal className="mt-14 grid gap-10 md:grid-cols-3">
@@ -289,7 +317,7 @@ function TgeiPage() {
               ["03", "Wellness", "Pressure that builds quietly and is read as a personal failing."],
             ].map(([n, title, body]) => (
               <div key={title} className="border-t border-[var(--gold)] pt-6">
-                <span className="text-4xl font-bold text-[var(--gold)]" style={{ fontFamily: DISPLAY }}>{n}</span>
+                <span className="text-4xl font-bold text-[var(--gold-text)]" style={{ fontFamily: DISPLAY }}>{n}</span>
                 <h3 className="mt-3 text-xl font-bold" style={{ fontFamily: DISPLAY }}>{title}</h3>
                 <p className="mt-3 leading-relaxed text-[var(--muted)]">{body}</p>
               </div>
@@ -308,11 +336,11 @@ function TgeiPage() {
         </section>
 
         {/* Programme */}
-        <section id="programme" className="scroll-mt-6 bg-[var(--navy-2)]">
+        <section id="programme" className="scroll-mt-6 bg-[var(--sand)]">
           <div className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-28">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">The programme</p>
-              <h2 className="mt-4 text-3xl font-bold leading-tight text-[var(--cream)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">The programme</p>
+              <h2 className="mt-4 text-3xl font-bold leading-tight text-[var(--navy)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
                 Four parts, rooted in the school itself.
               </h2>
               <ArchPhoto
@@ -324,7 +352,7 @@ function TgeiPage() {
             <div data-reveal className="grid content-start gap-10 sm:grid-cols-2">
               {PARTS.map((p) => (
                 <div key={p.title} className="border-t border-[var(--gold)] pt-5">
-                  <span className="text-4xl font-bold text-[var(--gold)]" style={{ fontFamily: DISPLAY }}>{p.n}</span>
+                  <span className="text-4xl font-bold text-[var(--gold-text)]" style={{ fontFamily: DISPLAY }}>{p.n}</span>
                   <h3 className="mt-3 text-xl font-bold" style={{ fontFamily: DISPLAY }}>{p.title}</h3>
                   <p className="mt-3 leading-relaxed text-[var(--muted)]">{p.body}</p>
                 </div>
@@ -337,8 +365,8 @@ function TgeiPage() {
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div data-reveal className="grid gap-12 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Edition One · 22 September 2026</p>
-              <h2 className="mt-4 text-3xl font-bold text-[var(--cream)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">Edition One · 22 September 2026</p>
+              <h2 className="mt-4 text-3xl font-bold text-[var(--navy)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
                 Edition One ran in two Ibadan schools.
               </h2>
               <dl className="mt-8 grid grid-cols-3 gap-6">
@@ -348,7 +376,7 @@ function TgeiPage() {
                   ["2", "hours, after school"],
                 ].map(([f, l]) => (
                   <div key={l}>
-                    <dt className="text-4xl font-bold text-[var(--gold)]" style={{ fontFamily: DISPLAY }}>{f}</dt>
+                    <dt className="text-4xl font-bold text-[var(--gold-text)]" style={{ fontFamily: DISPLAY }}>{f}</dt>
                     <dd className="mt-1 text-sm text-[var(--muted)]">{l}</dd>
                   </div>
                 ))}
@@ -362,7 +390,7 @@ function TgeiPage() {
                 className="mt-10 aspect-[4/3] w-full max-w-md"
               />
             </div>
-            <div className="rounded-t-[32px] bg-[var(--navy-2)] p-8 text-[var(--cream)] sm:p-10">
+            <div className="bg-[var(--navy-2)] p-8 text-[var(--cream)] sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Edition Two · March 2027</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl" style={{ fontFamily: DISPLAY }}>
                 We will honour 30 veteran teachers across five schools.
@@ -387,7 +415,7 @@ function TgeiPage() {
               <img
                 src={healthPhoto}
                 alt="A health worker checking a participant's blood sugar at a screening table"
-                className="mt-8 aspect-[4/3] w-full rounded-t-[999px] object-cover"
+                className="mt-8 aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />
             </div>
@@ -395,15 +423,15 @@ function TgeiPage() {
         </section>
 
         {/* SDGs */}
-        <section className="border-t-4 border-[var(--gold)] bg-[var(--navy)]">
+        <section className="border-t-4 border-[var(--gold)] bg-[var(--cream)]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-            <h2 className="text-3xl font-bold text-[var(--cream)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
+            <h2 className="text-3xl font-bold text-[var(--navy)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
               Supports the Sustainable Development Goals
             </h2>
             <dl data-reveal className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {SDG_LINKS.map((s) => (
                 <div key={s.goal} className="border-t-2 border-[var(--gold)] pt-5">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">{s.goal}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">{s.goal}</dt>
                   <dd className="mt-2">
                     <span className="block text-xl font-bold" style={{ fontFamily: DISPLAY }}>{s.name}</span>
                     <span className="mt-3 block leading-relaxed text-[var(--muted)]">{s.body}</span>
@@ -415,9 +443,9 @@ function TgeiPage() {
         </section>
 
         {/* Partner */}
-        <section id="partner" className="scroll-mt-6 bg-[var(--navy)] text-[var(--cream)]">
+        <section id="partner" className="scroll-mt-6 bg-[var(--cream)] text-[var(--navy)]">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Partner</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">Partner</p>
             <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl" style={{ fontFamily: DISPLAY }}>
               Five ways to partner, from one teacher to the full programme.
             </h2>
@@ -440,22 +468,22 @@ function TgeiPage() {
                 </article>
               ))}
             </div>
-            <p className="mt-8 text-sm text-[var(--body)]">
+            <p className="mt-8 text-sm text-[var(--muted)]">
               Suggested levels, not fixed fees. Gifts in kind and media support are welcome and credited at market value.
             </p>
 
             <div className="mt-16 grid gap-10 lg:grid-cols-2">
               <div>
                 <h3 className="text-2xl font-bold" style={{ fontFamily: DISPLAY }}>Other ways to come in</h3>
-                <ul className="mt-6 space-y-4 leading-relaxed text-[var(--body)]">
-                  <li><strong className="text-[var(--cream)]">Fund</strong> an event, a school or a single teacher.</li>
-                  <li><strong className="text-[var(--cream)]">Give in kind</strong>, such as souvenirs, food and refreshments.</li>
-                  <li><strong className="text-[var(--cream)]">Open a door</strong> to a school, a brand, an alumni group or a dignitary.</li>
-                  <li><strong className="text-[var(--cream)]">Honour a teacher</strong> who shaped you.</li>
+                <ul className="mt-6 space-y-4 leading-relaxed text-[var(--muted)]">
+                  <li><strong className="text-[var(--navy)]">Fund</strong> an event, a school or a single teacher.</li>
+                  <li><strong className="text-[var(--navy)]">Give in kind</strong>, such as souvenirs, food and refreshments.</li>
+                  <li><strong className="text-[var(--navy)]">Open a door</strong> to a school, a brand, an alumni group or a dignitary.</li>
+                  <li><strong className="text-[var(--navy)]">Honour a teacher</strong> who shaped you.</li>
                 </ul>
               </div>
-              <div className="border border-[var(--gold)]/40 p-8 text-[var(--cream)]">
-                <h3 className="text-2xl font-bold text-[var(--cream)]" style={{ fontFamily: DISPLAY }}>Start a conversation</h3>
+              <div className="border border-[var(--gold)]/40 p-8 text-[var(--navy)]">
+                <h3 className="text-2xl font-bold text-[var(--navy)]" style={{ fontFamily: DISPLAY }}>Start a conversation</h3>
                 <p className="mt-3 leading-relaxed text-[var(--muted)]">
                   Bank details are shared directly with each partner, so please get in touch first.
                 </p>
@@ -469,7 +497,7 @@ function TgeiPage() {
                 </div>
                 <a
                   href="mailto:theestherfestus@gmail.com?subject=The%20Grounded%20Educator%20Initiative"
-                  className="mt-8 inline-flex items-center gap-2 rounded-sm bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--cream)] hover:brightness-95"
+                  className="mt-8 inline-flex items-center gap-2 rounded-sm bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--navy)] hover:brightness-95"
                 >
                   Write to us about partnering <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -479,10 +507,10 @@ function TgeiPage() {
         </section>
 
         {/* Downloads */}
-        <section id="downloads" className="scroll-mt-6 bg-[var(--navy)]">
+        <section id="downloads" className="scroll-mt-6 bg-[var(--cream)]">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Brochures</p>
-            <h2 className="mt-4 text-3xl font-bold text-[var(--cream)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-text)]">Brochures</p>
+            <h2 className="mt-4 text-3xl font-bold text-[var(--navy)] sm:text-4xl" style={{ fontFamily: DISPLAY }}>
               Read more, and share it.
             </h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -495,7 +523,7 @@ function TgeiPage() {
                   <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Programme brochure</span>
                   <span className="mt-1 block text-sm text-[var(--muted)]">What the programme is, the editions and how it works. PowerPoint, 1.1 MB.</span>
                 </span>
-                <Download className="h-6 w-6 shrink-0 text-[var(--cream)]" aria-hidden="true" />
+                <Download className="h-6 w-6 shrink-0 text-[var(--navy)]" aria-hidden="true" />
               </a>
               <a
                 href="/downloads/tgei-partnership-brochure.pptx"
@@ -506,7 +534,7 @@ function TgeiPage() {
                   <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Partnership brochure</span>
                   <span className="mt-1 block text-sm text-[var(--muted)]">Partner levels, what partners gain and how to give. PowerPoint, 1.1 MB.</span>
                 </span>
-                <Download className="h-6 w-6 shrink-0 text-[var(--cream)]" aria-hidden="true" />
+                <Download className="h-6 w-6 shrink-0 text-[var(--navy)]" aria-hidden="true" />
               </a>
             </div>
           </div>
