@@ -983,6 +983,12 @@ function GroundedEducator() {
                 </div>
               ))}
             </div>
+            <Link
+              to="/tgei"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-gold transition"
+            >
+              Explore the Grounded Educator Initiative <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
           <div className="mt-10 grid sm:grid-cols-3 gap-8">
             {pillars.map((p) => (
