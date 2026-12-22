@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { SiteNav } from "@/components/site-nav";
 import { saveLead } from "@/lib/leads.functions";
 import {
   ArrowRight,
@@ -101,40 +102,35 @@ export const Route = createFileRoute("/")({
 
 function Nav() {
   return (
-    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2">
-          <img
-            src={logoImg}
-            alt="The Esther Festus Consultancy logo"
-            width={36}
-            height={36}
-            className="h-9 w-9 object-contain"
-          />
-          <span className="font-display text-base sm:text-lg tracking-tight whitespace-nowrap">&nbsp;The Esther Festus</span>
-          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
-            Consultancy
-          </span>
-        </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <a href="#problem" className="hover:text-foreground transition">Approach</a>
-          <a href="#services" className="hover:text-foreground transition">Services</a>
-          <a href="#about" className="hover:text-foreground transition">About</a>
-          <a href="/blog" className="hover:text-foreground transition">Journal</a>
-          <Link to="/resources" className="hover:text-foreground transition">Resources</Link>
-          <a href="#contact" className="hover:text-foreground transition">Contact</a>
-        </nav>
-        <a
-          href="#contact"
-          onClick={() => trackEvent("consultation_click", { source: "nav" })}
-          className="inline-flex items-center gap-2 whitespace-nowrap text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
-        >
-          Book<span className="hidden sm:inline">&nbsp;Consultation</span> <ArrowRight className="h-3.5 w-3.5" />
-        </a>
-      </div>
-      <nav aria-label="Mobile navigation" className="flex justify-end border-t border-border/40 px-6 py-2 text-sm md:hidden">
-        <Link to="/resources" className="text-muted-foreground hover:text-foreground">Resources <ArrowRight className="ml-1 inline h-3 w-3" /></Link>
-      </nav>
+    <header
+      className="fixed top-0 inset-x-0 z-50 bg-background border-b border-border/60 text-foreground"
+      style={{
+        ["--nav-panel" as string]: "var(--background)",
+        ["--nav-ink" as string]: "var(--foreground)",
+        ["--nav-accent" as string]: "var(--primary)",
+        ["--nav-accent-ink" as string]: "var(--primary-foreground)",
+      }}
+    >
+      <SiteNav
+        brand={
+          <a href="/#top" className="flex items-center gap-2">
+            <img
+              src={logoImg}
+              alt="The Esther Festus Consultancy logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
+            />
+            <span className="font-display text-base sm:text-lg tracking-tight whitespace-nowrap">&nbsp;The Esther Festus</span>
+            <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
+              Consultancy
+            </span>
+          </a>
+        }
+        bookHref="/#contact"
+        bookLabel="Book Consultation"
+        onBookClick={() => trackEvent("consultation_click", { source: "nav" })}
+      />
     </header>
   );
 }
