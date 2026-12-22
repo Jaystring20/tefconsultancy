@@ -29,4 +29,8 @@ export type ResourceTool = {
   statements: Statement[];
   resultLines: Record<"strong" | "steady" | "attention", string>;
   goDeeper?: { label: string; href: string };
+  softLink?: { label: string; href: string };
+  // Wellness Audit has two checklists on one page; each is its own tool, and the hub lists the group.
+  variants?: ResourceTool[];
+  safetyLine?: string;
 };

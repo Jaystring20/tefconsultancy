@@ -4,6 +4,15 @@ import { ArrowRight, Check, Mail, Printer } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import type { Answer, ResourceTool } from "@/lib/resource-tools/types";
 import { scoreAnswers, TOTAL_STATEMENTS, type Band } from "@/lib/resource-tools/scoring";
+import { saveResourceResult } from "@/lib/resource-tools/results.functions";
+
+// Check-ins after a result: 48 hours, day 7, day 30, day 90.
+const CHECKINS = [
+  { key: "48h", label: "48 hours", ms: 2 * 86_400_000, prompt: "Did you start your first step?" },
+  { key: "7d", label: "Day 7", ms: 7 * 86_400_000, prompt: "Review steps one to three. What moved?" },
+  { key: "30d", label: "Day 30", ms: 30 * 86_400_000, prompt: "Retake the checklist and compare." },
+  { key: "90d", label: "Day 90", ms: 90 * 86_400_000, prompt: "Check back on the whole plan and your trend." },
+];
 
 // One shared page for every Resources hub tool. Wording comes from the tool's content file.
 // Saved answers and the last score stay in this browser only. Email goes through /api/leads.
@@ -29,10 +38,11 @@ type Saved = {
   steps: boolean[];
   last?: { points: number; available: number; band: Band; savedAt: string };
   history: number[];
+  checkins?: Record<string, string>;
 };
 
 function readSaved(slug: string): Saved {
-  const empty: Saved = { answers: {}, steps: [false, false, false], history: [] };
+  const empty: Saved = { answers: {}, steps: [false, false, false], history: [], checkins: {} };
   try {
     const raw = window.localStorage.getItem(STORAGE_PREFIX + slug);
     return raw ? { ...empty, ...JSON.parse(raw) } : empty;
@@ -56,6 +66,7 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
   const [storageOk, setStorageOk] = useState(true);
   const [ready, setReady] = useState(false);
   const [emailState, setEmailState] = useState<"idle" | "saving" | "done" | "error">("idle");
+  const [copied, setCopied] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const resultRef = useRef<HTMLHeadingElement>(null);
@@ -87,6 +98,7 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
       steps: next.steps ?? steps,
       last: saved?.last,
       history: saved?.history ?? [],
+      checkins: saved?.checkins ?? {},
     };
     writeSaved(tool.slug, data);
   }
@@ -112,6 +124,7 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
         answers: nextAnswers,
         steps,
         history: [...(saved?.history ?? []), nowScore.points].slice(-5),
+        checkins: saved?.checkins ?? {},
         last: {
           points: nowScore.points,
           available: nowScore.available,
@@ -137,7 +150,7 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
     startedRef.current = false;
     halfRef.current = false;
     doneRef.current = false;
-    writeSaved(tool.slug, { answers: {}, steps: [false, false, false], last: saved?.last, history: saved?.history ?? [] });
+    writeSaved(tool.slug, { answers: {}, steps: [false, false, false], last: saved?.last, history: saved?.history ?? [], checkins: saved?.checkins ?? {} });
   }
 
   async function saveByEmail(e: FormEvent) {
@@ -145,22 +158,45 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
     if (!result.band || !consent) return;
     setEmailState("saving");
     try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          name: "",
-          source: tool.slug,
-          interests: [`score:${result.points}/${result.available}`, `band:${result.band}`, `group:${result.lowestGroup ?? "none"}`],
-        }),
+      const res = await saveResourceResult({
+        data: {
+          email: email.trim().toLowerCase(),
+          consent: true,
+          tool: tool.slug,
+          points: result.points,
+          available: result.available,
+          band: result.band,
+          lowestGroup: result.lowestGroup ?? undefined,
+        },
       });
-      const body = await res.json().catch(() => ({ success: false }));
-      if (!res.ok || !body.success) throw new Error("save failed");
+      if (!res.success) throw new Error("save failed");
       setEmailState("done");
       trackEvent("resource_email_saved", { tool: tool.slug, band: result.band });
     } catch {
       setEmailState("error");
+    }
+  }
+
+  function markCheckin(key: string) {
+    const data: Saved = {
+      answers,
+      steps,
+      last: saved?.last,
+      history: saved?.history ?? [],
+      checkins: { ...(saved?.checkins ?? {}), [key]: new Date().toISOString() },
+    };
+    writeSaved(tool.slug, data);
+    setSaved(data);
+  }
+
+  async function shareTool() {
+    const url = `${window.location.origin}/resources/${tool.slug}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
   }
 
@@ -323,21 +359,73 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
               </div>
             )}
 
+            {lastScore && (
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="font-display text-xl">Your check-ins</p>
+                <ul className="mt-3 space-y-3">
+                  {CHECKINS.map((c) => {
+                    const due = new Date(new Date(lastScore.savedAt).getTime() + c.ms);
+                    const done = saved?.checkins?.[c.key];
+                    const isDue = !done && Date.now() >= due.getTime();
+                    return (
+                      <li key={c.key} className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                        <span>
+                          <span className="font-medium">{c.label}</span>{" "}
+                          <span className="text-muted-foreground">{c.prompt}</span>
+                          <span className="block text-xs text-muted-foreground">
+                            {done ? `Done ${new Date(done).toLocaleDateString()}` : isDue ? "Due now" : `Due ${due.toLocaleDateString()}`}
+                          </span>
+                        </span>
+                        {!done && (
+                          <button type="button" onClick={() => markCheckin(c.key)} className="border border-border px-3 py-2 hover:bg-secondary">
+                            Mark done
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+
             <p className="mt-8 text-sm text-muted-foreground">Retake this in 30 days.</p>
+            {tool.safetyLine && <p className="mt-6 text-xs text-muted-foreground">{tool.safetyLine}</p>}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3 print:hidden">
             <button
               type="button"
+              disabled={emailState !== "done"}
               onClick={() => {
                 trackEvent("resource_printed", { tool: tool.slug });
                 window.print();
               }}
               className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm font-medium hover:bg-secondary"
             >
-              <Printer className="h-4 w-4" aria-hidden="true" /> Print or save as PDF
+              <Printer className="h-4 w-4" aria-hidden="true" /> Download my result as an A4 PDF
             </button>
+            {emailState !== "done" && (
+              <p className="self-center text-sm text-muted-foreground">Save your result by email below to unlock the PDF.</p>
+            )}
             <button type="button" onClick={startAgain} className="px-3 py-3 text-sm underline">Retake this check</button>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 print:hidden">
+            <span className="text-sm text-muted-foreground">Share this tool, not your result:</span>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`${tool.title}: ${tool.promise} ${typeof window !== "undefined" ? window.location.origin : ""}/resources/${tool.slug}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-border px-4 py-2 text-sm hover:bg-secondary"
+            >
+              Share on WhatsApp
+            </a>
+            <button type="button" onClick={shareTool} className="border border-border px-4 py-2 text-sm hover:bg-secondary">
+              {copied ? "Link copied" : "Copy link"}
+            </button>
+            <button type="button" onClick={shareTool} className="border border-border px-4 py-2 text-sm hover:bg-secondary">
+              Send to a colleague
+            </button>
           </div>
 
           <form onSubmit={saveByEmail} className="mt-8 border border-border bg-card p-6 print:hidden" aria-labelledby="email-title">
@@ -394,12 +482,20 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
         >
           Chat with TEF on WhatsApp
         </a>
+        {tool.softLink && (
+          <p className="mt-4 text-sm">
+            <Link to={tool.softLink.href as "/"} className="underline underline-offset-4">{tool.softLink.label}</Link>
+          </p>
+        )}
         {tool.goDeeper && (
           <p className="mt-6 text-sm">
             <Link to={tool.goDeeper.href as "/"} className="underline underline-offset-4">{tool.goDeeper.label}</Link>
           </p>
         )}
       </section>
+      {tool.safetyLine && (
+        <footer className="mx-auto max-w-3xl px-5 pb-12 pt-4 text-xs text-muted-foreground sm:px-8">{tool.safetyLine}</footer>
+      )}
     </main>
   );
 }

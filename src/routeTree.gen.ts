@@ -20,7 +20,17 @@ import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as Resources90DayPlanRouteImport } from './routes/resources.90-day-plan'
+import { Route as ResourcesDearLeaderRouteImport } from './routes/resources.dear-leader'
+import { Route as ResourcesManagersWeeklyToolkitRouteImport } from './routes/resources.managers-weekly-toolkit'
+import { Route as ResourcesOwnersDelegationToolkitRouteImport } from './routes/resources.owners-delegation-toolkit'
+import { Route as ResourcesSalesHandoverToolkitRouteImport } from './routes/resources.sales-handover-toolkit'
+import { Route as ResourcesSchoolTrainingBriefRouteImport } from './routes/resources.school-training-brief'
+import { Route as ResourcesTeacherRetentionChecklistRouteImport } from './routes/resources.teacher-retention-checklist'
+import { Route as ResourcesTeamLeaderAuditRouteImport } from './routes/resources.team-leader-audit'
+import { Route as ResourcesWellnessAuditRouteImport } from './routes/resources.wellness-audit'
 import { Route as ResourcesWorkforceCheckInRouteImport } from './routes/resources.workforce-check-in'
+import { Route as ResourcesWorkforceCheckInFullRouteImport } from './routes/resources.workforce-check-in-full'
 import { Route as SponsorIndexRouteImport } from './routes/sponsor.index'
 import { Route as SponsorCodeRouteImport } from './routes/sponsor.$code'
 import { Route as BlogCategoryCategoryRouteImport } from './routes/blog.category.$category'
@@ -80,10 +90,67 @@ const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
   path: '/resources/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Resources90DayPlanRoute = Resources90DayPlanRouteImport.update({
+  id: '/resources/90-day-plan',
+  path: '/resources/90-day-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesDearLeaderRoute = ResourcesDearLeaderRouteImport.update({
+  id: '/resources/dear-leader',
+  path: '/resources/dear-leader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesManagersWeeklyToolkitRoute =
+  ResourcesManagersWeeklyToolkitRouteImport.update({
+    id: '/resources/managers-weekly-toolkit',
+    path: '/resources/managers-weekly-toolkit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesOwnersDelegationToolkitRoute =
+  ResourcesOwnersDelegationToolkitRouteImport.update({
+    id: '/resources/owners-delegation-toolkit',
+    path: '/resources/owners-delegation-toolkit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesSalesHandoverToolkitRoute =
+  ResourcesSalesHandoverToolkitRouteImport.update({
+    id: '/resources/sales-handover-toolkit',
+    path: '/resources/sales-handover-toolkit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesSchoolTrainingBriefRoute =
+  ResourcesSchoolTrainingBriefRouteImport.update({
+    id: '/resources/school-training-brief',
+    path: '/resources/school-training-brief',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTeacherRetentionChecklistRoute =
+  ResourcesTeacherRetentionChecklistRouteImport.update({
+    id: '/resources/teacher-retention-checklist',
+    path: '/resources/teacher-retention-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTeamLeaderAuditRoute =
+  ResourcesTeamLeaderAuditRouteImport.update({
+    id: '/resources/team-leader-audit',
+    path: '/resources/team-leader-audit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesWellnessAuditRoute = ResourcesWellnessAuditRouteImport.update({
+  id: '/resources/wellness-audit',
+  path: '/resources/wellness-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesWorkforceCheckInRoute =
   ResourcesWorkforceCheckInRouteImport.update({
     id: '/resources/workforce-check-in',
     path: '/resources/workforce-check-in',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesWorkforceCheckInFullRoute =
+  ResourcesWorkforceCheckInFullRouteImport.update({
+    id: '/resources/workforce-check-in-full',
+    path: '/resources/workforce-check-in-full',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SponsorIndexRoute = SponsorIndexRouteImport.update({
@@ -112,7 +179,17 @@ export interface FileRoutesByFullPath {
   '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/90-day-plan': typeof Resources90DayPlanRoute
+  '/resources/dear-leader': typeof ResourcesDearLeaderRoute
+  '/resources/managers-weekly-toolkit': typeof ResourcesManagersWeeklyToolkitRoute
+  '/resources/owners-delegation-toolkit': typeof ResourcesOwnersDelegationToolkitRoute
+  '/resources/sales-handover-toolkit': typeof ResourcesSalesHandoverToolkitRoute
+  '/resources/school-training-brief': typeof ResourcesSchoolTrainingBriefRoute
+  '/resources/teacher-retention-checklist': typeof ResourcesTeacherRetentionChecklistRoute
+  '/resources/team-leader-audit': typeof ResourcesTeamLeaderAuditRoute
+  '/resources/wellness-audit': typeof ResourcesWellnessAuditRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
+  '/resources/workforce-check-in-full': typeof ResourcesWorkforceCheckInFullRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/resources/': typeof ResourcesIndexRoute
@@ -129,7 +206,17 @@ export interface FileRoutesByTo {
   '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/90-day-plan': typeof Resources90DayPlanRoute
+  '/resources/dear-leader': typeof ResourcesDearLeaderRoute
+  '/resources/managers-weekly-toolkit': typeof ResourcesManagersWeeklyToolkitRoute
+  '/resources/owners-delegation-toolkit': typeof ResourcesOwnersDelegationToolkitRoute
+  '/resources/sales-handover-toolkit': typeof ResourcesSalesHandoverToolkitRoute
+  '/resources/school-training-brief': typeof ResourcesSchoolTrainingBriefRoute
+  '/resources/teacher-retention-checklist': typeof ResourcesTeacherRetentionChecklistRoute
+  '/resources/team-leader-audit': typeof ResourcesTeamLeaderAuditRoute
+  '/resources/wellness-audit': typeof ResourcesWellnessAuditRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
+  '/resources/workforce-check-in-full': typeof ResourcesWorkforceCheckInFullRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog': typeof BlogIndexRoute
   '/resources': typeof ResourcesIndexRoute
@@ -147,7 +234,17 @@ export interface FileRoutesById {
   '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/resources/90-day-plan': typeof Resources90DayPlanRoute
+  '/resources/dear-leader': typeof ResourcesDearLeaderRoute
+  '/resources/managers-weekly-toolkit': typeof ResourcesManagersWeeklyToolkitRoute
+  '/resources/owners-delegation-toolkit': typeof ResourcesOwnersDelegationToolkitRoute
+  '/resources/sales-handover-toolkit': typeof ResourcesSalesHandoverToolkitRoute
+  '/resources/school-training-brief': typeof ResourcesSchoolTrainingBriefRoute
+  '/resources/teacher-retention-checklist': typeof ResourcesTeacherRetentionChecklistRoute
+  '/resources/team-leader-audit': typeof ResourcesTeamLeaderAuditRoute
+  '/resources/wellness-audit': typeof ResourcesWellnessAuditRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
+  '/resources/workforce-check-in-full': typeof ResourcesWorkforceCheckInFullRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/resources/': typeof ResourcesIndexRoute
@@ -166,7 +263,17 @@ export interface FileRouteTypes {
     | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/90-day-plan'
+    | '/resources/dear-leader'
+    | '/resources/managers-weekly-toolkit'
+    | '/resources/owners-delegation-toolkit'
+    | '/resources/sales-handover-toolkit'
+    | '/resources/school-training-brief'
+    | '/resources/teacher-retention-checklist'
+    | '/resources/team-leader-audit'
+    | '/resources/wellness-audit'
     | '/resources/workforce-check-in'
+    | '/resources/workforce-check-in-full'
     | '/sponsor/$code'
     | '/blog/'
     | '/resources/'
@@ -183,7 +290,17 @@ export interface FileRouteTypes {
     | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/90-day-plan'
+    | '/resources/dear-leader'
+    | '/resources/managers-weekly-toolkit'
+    | '/resources/owners-delegation-toolkit'
+    | '/resources/sales-handover-toolkit'
+    | '/resources/school-training-brief'
+    | '/resources/teacher-retention-checklist'
+    | '/resources/team-leader-audit'
+    | '/resources/wellness-audit'
     | '/resources/workforce-check-in'
+    | '/resources/workforce-check-in-full'
     | '/sponsor/$code'
     | '/blog'
     | '/resources'
@@ -200,7 +317,17 @@ export interface FileRouteTypes {
     | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
+    | '/resources/90-day-plan'
+    | '/resources/dear-leader'
+    | '/resources/managers-weekly-toolkit'
+    | '/resources/owners-delegation-toolkit'
+    | '/resources/sales-handover-toolkit'
+    | '/resources/school-training-brief'
+    | '/resources/teacher-retention-checklist'
+    | '/resources/team-leader-audit'
+    | '/resources/wellness-audit'
     | '/resources/workforce-check-in'
+    | '/resources/workforce-check-in-full'
     | '/sponsor/$code'
     | '/blog/'
     | '/resources/'
@@ -218,7 +345,17 @@ export interface RootRouteChildren {
   TgeiRoute: typeof TgeiRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  Resources90DayPlanRoute: typeof Resources90DayPlanRoute
+  ResourcesDearLeaderRoute: typeof ResourcesDearLeaderRoute
+  ResourcesManagersWeeklyToolkitRoute: typeof ResourcesManagersWeeklyToolkitRoute
+  ResourcesOwnersDelegationToolkitRoute: typeof ResourcesOwnersDelegationToolkitRoute
+  ResourcesSalesHandoverToolkitRoute: typeof ResourcesSalesHandoverToolkitRoute
+  ResourcesSchoolTrainingBriefRoute: typeof ResourcesSchoolTrainingBriefRoute
+  ResourcesTeacherRetentionChecklistRoute: typeof ResourcesTeacherRetentionChecklistRoute
+  ResourcesTeamLeaderAuditRoute: typeof ResourcesTeamLeaderAuditRoute
+  ResourcesWellnessAuditRoute: typeof ResourcesWellnessAuditRoute
   ResourcesWorkforceCheckInRoute: typeof ResourcesWorkforceCheckInRoute
+  ResourcesWorkforceCheckInFullRoute: typeof ResourcesWorkforceCheckInFullRoute
   SponsorCodeRoute: typeof SponsorCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
@@ -305,11 +442,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/90-day-plan': {
+      id: '/resources/90-day-plan'
+      path: '/resources/90-day-plan'
+      fullPath: '/resources/90-day-plan'
+      preLoaderRoute: typeof Resources90DayPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/dear-leader': {
+      id: '/resources/dear-leader'
+      path: '/resources/dear-leader'
+      fullPath: '/resources/dear-leader'
+      preLoaderRoute: typeof ResourcesDearLeaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/managers-weekly-toolkit': {
+      id: '/resources/managers-weekly-toolkit'
+      path: '/resources/managers-weekly-toolkit'
+      fullPath: '/resources/managers-weekly-toolkit'
+      preLoaderRoute: typeof ResourcesManagersWeeklyToolkitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/owners-delegation-toolkit': {
+      id: '/resources/owners-delegation-toolkit'
+      path: '/resources/owners-delegation-toolkit'
+      fullPath: '/resources/owners-delegation-toolkit'
+      preLoaderRoute: typeof ResourcesOwnersDelegationToolkitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/sales-handover-toolkit': {
+      id: '/resources/sales-handover-toolkit'
+      path: '/resources/sales-handover-toolkit'
+      fullPath: '/resources/sales-handover-toolkit'
+      preLoaderRoute: typeof ResourcesSalesHandoverToolkitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/school-training-brief': {
+      id: '/resources/school-training-brief'
+      path: '/resources/school-training-brief'
+      fullPath: '/resources/school-training-brief'
+      preLoaderRoute: typeof ResourcesSchoolTrainingBriefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/teacher-retention-checklist': {
+      id: '/resources/teacher-retention-checklist'
+      path: '/resources/teacher-retention-checklist'
+      fullPath: '/resources/teacher-retention-checklist'
+      preLoaderRoute: typeof ResourcesTeacherRetentionChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/team-leader-audit': {
+      id: '/resources/team-leader-audit'
+      path: '/resources/team-leader-audit'
+      fullPath: '/resources/team-leader-audit'
+      preLoaderRoute: typeof ResourcesTeamLeaderAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/wellness-audit': {
+      id: '/resources/wellness-audit'
+      path: '/resources/wellness-audit'
+      fullPath: '/resources/wellness-audit'
+      preLoaderRoute: typeof ResourcesWellnessAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources/workforce-check-in': {
       id: '/resources/workforce-check-in'
       path: '/resources/workforce-check-in'
       fullPath: '/resources/workforce-check-in'
       preLoaderRoute: typeof ResourcesWorkforceCheckInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/workforce-check-in-full': {
+      id: '/resources/workforce-check-in-full'
+      path: '/resources/workforce-check-in-full'
+      fullPath: '/resources/workforce-check-in-full'
+      preLoaderRoute: typeof ResourcesWorkforceCheckInFullRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sponsor/': {
@@ -346,7 +553,18 @@ const rootRouteChildren: RootRouteChildren = {
   TgeiRoute: TgeiRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  Resources90DayPlanRoute: Resources90DayPlanRoute,
+  ResourcesDearLeaderRoute: ResourcesDearLeaderRoute,
+  ResourcesManagersWeeklyToolkitRoute: ResourcesManagersWeeklyToolkitRoute,
+  ResourcesOwnersDelegationToolkitRoute: ResourcesOwnersDelegationToolkitRoute,
+  ResourcesSalesHandoverToolkitRoute: ResourcesSalesHandoverToolkitRoute,
+  ResourcesSchoolTrainingBriefRoute: ResourcesSchoolTrainingBriefRoute,
+  ResourcesTeacherRetentionChecklistRoute:
+    ResourcesTeacherRetentionChecklistRoute,
+  ResourcesTeamLeaderAuditRoute: ResourcesTeamLeaderAuditRoute,
+  ResourcesWellnessAuditRoute: ResourcesWellnessAuditRoute,
   ResourcesWorkforceCheckInRoute: ResourcesWorkforceCheckInRoute,
+  ResourcesWorkforceCheckInFullRoute: ResourcesWorkforceCheckInFullRoute,
   SponsorCodeRoute: SponsorCodeRoute,
   BlogIndexRoute: BlogIndexRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
