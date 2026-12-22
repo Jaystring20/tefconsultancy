@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Mail, Phone } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
+import { EditionCountdown } from "@/components/edition-countdown";
 
 import audiencePhoto from "@/assets/tgei/audience.jpg";
 import certificatesPhoto from "@/assets/tgei/certificates.jpg";
@@ -274,6 +275,10 @@ function TgeiPage() {
                 <dd className="mt-1 text-sm">March 2027, five schools, 30 veteran teachers</dd>
               </div>
             </dl>
+            <div className="mt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">Countdown to Edition Two</p>
+              <EditionCountdown className="mt-3 text-[var(--navy)]" />
+            </div>
           </div>
           <ArchPhoto
             src={audiencePhoto}

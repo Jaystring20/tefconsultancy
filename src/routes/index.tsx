@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { SiteNav } from "@/components/site-nav";
+import { EditionCountdown } from "@/components/edition-countdown";
 import { saveLead } from "@/lib/leads.functions";
 import {
   ArrowRight,
@@ -917,18 +918,18 @@ function GroundedEducator() {
   const pillars = [
     {
       icon: Users,
-      t: "Leadership Skills",
-      d: "Practical classroom and team leadership training that helps teachers lead with confidence beyond the blackboard.",
+      t: "Capacity Training",
+      d: "A training day in every school on AI for educators, leadership and practical technology in teaching.",
     },
     {
       icon: Sparkles,
       t: "Wellness & Health Checks",
-      d: "Free health checks, emotional strength and burnout-prevention tools because teachers who are well, raise students who thrive.",
+      d: "Health checks for veteran teachers before the celebration, so recognition never costs anyone their health.",
     },
     {
       icon: BookOpen,
-      t: "Gifts, Souvenirs & Refreshments",
-      d: "Souvenir packs with food and hygiene essentials, plus refreshments reminders that every teacher is seen, valued, and celebrated.",
+      t: "Appreciation & Projects",
+      d: "A joint day honouring veteran teachers, and a school improvement challenge where each teacher presents a real fix.",
     },
   ];
   return (
@@ -963,31 +964,34 @@ function GroundedEducator() {
               and free health checks, gifts and souvenir packs, and
               refreshments that make every teacher feel truly seen.
             </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              {[
-                { d: "September 22, 2026", l: "Next edition" },
-                { d: "January 2027", l: "Following edition" },
-              ].map((e) => (
-                <div
-                  key={e.d}
-                  className="border border-gold/40 bg-card px-5 py-4 flex items-center gap-4"
-                >
-                  <Calendar className="h-5 w-5 text-gold" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                      {e.l}
-                    </p>
-                    <p className="font-display text-lg mt-1">{e.d}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="grid gap-4 pt-2 sm:grid-cols-2">
+              <div className="border border-border bg-card px-5 py-4">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Edition One · held</p>
+                <p className="font-display text-lg mt-1">22 September 2026</p>
+                <p className="text-sm text-muted-foreground mt-1">Two schools in Ibadan, with the Ministry's backing.</p>
+              </div>
+              <div className="border border-gold/60 bg-card px-5 py-4">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-gold">Edition Two · next</p>
+                <p className="font-display text-lg mt-1">March 2027</p>
+                <p className="text-sm text-muted-foreground mt-1">Five schools, 30 veteran teachers honoured.</p>
+                <EditionCountdown className="mt-4 text-foreground" />
+              </div>
             </div>
-            <Link
-              to="/tgei"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-gold transition"
-            >
-              Explore the Grounded Educator Initiative <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                to="/tgei"
+                className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+              >
+                Explore the initiative <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/tgei"
+                hash="partner"
+                className="inline-flex items-center gap-2 border border-foreground px-6 py-3 text-sm font-medium hover:bg-secondary transition"
+              >
+                Partner with us
+              </Link>
+            </div>
           </div>
           <div className="mt-10 grid sm:grid-cols-3 gap-8">
             {pillars.map((p) => (
