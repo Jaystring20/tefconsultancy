@@ -388,7 +388,7 @@ function TgeiPage() {
                 ))}
               </dl>
               <p className="mt-8 leading-relaxed text-[var(--muted)]">
-                Tuesday 22 September 2026, 2pm to 4pm, after school hours at the Ministry's request. Wesley College of Science and Methodist Secondary Grammar School, Elekuro.
+                Tuesday 22 September 2026, 2pm to 4pm, after school hours at the Ministry's request. Wesley College of Science and Unique Nursery &amp; Primary School.
               </p>
               <ArchPhoto
                 src={leafletPhoto}
