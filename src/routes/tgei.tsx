@@ -259,7 +259,7 @@ function TgeiPage() {
               </a>
               <a
                 href="#downloads"
-                className="inline-flex items-center gap-2 rounded-sm border-2 border-[var(--gold)] px-6 py-3 font-semibold text-[var(--cream)] hover:bg-[var(--navy-2)]"
+                className="inline-flex items-center gap-2 rounded-sm border-2 border-[var(--gold)] px-6 py-3 font-semibold text-[var(--navy)] hover:bg-[var(--sand)]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Download the brochure
               </a>
@@ -517,7 +517,7 @@ function TgeiPage() {
               <a
                 href="/downloads/tgei-programme-brochure.pptx"
                 download
-                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 hover:bg-[var(--navy-2)]"
+                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 text-[var(--navy)] hover:bg-[var(--sand)]"
               >
                 <span>
                   <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Programme brochure</span>
@@ -528,7 +528,7 @@ function TgeiPage() {
               <a
                 href="/downloads/tgei-partnership-brochure.pptx"
                 download
-                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 hover:bg-[var(--navy-2)]"
+                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 text-[var(--navy)] hover:bg-[var(--sand)]"
               >
                 <span>
                   <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Partnership brochure</span>
