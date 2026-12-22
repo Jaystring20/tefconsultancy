@@ -520,28 +520,37 @@ function TgeiPage() {
               Read more, and share it.
             </h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <a
-                href="/downloads/tgei-programme-brochure.pptx"
-                download
-                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 text-[var(--navy)] hover:bg-[var(--sand)]"
-              >
-                <span>
-                  <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Programme brochure</span>
-                  <span className="mt-1 block text-sm text-[var(--muted)]">What the programme is, the editions and how it works. PowerPoint, 1.1 MB.</span>
-                </span>
-                <Download className="h-6 w-6 shrink-0 text-[var(--navy)]" aria-hidden="true" />
-              </a>
-              <a
-                href="/downloads/tgei-partnership-brochure.pptx"
-                download
-                className="group flex items-center justify-between gap-4 border-2 border-[var(--gold)] p-6 text-[var(--navy)] hover:bg-[var(--sand)]"
-              >
-                <span>
-                  <span className="block text-lg font-bold" style={{ fontFamily: DISPLAY }}>Partnership brochure</span>
-                  <span className="mt-1 block text-sm text-[var(--muted)]">Partner levels, what partners gain and how to give. PowerPoint, 1.1 MB.</span>
-                </span>
-                <Download className="h-6 w-6 shrink-0 text-[var(--navy)]" aria-hidden="true" />
-              </a>
+              {[
+                {
+                  title: "Programme brochure",
+                  body: "What the programme is, the editions and how it works.",
+                  pdf: "/downloads/tgei-programme-brochure.pdf",
+                  ppt: "/downloads/tgei-programme-brochure.pptx",
+                },
+                {
+                  title: "Partnership brochure",
+                  body: "Partner levels, what partners gain and how to give.",
+                  pdf: "/downloads/tgei-partnership-brochure.pdf",
+                  ppt: "/downloads/tgei-partnership-brochure.pptx",
+                },
+              ].map((b) => (
+                <div key={b.title} className="flex flex-col gap-4 border-2 border-[var(--gold)] p-6 text-[var(--navy)]">
+                  <div>
+                    <p className="text-lg font-bold" style={{ fontFamily: DISPLAY }}>{b.title}</p>
+                    <p className="mt-1 text-sm text-[var(--muted)]">{b.body}</p>
+                  </div>
+                  <a
+                    href={b.pdf}
+                    download
+                    className="inline-flex items-center justify-center gap-2 bg-[var(--gold)] px-5 py-3 font-semibold text-[var(--navy)] hover:brightness-95"
+                  >
+                    <Download className="h-5 w-5" aria-hidden="true" /> Download PDF
+                  </a>
+                  <a href={b.ppt} download className="self-start text-sm font-medium text-[var(--navy)] underline underline-offset-4 hover:text-[var(--gold-text)]">
+                    Or download the PowerPoint version
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </section>
