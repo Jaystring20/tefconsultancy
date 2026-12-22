@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Mail, Phone } from "lucide-react";
+import { SiteNav } from "@/components/site-nav";
 
 import audiencePhoto from "@/assets/tgei/audience.jpg";
 import certificatesPhoto from "@/assets/tgei/certificates.jpg";
@@ -184,21 +185,24 @@ function TgeiPage() {
         Skip to content
       </a>
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <Link to="/" className="text-base font-semibold sm:text-lg" style={{ fontFamily: DISPLAY }}>
-          The Esther Festus Consultancy
-        </Link>
-        <nav aria-label="Initiative" className="flex items-center gap-4 text-sm font-medium">
-          <a href="#programme" className="hidden hover:underline sm:inline">Programme</a>
-          <a href="#partner" className="hidden hover:underline sm:inline">Partner</a>
-          <a href="#downloads" className="hidden hover:underline sm:inline">Brochures</a>
-          <a
-            href="#partner"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-[var(--gold)] px-4 py-2 font-semibold text-[var(--teal-ink)] hover:brightness-95"
-          >
-            Partner
-          </a>
-        </nav>
+      <header
+        className="sticky top-0 z-50 bg-[var(--cream)] text-[var(--teal-ink)] border-b border-[var(--teal)]/15"
+        style={{
+          ["--nav-panel" as string]: "var(--cream)",
+          ["--nav-ink" as string]: "var(--teal-ink)",
+          ["--nav-accent" as string]: "var(--gold)",
+          ["--nav-accent-ink" as string]: "var(--teal-ink)",
+        }}
+      >
+        <SiteNav
+          brand={
+            <Link to="/" className="text-base font-semibold sm:text-lg" style={{ fontFamily: DISPLAY }}>
+              The Esther Festus Consultancy
+            </Link>
+          }
+          bookHref="/tgei#partner"
+          bookLabel="Partner"
+        />
       </header>
 
       <div id="main">
