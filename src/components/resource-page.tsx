@@ -374,7 +374,7 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
             )}
 
             {lastScore && (
-              <div className="mt-8 border-t border-border pt-6">
+              <div className="mt-8 border-t border-border pt-6 print:hidden">
                 <p className="font-display text-xl">Your check-ins</p>
                 <ul className="mt-3 space-y-3">
                   {CHECKINS.map((c) => {
