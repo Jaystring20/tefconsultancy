@@ -111,7 +111,7 @@ function Nav() {
             height={36}
             className="h-9 w-9 object-contain"
           />
-          <span className="font-display text-lg tracking-tight">&nbsp;The Esther Festus</span>
+          <span className="font-display text-base sm:text-lg tracking-tight whitespace-nowrap">&nbsp;The Esther Festus</span>
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
             Consultancy
           </span>
@@ -127,9 +127,9 @@ function Nav() {
         <a
           href="#contact"
           onClick={() => trackEvent("consultation_click", { source: "nav" })}
-          className="inline-flex items-center gap-2 text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
+          className="inline-flex items-center gap-2 whitespace-nowrap text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
         >
-          Book Consultation <ArrowRight className="h-3.5 w-3.5" />
+          Book<span className="hidden sm:inline">&nbsp;Consultation</span> <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </div>
     </header>
@@ -231,7 +231,7 @@ function Hero() {
               Leadership · Wellness · Impact
             </span>
           </div>
-          <h1 className="font-display text-[2.5rem] sm:text-5xl lg:text-[4.25rem] leading-[1.05] text-foreground">
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[4.25rem] leading-[1.08] text-foreground">
             Great leadership is not built on pressure.
             <span className="block italic text-foreground/80">
               It is built on clarity, wellness, and structure.
