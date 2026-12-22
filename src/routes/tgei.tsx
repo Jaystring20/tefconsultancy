@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Mail, Phone } from "lucide-react";
-import { SiteNav } from "@/components/site-nav";
+import { SiteNav, MobileTabBar } from "@/components/site-nav";
 import { EditionCountdown } from "@/components/edition-countdown";
 
 import audiencePhoto from "@/assets/tgei/audience.jpg";
@@ -234,6 +234,7 @@ function TgeiPage() {
           bookLabel="Partner"
         />
       </header>
+      <MobileTabBar />
 
       <div id="main">
         {/* Hero */}

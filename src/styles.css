@@ -95,3 +95,10 @@
     background: linear-gradient(to right, transparent, var(--gold), transparent);
   }
 }
+
+/* Keep page content clear of the phone tab bar (h-16) and the iOS home indicator. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

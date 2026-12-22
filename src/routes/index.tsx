@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { SiteNav } from "@/components/site-nav";
+import { SiteNav, MobileTabBar } from "@/components/site-nav";
 import { EditionCountdown } from "@/components/edition-countdown";
 import { saveLead } from "@/lib/leads.functions";
 import {
@@ -103,6 +103,7 @@ export const Route = createFileRoute("/")({
 
 function Nav() {
   return (
+    <>
     <header
       className="fixed top-0 inset-x-0 z-50 bg-background border-b border-border/60 text-foreground"
       style={{
@@ -133,6 +134,8 @@ function Nav() {
         onBookClick={() => trackEvent("consultation_click", { source: "nav" })}
       />
     </header>
+    <MobileTabBar onBookClick={() => trackEvent("consultation_click", { source: "tab" })} />
+    </>
   );
 }
 
