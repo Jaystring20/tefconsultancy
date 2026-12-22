@@ -13,13 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as PartnershipRouteImport } from './routes/partnership'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SchoolsRouteImport } from './routes/schools'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TgeiRouteImport } from './routes/tgei'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesWorkforceCheckInRouteImport } from './routes/resources.workforce-check-in'
 import { Route as SponsorIndexRouteImport } from './routes/sponsor.index'
 import { Route as SponsorCodeRouteImport } from './routes/sponsor.$code'
@@ -43,11 +43,6 @@ const PartnershipRoute = PartnershipRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesRoute = ResourcesRouteImport.update({
-  id: '/resources',
-  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SchoolsRoute = SchoolsRouteImport.update({
@@ -80,11 +75,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesWorkforceCheckInRoute =
   ResourcesWorkforceCheckInRouteImport.update({
-    id: '/workforce-check-in',
-    path: '/workforce-check-in',
-    getParentRoute: () => ResourcesRoute,
+    id: '/resources/workforce-check-in',
+    path: '/resources/workforce-check-in',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const SponsorIndexRoute = SponsorIndexRouteImport.update({
   id: '/sponsor/',
@@ -107,7 +107,6 @@ export interface FileRoutesByFullPath {
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
   '/privacy': typeof PrivacyRoute
-  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tgei': typeof TgeiRoute
@@ -116,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
 }
@@ -124,7 +124,6 @@ export interface FileRoutesByTo {
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
   '/privacy': typeof PrivacyRoute
-  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tgei': typeof TgeiRoute
@@ -133,6 +132,7 @@ export interface FileRoutesByTo {
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog': typeof BlogIndexRoute
+  '/resources': typeof ResourcesIndexRoute
   '/sponsor': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
 }
@@ -142,7 +142,6 @@ export interface FileRoutesById {
   '/analytics': typeof AnalyticsRoute
   '/partnership': typeof PartnershipRoute
   '/privacy': typeof PrivacyRoute
-  '/resources': typeof ResourcesRouteWithChildren
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tgei': typeof TgeiRoute
@@ -151,6 +150,7 @@ export interface FileRoutesById {
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
   '/sponsor/$code': typeof SponsorCodeRoute
   '/blog/': typeof BlogIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/sponsor/': typeof SponsorIndexRoute
   '/blog/category/$category': typeof BlogCategoryCategoryRoute
 }
@@ -161,7 +161,6 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/partnership'
     | '/privacy'
-    | '/resources'
     | '/schools'
     | '/sitemap.xml'
     | '/tgei'
@@ -170,6 +169,7 @@ export interface FileRouteTypes {
     | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog/'
+    | '/resources/'
     | '/sponsor/'
     | '/blog/category/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -178,7 +178,6 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/partnership'
     | '/privacy'
-    | '/resources'
     | '/schools'
     | '/sitemap.xml'
     | '/tgei'
@@ -187,6 +186,7 @@ export interface FileRouteTypes {
     | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog'
+    | '/resources'
     | '/sponsor'
     | '/blog/category/$category'
   id:
@@ -195,7 +195,6 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/partnership'
     | '/privacy'
-    | '/resources'
     | '/schools'
     | '/sitemap.xml'
     | '/tgei'
@@ -204,6 +203,7 @@ export interface FileRouteTypes {
     | '/resources/workforce-check-in'
     | '/sponsor/$code'
     | '/blog/'
+    | '/resources/'
     | '/sponsor/'
     | '/blog/category/$category'
   fileRoutesById: FileRoutesById
@@ -213,14 +213,15 @@ export interface RootRouteChildren {
   AnalyticsRoute: typeof AnalyticsRoute
   PartnershipRoute: typeof PartnershipRoute
   PrivacyRoute: typeof PrivacyRoute
-  ResourcesRoute: typeof ResourcesRouteWithChildren
   SchoolsRoute: typeof SchoolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TgeiRoute: typeof TgeiRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ResourcesWorkforceCheckInRoute: typeof ResourcesWorkforceCheckInRoute
   SponsorCodeRoute: typeof SponsorCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
   SponsorIndexRoute: typeof SponsorIndexRoute
   BlogCategoryCategoryRoute: typeof BlogCategoryCategoryRoute
 }
@@ -253,13 +254,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources': {
-      id: '/resources'
-      path: '/resources'
-      fullPath: '/resources'
-      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schools': {
@@ -304,12 +298,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources/workforce-check-in': {
       id: '/resources/workforce-check-in'
-      path: '/workforce-check-in'
+      path: '/resources/workforce-check-in'
       fullPath: '/resources/workforce-check-in'
       preLoaderRoute: typeof ResourcesWorkforceCheckInRouteImport
-      parentRoute: typeof ResourcesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/sponsor/': {
       id: '/sponsor/'
@@ -335,31 +336,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface ResourcesRouteChildren {
-  ResourcesWorkforceCheckInRoute: typeof ResourcesWorkforceCheckInRoute
-}
-
-const ResourcesRouteChildren: ResourcesRouteChildren = {
-  ResourcesWorkforceCheckInRoute: ResourcesWorkforceCheckInRoute,
-}
-
-const ResourcesRouteWithChildren = ResourcesRoute._addFileChildren(
-  ResourcesRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
   PartnershipRoute: PartnershipRoute,
   PrivacyRoute: PrivacyRoute,
-  ResourcesRoute: ResourcesRouteWithChildren,
   SchoolsRoute: SchoolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TgeiRoute: TgeiRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ResourcesWorkforceCheckInRoute: ResourcesWorkforceCheckInRoute,
   SponsorCodeRoute: SponsorCodeRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
   SponsorIndexRoute: SponsorIndexRoute,
   BlogCategoryCategoryRoute: BlogCategoryCategoryRoute,
 }

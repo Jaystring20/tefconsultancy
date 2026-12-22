@@ -119,7 +119,7 @@ export function getScoreBand(score: number | null): ScoreBand {
 
 function roundedAverage(values: number[]) {
   if (values.length === 0) return null;
-  return Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10;
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
 function validAnswers(values: CheckinAnswer[]) {
@@ -151,6 +151,10 @@ export function calculateOutlookScores(answers: CheckinAnswer[]) {
       score: typeof value === "number" && value >= 1 && value <= 5 ? value : null,
     };
   });
+}
+
+export function needsWellbeingGuidance(score: number | null) {
+  return score !== null && score <= 3;
 }
 
 export function calculateGroupSectionScores(answerSets: CheckinAnswer[][]): SectionScore[] {

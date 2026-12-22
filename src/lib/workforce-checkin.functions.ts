@@ -119,8 +119,8 @@ export const submitWorkforceCheckin = createServerFn({ method: "POST" })
 
     const { error } = await supabaseAdmin.from("workforce_checkin_responses").insert({
       group_id: groupId,
-      answers: data.answers as Json,
-      comments: data.comments as Json,
+      answers: data.answers as NonNullable<Json>,
+      comments: data.comments as NonNullable<Json>,
     });
 
     if (error) {

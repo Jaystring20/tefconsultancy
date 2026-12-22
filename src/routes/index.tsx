@@ -121,7 +121,7 @@ function Nav() {
           <a href="#services" className="hover:text-foreground transition">Services</a>
           <a href="#about" className="hover:text-foreground transition">About</a>
           <a href="/blog" className="hover:text-foreground transition">Journal</a>
-          <a href="/resources" className="hover:text-foreground transition">Resources</a>
+          <Link to="/resources" className="hover:text-foreground transition">Resources</Link>
           <a href="#contact" className="hover:text-foreground transition">Contact</a>
         </nav>
         <a
@@ -132,6 +132,9 @@ function Nav() {
           Book<span className="hidden sm:inline">&nbsp;Consultation</span> <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </div>
+      <nav aria-label="Mobile navigation" className="flex justify-end border-t border-border/40 px-6 py-2 text-sm md:hidden">
+        <Link to="/resources" className="text-muted-foreground hover:text-foreground">Resources <ArrowRight className="ml-1 inline h-3 w-3" /></Link>
+      </nav>
     </header>
   );
 }

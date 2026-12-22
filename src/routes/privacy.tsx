@@ -85,14 +85,14 @@ function PrivacyPage() {
               The website also records selected actions such as guide views and downloads, consultation, workshop and speaking clicks, partnership clicks, and form submissions. These records include the action, brief page context, the referring page, and a random session code held in this browser tab. They do not include your check-in answers. The Consultancy’s authorised administrators can view these records in the site dashboard.
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Page visits, time on page, page speed, and errors are recorded for every visitor, without cookies and without identifying anyone. Privacy rules differ by country; please check with someone who knows the rules where your visitors are.
+              Page visits, time on page, page speed, and errors are recorded for every visitor, without cookies and without identifying anyone.
             </p>
           </section>
 
           <section className="border-t border-border pt-7">
             <h2 className="font-display text-2xl">Where information goes</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Check-in answers, team details, and site records are held in the website’s Lovable Cloud database and are available only to the app’s protected server functions and authorised administrators. The website loads its typefaces from Google Fonts. If you follow a link to Instagram, WhatsApp, Selar, or another outside service, that service has its own privacy practices and may receive information about your visit.
+              Check-in answers and team details are held in the website’s Lovable Cloud database. The website checks your private team link before sharing a summary. Individual response records are not available through the public website. Other site records are available to authorised administrators. Administrator sign-in saves a session in the browser so the dashboard can recognise the signed-in account. The website loads its typefaces from Google Fonts, which receives your browser’s request for them. If you follow a link to Instagram, WhatsApp, Selar, or another outside service, that service has its own privacy practices and may receive information about your visit.
             </p>
           </section>
 

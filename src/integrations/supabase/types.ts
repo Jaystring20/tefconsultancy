@@ -30,6 +30,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           category: Database["public"]["Enums"]["blog_category"]
@@ -67,15 +68,16 @@ export type Database = {
           created_at: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           referrer: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           referrer?: string | null
           session_id?: string | null
         }
@@ -83,7 +85,7 @@ export type Database = {
           created_at?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           referrer?: string | null
           session_id?: string | null
         }
@@ -98,6 +100,7 @@ export type Database = {
           name: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -134,6 +137,7 @@ export type Database = {
           status: Database["public"]["Enums"]["sponsorship_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -177,6 +181,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -200,6 +205,7 @@ export type Database = {
           leader_token_hash: string
           organisation_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -220,22 +226,23 @@ export type Database = {
       }
       workforce_checkin_responses: {
         Row: {
-          answers: Json
-          comments: Json
+          answers: NonNullable<Json>
+          comments: NonNullable<Json>
           created_at: string
           group_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
-          answers: Json
-          comments?: Json
+          answers: NonNullable<Json>
+          comments?: NonNullable<Json>
           created_at?: string
           group_id?: string | null
           id?: string
         }
         Update: {
-          answers?: Json
-          comments?: Json
+          answers?: NonNullable<Json>
+          comments?: NonNullable<Json>
           created_at?: string
           group_id?: string | null
           id?: string

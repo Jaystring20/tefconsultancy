@@ -21,7 +21,15 @@ export const Route = createFileRoute("/blog/$slug")({
     const url = `https://tefconsultancy.lovable.app/blog/${params.slug}`;
     if (!post) {
       return {
-        meta: [{ title: "Article | The Esther Festus Consultancy" }],
+        meta: [
+          { title: "Unavailable Article | The Esther Festus Consultancy" },
+          { name: "description", content: "This article is currently unavailable in The Esther Festus Consultancy Journal." },
+          { property: "og:title", content: "Unavailable Article | The Esther Festus Consultancy" },
+          { property: "og:description", content: "This article is currently unavailable in the Journal." },
+          { property: "og:type", content: "article" },
+          { name: "twitter:card", content: "summary" },
+          { name: "robots", content: "noindex" },
+        ],
         links: [{ rel: "canonical", href: url }],
       };
     }
@@ -42,7 +50,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: post.title },
         { name: "twitter:description", content: post.excerpt },
-        ...(post.cover_image
+        ...(post.cover_image?.startsWith("https://")
           ? [
               { property: "og:image", content: post.cover_image },
               { name: "twitter:image", content: post.cover_image },
@@ -70,7 +78,7 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   errorComponent: ({ error }) => (
     <main className="min-h-screen flex items-center justify-center px-6">
-      <p className="text-sm text-muted-foreground">{error.message}</p>
+      <p className="text-sm text-muted-foreground">{error instanceof Error ? error.message : "This page could not be loaded."}</p>
     </main>
   ),
   notFoundComponent: () => (

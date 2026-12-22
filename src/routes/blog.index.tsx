@@ -47,7 +47,7 @@ export const Route = createFileRoute("/blog/")({
   }),
   errorComponent: ({ error }) => (
     <main className="min-h-screen flex items-center justify-center px-6">
-      <p className="text-sm text-muted-foreground">{error.message}</p>
+      <p className="text-sm text-muted-foreground">{error instanceof Error ? error.message : "This page could not be loaded."}</p>
     </main>
   ),
   notFoundComponent: () => (

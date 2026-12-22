@@ -1,1 +1,2 @@
 - Keep Workforce Check-In definitions and scoring in the client-safe `src/lib/workforce-checkin.ts`, and keep persistence and private team summaries in validated `*.functions.ts` handlers; this keeps scoring reusable while preventing browser access to raw survey rows.
+- Keep the resource hub in `resources.index.tsx` and each resource in a sibling leaf route; this lets the hub and tools render independently without a content parent hiding its children.
