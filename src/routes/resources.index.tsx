@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, ArrowLeft, Check, Clock3, Sparkles, Star, Quote, ShoppingBag } from "lucide-react";
 import logoImg from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
+import { ResourceToolsGrid } from "@/components/resource-tools-grid";
 
 export const Route = createFileRoute("/resources/")({
   head: () => ({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/resources/")({
         content:
           "Free tools from The Esther Festus for leaders, teams and families. Practical resources, ready in minutes.",
       },
-      { property: "og:url", content: "https://tefconsultancy.lovable.app/resources" },
+      { property: "og:url", content: "https://tefconsultancy.vercel.app/resources" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Free Resources | The Esther Festus Consultancy" },
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/resources/")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://tefconsultancy.lovable.app/resources" },
+      { rel: "canonical", href: "https://tefconsultancy.vercel.app/resources" },
     ],
   }),
   component: Resources,
@@ -127,6 +128,7 @@ const freeResources: FreeResource[] = [
 function Resources() {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <ResourceToolsGrid />
       <header className="border-b border-border/60">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">

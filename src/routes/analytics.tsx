@@ -18,13 +18,13 @@ export const Route = createFileRoute("/analytics")({
         content:
           "Private analytics dashboard for tracking form events and conversions.",
       },
-      { property: "og:url", content: "https://tefconsultancy.lovable.app/analytics" },
+      { property: "og:url", content: "https://tefconsultancy.vercel.app/analytics" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
-      { rel: "canonical", href: "https://tefconsultancy.lovable.app/analytics" },
+      { rel: "canonical", href: "https://tefconsultancy.vercel.app/analytics" },
     ],
   }),
   component: AnalyticsPage,

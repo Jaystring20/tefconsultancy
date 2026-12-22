@@ -34,7 +34,7 @@ export const Route = createFileRoute("/blog/category/$category")({
       { name: "robots", content: "noindex" },
     ] };
     const meta = CATEGORY_META[params.category];
-    const url = `https://tefconsultancy.lovable.app/blog/category/${params.category}`;
+    const url = `https://tefconsultancy.vercel.app/blog/category/${params.category}`;
     return {
       meta: [
         { title: `${meta.label} | The Esther Festus Consultancy Journal` },

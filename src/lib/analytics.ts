@@ -10,7 +10,15 @@ export type EventType =
   | "contact_submit"
   | "instagram_click"
   | "partner_click"
-  | "lead_capture";
+  | "lead_capture"
+  | "resource_opened"
+  | "resource_started"
+  | "resource_half"
+  | "resource_completed"
+  | "resource_printed"
+  | "resource_email_saved"
+  | "resource_next_click"
+  | "resource_whatsapp_click";
 
 function getSessionId(): string {
   if (typeof window === "undefined") return "";

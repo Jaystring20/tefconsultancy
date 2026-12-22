@@ -102,3 +102,29 @@
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Print: one A4 page for the result. Only the result block prints. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .resource-print,
+  .resource-print * {
+    visibility: visible;
+  }
+  .resource-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}

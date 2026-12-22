@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog/$slug")({
     context.queryClient.ensureQueryData(postQuery(params.slug)),
   head: ({ params, loaderData }) => {
     const post = loaderData;
-    const url = `https://tefconsultancy.lovable.app/blog/${params.slug}`;
+    const url = `https://tefconsultancy.vercel.app/blog/${params.slug}`;
     if (!post) {
       return {
         meta: [
