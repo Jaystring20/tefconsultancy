@@ -231,6 +231,20 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
       </section>
 
       <section id="checklist" className="mx-auto max-w-3xl scroll-mt-6 px-5 py-8 sm:px-8" aria-labelledby="checklist-title">
+        {tool.trackCards && (
+          <div className="mt-6">
+            <p className="text-sm text-muted-foreground">Choose your track</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {tool.trackCards.map((c) => (
+                <div key={c.label} className="border border-border bg-card p-4">
+                  <p className="font-medium">{c.label}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{c.detail}</p>
+                </div>
+              ))}
+            </div>
+            {tool.trackNote && <p className="mt-3 text-sm">{tool.trackNote}</p>}
+          </div>
+        )}
         <h2 id="checklist-title" className="font-display text-2xl">
           The checklist <span className="text-base font-normal text-muted-foreground">({tool.answerPrompt})</span>
         </h2>
@@ -389,6 +403,16 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
             )}
 
             <p className="mt-8 text-sm text-muted-foreground">Retake this in 30 days.</p>
+            {tool.rhythm && (
+              <div className="rhythm-card mt-8 border border-dashed border-foreground/40 p-5">
+                <p className="font-display text-lg">{tool.rhythm.title}</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {tool.rhythm.lines.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {tool.safetyLine && <p className="mt-6 text-xs text-muted-foreground">{tool.safetyLine}</p>}
           </div>
 
@@ -404,6 +428,19 @@ export function ResourcePage({ tool }: { tool: ResourceTool }) {
             >
               <Printer className="h-4 w-4" aria-hidden="true" /> Download my result as an A4 PDF
             </button>
+            {tool.rhythm && (
+              <button
+                type="button"
+                onClick={() => {
+                  document.body.dataset.print = "rhythm";
+                  window.print();
+                  delete document.body.dataset.print;
+                }}
+                className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm font-medium hover:bg-secondary"
+              >
+                <Printer className="h-4 w-4" aria-hidden="true" /> Print or save the weekly rhythm
+              </button>
+            )}
             {emailState !== "done" && (
               <p className="self-center text-sm text-muted-foreground">Save your result by email below to unlock the PDF.</p>
             )}

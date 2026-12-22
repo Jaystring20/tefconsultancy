@@ -33,4 +33,9 @@ export type ResourceTool = {
   // Wellness Audit has two checklists on one page; each is its own tool, and the hub lists the group.
   variants?: ResourceTool[];
   safetyLine?: string;
+  // 90-Day Plan: two track cards above the checklist. Display only; the score does not change.
+  trackCards?: { label: string; detail: string }[];
+  trackNote?: string;
+  // Manager's Weekly: a printable rhythm card under the result.
+  rhythm?: { title: string; lines: string[] };
 };

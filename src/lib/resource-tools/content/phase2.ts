@@ -174,6 +174,14 @@ export const managersWeekly: ResourceTool = {
     attention: "Your week is running you. Start with the rhythm below.",
   },
   goDeeper: { label: "Want your managers trained in this rhythm? Ask us about a manager training programme.", href: "/#contact" },
+  rhythm: {
+    title: "Your weekly rhythm",
+    lines: [
+      "Monday, 15 minutes: set the top three priorities with each person.",
+      "Tuesday to Thursday: one-to-ones of 20 minutes each, and remove blockers.",
+      "Friday, 15 minutes: review wins and blockers, thank someone, and plan next week.",
+    ],
+  },
 };
 
 export const ninetyDayPlan: ResourceTool = {
@@ -215,6 +223,11 @@ export const ninetyDayPlan: ResourceTool = {
     attention: "Settle your first step before you start, so the plan has a chance.",
   },
   goDeeper: { label: "Want a thinking partner for your next 90 days? Let's talk.", href: "/#contact" },
+  trackCards: [
+    { label: "Succession", detail: "Handing over or stepping into a leadership role" },
+    { label: "Growth", detail: "Growing revenue, reach, quality or capacity" },
+  ],
+  trackNote: "Doing both? One plan covers both.",
 };
 
 const wellnessSafety = "This is a self-reflection tool, not a medical or mental health assessment. If you are struggling, please speak to a health professional or someone you trust. If it is urgent, contact your local emergency number.";

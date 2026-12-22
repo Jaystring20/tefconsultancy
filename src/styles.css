@@ -127,4 +127,19 @@
   .print\:hidden {
     display: none !important;
   }
+  /* The weekly rhythm card prints on its own page. */
+  body[data-print="rhythm"] .resource-print,
+  body[data-print="rhythm"] .resource-print * {
+    visibility: hidden;
+  }
+  body[data-print="rhythm"] .rhythm-card,
+  body[data-print="rhythm"] .rhythm-card * {
+    visibility: visible;
+  }
+  body[data-print="rhythm"] .rhythm-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
 }
