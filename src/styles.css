@@ -143,3 +143,13 @@
     width: 100%;
   }
 }
+
+/* The weekly rhythm card stays out of the result print, and prints only from its own button. */
+@media print {
+  .rhythm-card {
+    display: none !important;
+  }
+  body[data-print="rhythm"] .rhythm-card {
+    display: block !important;
+  }
+}
