@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 
@@ -49,6 +50,72 @@ const C = {
   amber: "bg-[#D98E04] text-[#2A211B] hover:bg-[#C27E03]",
   gold: "border-[#B8860B]",
 };
+
+
+// Reveal on scroll: content is visible by default. Animation only starts once JS
+// runs, and never when the visitor prefers reduced motion.
+const REVEAL_CSS = `
+.tgei-motion [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.tgei-motion [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tgei-motion [data-reveal] { opacity: 1; transform: none; transition: none; } }
+`;
+
+function useTgeiMotion() {
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    const root = document.documentElement;
+    root.classList.add("tgei-motion");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      root.classList.remove("tgei-motion");
+    };
+  }, []);
+}
+
+// Tile motif: a 4 by 2 block of quarter circles, half circles, triangles and squares.
+// Decorative only, so it is hidden from screen readers. One block per section at most.
+const TILE_COLORS = { amber: "#D98E04", gold: "#B8860B", sand: "#F1E7D3", cream: "#FBF6EC" };
+const TILE_PATTERN: [string, string][] = [
+  ["quarter", "amber"], ["square", "gold"], ["tri", "cream"], ["half", "sand"],
+  ["half", "gold"], ["quarter", "amber"], ["square", "sand"], ["tri", "amber"],
+];
+
+function TileBlock({ className = "" }: { className?: string }) {
+  const size = 80;
+  return (
+    <svg
+      viewBox={`0 0 ${size * 4} ${size * 2}`}
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {TILE_PATTERN.map(([shape, color], i) => {
+        const x = (i % 4) * size;
+        const y = Math.floor(i / 4) * size;
+        const fill = TILE_COLORS[color as keyof typeof TILE_COLORS];
+        let d = "";
+        if (shape === "square") d = `M${x} ${y}h${size}v${size}h-${size}Z`;
+        if (shape === "quarter") d = `M${x} ${y}h${size}A${size} ${size} 0 0 1 ${x} ${y + size}Z`;
+        if (shape === "half") d = `M${x} ${y + size}A${size / 2} ${size / 2} 0 0 1 ${x + size} ${y + size}Z`;
+        if (shape === "tri") d = `M${x} ${y + size}L${x + size / 2} ${y}L${x + size} ${y + size}Z`;
+        return <path key={i} d={d} fill={fill} />;
+      })}
+    </svg>
+  );
+}
 
 const PARTNER_TIERS = [
   {
@@ -116,8 +183,10 @@ const SDG_LINKS = [
 ];
 
 function TgeiPage() {
+  useTgeiMotion();
   return (
     <main className={`min-h-screen ${C.cream} ${C.text} font-sans`}>
+      <style>{REVEAL_CSS}</style>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#FBF6EC] focus:px-4 focus:py-2"
@@ -186,11 +255,12 @@ function TgeiPage() {
 
         {/* Chain: the one dark band */}
         <section className={`${C.ink} ${C.onInk}`}>
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="relative overflow-hidden mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+            <TileBlock className="pointer-events-none absolute right-5 top-10 w-40 sm:right-8 sm:w-56" />
             <h2 className="font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
               When teachers grow, classrooms change.
             </h2>
-            <ol className="mt-12 grid gap-px bg-[#B8860B]/40 sm:grid-cols-2 lg:grid-cols-4">
+            <ol data-reveal className="mt-12 grid gap-px bg-[#B8860B]/40 sm:grid-cols-2 lg:grid-cols-4">
               {["Teachers grow", "Classrooms change", "Communities grow", "Nations flourish"].map(
                 (step, i) => (
                   <li key={step} className={`${C.ink} p-6`}>
@@ -217,7 +287,7 @@ function TgeiPage() {
           <h2 className="font-display mt-4 max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
             Teachers shape every classroom. Few are ever equipped, honoured or invested in.
           </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
+          <div data-reveal className="mt-12 grid gap-10 md:grid-cols-3">
             {[
               ["Leadership", "Teachers rarely receive structured leadership development, so their influence stays inside one classroom."],
               ["Recognition", "Long years of service go unspoken, and veteran teachers are seldom honoured in public."],
@@ -251,7 +321,7 @@ function TgeiPage() {
                 loading="lazy"
               />
             </div>
-            <div className="grid content-start gap-8 sm:grid-cols-2">
+            <div data-reveal className="grid content-start gap-8 sm:grid-cols-2">
               {PARTS.map((part) => (
                 <div key={part.title} className={`border-t-2 ${C.gold} pt-5`}>
                   <h3 className="font-display text-xl">{part.title}</h3>
@@ -264,7 +334,7 @@ function TgeiPage() {
 
         {/* Editions */}
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div data-reveal className="grid gap-12 lg:grid-cols-2">
             <div>
               <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${C.label}`}>
                 Edition One · September 2026
@@ -331,7 +401,7 @@ function TgeiPage() {
         <section className={`border-y ${C.gold} ${C.sand}`}>
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
             <h2 className="font-display text-3xl sm:text-4xl">How it connects to the Sustainable Development Goals</h2>
-            <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <dl data-reveal className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {SDG_LINKS.map((sdg) => (
                 <div key={sdg.goal} className={`border-t-2 ${C.gold} pt-5`}>
                   <dt className={`text-xs font-semibold uppercase tracking-[0.2em] ${C.label}`}>{sdg.goal}</dt>
@@ -351,7 +421,7 @@ function TgeiPage() {
           <h2 className="font-display mt-4 max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
             Four ways to partner, from one school to the full programme.
           </h2>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PARTNER_TIERS.map((tier, i) => (
               <article
                 key={tier.name}
