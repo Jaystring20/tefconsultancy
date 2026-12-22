@@ -91,6 +91,43 @@ export type Database = {
         }
         Relationships: []
       }
+      resource_results: {
+        Row: {
+          band: string
+          available: number
+          consent_at: string
+          created_at: string
+          email: string
+          id: string
+          lowest_group: string | null
+          points: number
+          tool: string
+        }
+        ComputedFields: never
+        Insert: {
+          band: string
+          available: number
+          consent_at?: string
+          created_at?: string
+          email: string
+          id?: string
+          lowest_group?: string | null
+          points: number
+          tool: string
+        }
+        Update: {
+          band?: string
+          available?: number
+          consent_at?: string
+          created_at?: string
+          email?: string
+          id?: string
+          lowest_group?: string | null
+          points?: number
+          tool?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           created_at: string

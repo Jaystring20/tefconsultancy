@@ -99,17 +99,17 @@ type FreeResource = {
   time: string;
   category: string;
   buttonLabel?: string;
-  href?: "/resources/workforce-check-in";
+  href?: "/resources/workforce-check-in-full";
 };
 
 const freeResources: FreeResource[] = [
   {
-    title: "Workforce Check-In",
+    title: "Workforce Check-In (full team check)",
     description: "A 15-minute, anonymous check-in on how work is really going for you and your people.",
     time: "15 minutes",
     category: "Leadership and Wellness",
     buttonLabel: "Start the check-in",
-    href: "/resources/workforce-check-in",
+    href: "/resources/workforce-check-in-full",
   },
   {
     title: "New leadership resource",
