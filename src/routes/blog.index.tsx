@@ -33,7 +33,7 @@ export const Route = createFileRoute("/blog/")({
         content:
           "Articles and essays on leadership, wellness, burnout prevention, organizational culture, and personal growth.",
       },
-      { property: "og:url", content: "https://tefconsultancy.lovable.app/blog" },
+      { property: "og:url", content: "https://tefconsultancy.vercel.app/blog" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/blog/")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://tefconsultancy.lovable.app/blog" },
+      { rel: "canonical", href: "https://tefconsultancy.vercel.app/blog" },
     ],
   }),
   errorComponent: ({ error }) => (

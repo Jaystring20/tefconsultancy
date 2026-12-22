@@ -21,7 +21,7 @@ export const Route = createFileRoute("/sponsor/")({
           "Give any amount by bank transfer, anonymously if you prefer, and follow your school's progress.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://tefconsultancy.lovable.app/sponsor" },
+      { property: "og:url", content: "https://tefconsultancy.vercel.app/sponsor" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Sponsor a School | The Grounded Educator Initiative" },
       {
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sponsor/")({
         content: "Give any amount by bank transfer and follow your school's progress.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://tefconsultancy.lovable.app/sponsor" }],
+    links: [{ rel: "canonical", href: "https://tefconsultancy.vercel.app/sponsor" }],
   }),
   component: SponsorPage,
 });

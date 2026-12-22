@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
         content:
           "Helping CEOs, founders and organizations build healthy leadership cultures, improve team performance, and lead without burnout.",
       },
-      { property: "og:url", content: "https://tefconsultancy.lovable.app/" },
+      { property: "og:url", content: "https://tefconsultancy.vercel.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "The Esther Festus Consultancy | Leadership & Wellness" },
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://tefconsultancy.lovable.app/" },
+      { rel: "canonical", href: "https://tefconsultancy.vercel.app/" },
     ],
     scripts: [
       {
@@ -61,8 +61,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "The Esther Festus Consultancy",
-          url: "https://tefconsultancy.lovable.app/",
-          logo: "https://tefconsultancy.lovable.app/favicon.ico",
+          url: "https://tefconsultancy.vercel.app/",
+          logo: "https://tefconsultancy.vercel.app/favicon.ico",
           description:
             "Leadership and wellness consulting for CEOs, founders and organizations.",
           founder: { "@type": "Person", name: "Esther Festus" },
@@ -78,7 +78,7 @@ export const Route = createFileRoute("/")({
           provider: {
             "@type": "Organization",
             name: "The Esther Festus Consultancy",
-            url: "https://tefconsultancy.lovable.app/",
+            url: "https://tefconsultancy.vercel.app/",
           },
           areaServed: "Global",
           description:

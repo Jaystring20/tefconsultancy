@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whole-leadership-hub.lovable.app/sitemap.xml
+Sitemap: https://tefconsultancy.vercel.app/sitemap.xml

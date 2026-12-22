@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { listBlogSlugs, CATEGORIES } from "@/lib/blog.functions";
 
-const BASE_URL = "https://tefconsultancy.lovable.app";
+const BASE_URL = "https://tefconsultancy.vercel.app";
 
 interface SitemapEntry {
   path: string;
