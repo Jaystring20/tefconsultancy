@@ -21,11 +21,11 @@ export const Route = createFileRoute("/blog/$slug")({
     const url = `https://tefconsultancy.lovable.app/blog/${params.slug}`;
     if (!post) {
       return {
-        meta: [{ title: "Article — The Esther Festus Consultancy" }],
+        meta: [{ title: "Article | The Esther Festus Consultancy" }],
         links: [{ rel: "canonical", href: url }],
       };
     }
-    const fullTitle = `${post.title} — Esther Festus`;
+    const fullTitle = `${post.title} | Esther Festus`;
     return {
       meta: [
         { title: fullTitle },

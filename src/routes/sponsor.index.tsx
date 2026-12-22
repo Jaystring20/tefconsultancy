@@ -8,13 +8,13 @@ import { trackEvent } from "@/lib/analytics";
 export const Route = createFileRoute("/sponsor/")({
   head: () => ({
     meta: [
-      { title: "Sponsor a School — The Grounded Educator Initiative" },
+      { title: "Sponsor a School | The Grounded Educator Initiative" },
       {
         name: "description",
         content:
           "Sponsor a school edition of The Grounded Educator Initiative. Give any amount by bank transfer, anonymously if you prefer, and follow your school's progress.",
       },
-      { property: "og:title", content: "Sponsor a School — The Grounded Educator Initiative" },
+      { property: "og:title", content: "Sponsor a School | The Grounded Educator Initiative" },
       {
         property: "og:description",
         content:
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/sponsor/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://tefconsultancy.lovable.app/sponsor" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sponsor a School — The Grounded Educator Initiative" },
+      { name: "twitter:title", content: "Sponsor a School | The Grounded Educator Initiative" },
       {
         name: "twitter:description",
         content: "Give any amount by bank transfer and follow your school's progress.",
@@ -90,7 +90,7 @@ function SponsorPage() {
           Sponsor a school.
         </h1>
         <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-          The initiative runs school by school — leadership skills, wellness
+          The initiative runs school by school, with leadership skills and wellness
           support and gifts for the teachers of one school at a time. Give any
           amount you wish by bank transfer. You will receive a private link to
           follow your school's status, and you may give anonymously.
@@ -168,7 +168,7 @@ function SponsorPage() {
               className="mt-1 h-4 w-4 accent-[var(--gold)]"
             />
             <span className="text-sm text-muted-foreground leading-relaxed">
-              Give anonymously — your name and organisation will never be shown
+              Give anonymously. Your name and organisation will never be shown
               publicly or in any report. We only use your email to match your
               transfer and send your private link.
             </span>

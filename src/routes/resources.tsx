@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
-      { title: "Free Resources — The Esther Festus Consultancy" },
+      { title: "Free Resources | The Esther Festus Consultancy" },
       {
         name: "description",
         content:
           "Free tools from The Esther Festus for leaders, teams and families. Practical resources, ready in minutes.",
       },
-      { property: "og:title", content: "Free Resources — The Esther Festus Consultancy" },
+      { property: "og:title", content: "Free Resources | The Esther Festus Consultancy" },
       {
         property: "og:description",
         content:
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/resources")({
       { property: "og:url", content: "https://tefconsultancy.lovable.app/resources" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Free Resources — The Esther Festus Consultancy" },
+      { name: "twitter:title", content: "Free Resources | The Esther Festus Consultancy" },
       {
         name: "twitter:description",
         content:
@@ -49,7 +49,7 @@ const resources: Resource[] = [
     title: "Leadership Workbook",
     type: "Workbook",
     description:
-      "A practical, guided companion for leaders who want to reset, reflect, and build healthier rhythms — without the burnout. Designed to be used in 20 minutes a day.",
+      "A practical, guided companion for leaders who want to reset, reflect, and build healthier rhythms, without the burnout. Designed to be used in 20 minutes a day.",
     href: "https://selar.com/5819d69352",
     badge: "Most Loved",
     highlights: [

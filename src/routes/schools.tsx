@@ -7,13 +7,13 @@ import { listSchools } from "@/lib/schools.functions";
 export const Route = createFileRoute("/schools")({
   head: () => ({
     meta: [
-      { title: "School Dashboard — The Grounded Educator Initiative" },
+      { title: "School Dashboard | The Grounded Educator Initiative" },
       {
         name: "description",
         content:
           "Track every school in The Grounded Educator Initiative: sponsors, funds confirmed, and edition status.",
       },
-      { property: "og:title", content: "School Dashboard — The Grounded Educator Initiative" },
+      { property: "og:title", content: "School Dashboard | The Grounded Educator Initiative" },
       {
         property: "og:description",
         content:

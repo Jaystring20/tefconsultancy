@@ -6,13 +6,13 @@ import type { Session } from "@supabase/supabase-js";
 export const Route = createFileRoute("/analytics")({
   head: () => ({
     meta: [
-      { title: "Analytics — The Esther Festus Consultancy" },
+      { title: "Analytics | The Esther Festus Consultancy" },
       {
         name: "description",
         content:
           "Private analytics dashboard for tracking form events and conversions on The Esther Festus Consultancy website.",
       },
-      { property: "og:title", content: "Analytics — The Esther Festus Consultancy" },
+      { property: "og:title", content: "Analytics | The Esther Festus Consultancy" },
       {
         property: "og:description",
         content:
@@ -108,7 +108,7 @@ function AnalyticsPage() {
   const guideToConsult = [...sessionsWithGuide].filter((s) => uniqueSessions["consultation_click"]?.has(s)).length;
   const guideToWorkshop = [...sessionsWithGuide].filter((s) => uniqueSessions["workshop_click"]?.has(s)).length;
 
-  const pct = (n: number, d: number) => (d > 0 ? `${((n / d) * 100).toFixed(1)}%` : "—");
+  const pct = (n: number, d: number) => (d > 0 ? `${((n / d) * 100).toFixed(1)}%` : "n/a");
 
   return (
     <main className="min-h-screen bg-background py-16 px-6">
@@ -243,7 +243,7 @@ function Sponsorships() {
                 <tr key={r.id} className="border-b border-border align-top">
                   <td className="py-3 tabular-nums">{r.reference}</td>
                   <td className="py-3">
-                    <div>{r.is_anonymous ? "Anonymous" : r.name || "—"}</div>
+                    <div>{r.is_anonymous ? "Anonymous" : r.name || "Not given"}</div>
                     <div className="text-xs text-muted-foreground">{r.email}</div>
                     {r.organisation && (
                       <div className="text-xs text-muted-foreground">{r.organisation}</div>
