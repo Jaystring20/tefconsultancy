@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { BookOpen, Briefcase, CalendarCheck, ChevronDown, HeartHandshake, House, Menu, X } from "lucide-react";
 
 type Item = { label: string; to: string };
 type Group = { label: string; items: Item[] };
@@ -215,5 +215,56 @@ export function SiteNav({
       </nav>
       <MobileMenu bookHref={bookHref} bookLabel={bookLabel} onBookClick={onBookClick} />
     </div>
+  );
+}
+
+// Phone tab bar: five key destinations, fixed to the bottom like an installed app.
+// Hidden from md up, where the header dropdowns take over.
+const TABS = [
+  { label: "Home", to: "/", icon: House, match: (p: string) => p === "/" },
+  { label: "Services", to: "/#services", icon: Briefcase, match: () => false },
+  { label: "Initiative", to: "/tgei", icon: HeartHandshake, match: (p: string) => p.startsWith("/tgei") },
+  { label: "Resources", to: "/resources", icon: BookOpen, match: (p: string) => p.startsWith("/resources") || p.startsWith("/blog") },
+  { label: "Book", to: "/#contact", icon: CalendarCheck, match: () => false },
+] as const;
+
+export function MobileTabBar({ onBookClick }: { onBookClick?: () => void }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <nav
+      aria-label="Quick navigation"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-current/15 bg-[var(--nav-panel,#FBF8F1)] pb-[env(safe-area-inset-bottom)] md:hidden"
+      style={{ color: "var(--nav-ink, #0B2F31)" }}
+    >
+      <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+        {TABS.map((tab) => {
+          const active = tab.match(pathname);
+          const Icon = tab.icon;
+          const isBook = tab.label === "Book";
+          const inner = (
+            <span className="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+              {tab.label}
+            </span>
+          );
+          const cls = `block h-full min-h-[44px] ${active ? "font-semibold underline underline-offset-4" : ""} ${
+            isBook ? "bg-[var(--nav-accent,#D4A437)] text-[var(--nav-accent-ink,#0B2F31)]" : ""
+          }`;
+          return (
+            <li key={tab.label}>
+              {tab.to.startsWith("/#") ? (
+                <a href={tab.to} className={cls} aria-current={active ? "page" : undefined} onClick={isBook ? onBookClick : undefined}>
+                  {inner}
+                </a>
+              ) : (
+                <Link to={tab.to as "/"} className={cls} aria-current={active ? "page" : undefined}>
+                  {inner}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
