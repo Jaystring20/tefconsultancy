@@ -23,7 +23,7 @@ export const Route = createFileRoute("/partnership")({
       {
         name: "description",
         content:
-          "Partner with The Grounded Educator Initiative to equip, honour and support public school teachers across Oyo State — financially, in products, or in kind.",
+          "Partner with The Grounded Educator Initiative to equip, honour and support public school teachers across Oyo State, financially, in products, or in kind.",
       },
       {
         property: "og:title",
@@ -52,7 +52,7 @@ const PARTNERSHIP_WAYS = [
   {
     icon: Sparkles,
     title: "Products & gifts in kind",
-    body: "Brands and businesses can provide souvenirs, teaching materials, wellness products or refreshments — items that make every educator feel genuinely honoured.",
+    body: "Brands and businesses can provide souvenirs, teaching materials, wellness products or refreshments, items that make every educator feel genuinely honoured.",
     cta: { label: "Offer gifts in kind", whatsapp: true },
   },
   {
@@ -64,7 +64,7 @@ const PARTNERSHIP_WAYS = [
   {
     icon: GraduationCap,
     title: "Skills & services",
-    body: "Health professionals, trainers and creatives can volunteer their expertise — medical checks, workshops, media coverage and more.",
+    body: "Health professionals, trainers and creatives can volunteer their expertise, such as medical checks, workshops, media coverage and more.",
     cta: { label: "Volunteer with us", to: "/#grounded-educator" },
   },
 ];
@@ -75,7 +75,7 @@ const WHY_PARTNER = [
     body: "One teacher shapes hundreds of students over a career. When you honour and equip a teacher, your impact multiplies through every child they will ever teach.",
   },
   {
-    title: "It is school by school — and visible",
+    title: "It is school by school, and visible",
     body: "We work one school at a time, so you see exactly where your contribution goes. Sponsors receive a private link to track their school's status.",
   },
   {
@@ -112,7 +112,7 @@ function PartnershipPage() {
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-2xl">
               The Grounded Educator Initiative celebrates, equips and supports
-              public school teachers — school by school, across Oyo State.
+              public school teachers, school by school, across Oyo State.
               Whether you are an individual with a heart to give or an
               organization looking for meaningful impact, there is a place for
               you in this story.
@@ -243,8 +243,7 @@ function PartnershipPage() {
             <p className="mt-6 text-muted-foreground leading-relaxed">
               Financial sponsorships are made by direct bank transfer to{" "}
               {BANK_DETAILS.accountName} ({BANK_DETAILS.bankName}), and every
-              sponsor receives a private link to follow their school's status —
-              no account needed. You can also give anonymously.
+              sponsor receives a private link to follow their school's status. No account is needed. You can also give anonymously.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link

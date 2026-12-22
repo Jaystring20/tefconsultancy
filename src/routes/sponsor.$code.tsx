@@ -7,13 +7,13 @@ import { BANK_DETAILS } from "@/lib/bank-details";
 export const Route = createFileRoute("/sponsor/$code")({
   head: () => ({
     meta: [
-      { title: "Your sponsorship — The Grounded Educator Initiative" },
+      { title: "Your sponsorship | The Grounded Educator Initiative" },
       {
         name: "description",
         content:
           "Private sponsorship page with bank transfer details and the current status of your sponsored school.",
       },
-      { property: "og:title", content: "Your sponsorship — The Grounded Educator Initiative" },
+      { property: "og:title", content: "Your sponsorship | The Grounded Educator Initiative" },
       {
         property: "og:description",
         content: "Bank transfer details and the current status of your sponsored school.",
@@ -157,7 +157,7 @@ function SponsorStatusPage() {
         </section>
 
         <p className="mt-8 text-sm text-muted-foreground">
-          Save this page — it is your private link. Questions? Email{" "}
+          Save this page. It is your private link. Questions? Email{" "}
           <a className="text-gold" href={`mailto:${BANK_DETAILS.email}`}>
             {BANK_DETAILS.email}
           </a>

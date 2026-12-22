@@ -5,13 +5,13 @@ import logoImg from "@/assets/logo.png";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Notice — The Esther Festus Consultancy" },
+      { title: "Privacy Notice | The Esther Festus Consultancy" },
       {
         name: "description",
         content:
           "A plain-language explanation of how The Esther Festus Consultancy handles Workforce Check-In answers, team results, contact details, and site analytics.",
       },
-      { property: "og:title", content: "Privacy Notice — The Esther Festus Consultancy" },
+      { property: "og:title", content: "Privacy Notice | The Esther Festus Consultancy" },
       {
         property: "og:description",
         content: "How we handle anonymous check-in answers, team summaries, contact details, and site analytics.",

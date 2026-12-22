@@ -47,13 +47,13 @@ export const Route = createFileRoute("/resources/workforce-check-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Workforce Check-In — The Esther Festus Consultancy" },
+      { title: "Workforce Check-In | The Esther Festus Consultancy" },
       {
         name: "description",
         content:
           "Take a free, anonymous 15-minute check-in on clarity, capacity, wellbeing, belonging, leadership, and growth at work.",
       },
-      { property: "og:title", content: "Workforce Check-In — The Esther Festus Consultancy" },
+      { property: "og:title", content: "Workforce Check-In | The Esther Festus Consultancy" },
       {
         property: "og:description",
         content: "A free, anonymous check-in to help people and teams understand how work is really going.",
@@ -552,7 +552,7 @@ function ScoreCard({ section, tip }: { section: SectionScore; tip?: string }) {
     <article className="border border-border bg-card p-5 sm:p-6">
       <h3 className="font-display text-xl leading-snug">{section.title}</h3>
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="font-display text-3xl">{section.score === null ? "—" : section.score.toFixed(1)}<span className="ml-1 text-sm text-muted-foreground">/ 5</span></p>
+        <p className="font-display text-3xl">{section.score === null ? "n/a" : section.score.toFixed(1)}<span className="ml-1 text-sm text-muted-foreground">/ 5</span></p>
         <span className={`rounded-sm border px-2.5 py-1.5 text-xs font-medium ${scoreClasses[section.band]}`}>{scoreLabels[section.band]}</span>
       </div>
       {tip && <p className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Try this:</span> {tip}</p>}
@@ -577,6 +577,19 @@ function LeaderResults({ token }: { token: string }) {
   const [summary, setSummary] = useState<WorkforceTeamSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+
+  // Keep the secret out of the address bar and browser history once it has been read.
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("leader")) {
+        url.searchParams.delete("leader");
+        window.history.replaceState(window.history.state, "", url.toString());
+      }
+    } catch {
+      // Stripping the URL is best-effort; the token stays in memory either way.
+    }
+  }, []);
   const refresh = useCallback(async () => {
     setLoading(true);
     setLoadError(false);

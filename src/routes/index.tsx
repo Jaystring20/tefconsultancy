@@ -27,13 +27,13 @@ import logoImg from "@/assets/logo.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Esther Festus Consultancy — Leadership & Wellness" },
+      { title: "The Esther Festus Consultancy | Leadership & Wellness" },
       {
         name: "description",
         content:
           "Helping CEOs, founders and organizations build healthy leadership cultures, improve team performance, and lead without burnout.",
       },
-      { property: "og:title", content: "The Esther Festus Consultancy — Leadership & Wellness" },
+      { property: "og:title", content: "The Esther Festus Consultancy | Leadership & Wellness" },
       {
         property: "og:description",
         content:
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://tefconsultancy.lovable.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "The Esther Festus Consultancy — Leadership & Wellness" },
+      { name: "twitter:title", content: "The Esther Festus Consultancy | Leadership & Wellness" },
       {
         name: "twitter:description",
         content:
@@ -111,7 +111,7 @@ function Nav() {
             height={36}
             className="h-9 w-9 object-contain"
           />
-          <span className="font-display text-lg tracking-tight">&nbsp;The Esther Festus</span>
+          <span className="font-display text-base sm:text-lg tracking-tight whitespace-nowrap">&nbsp;The Esther Festus</span>
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-muted-foreground border-l border-border pl-2 ml-1">
             Consultancy
           </span>
@@ -127,9 +127,9 @@ function Nav() {
         <a
           href="#contact"
           onClick={() => trackEvent("consultation_click", { source: "nav" })}
-          className="inline-flex items-center gap-2 text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
+          className="inline-flex items-center gap-2 whitespace-nowrap text-sm bg-primary text-primary-foreground px-4 py-2 rounded-sm hover:opacity-90 transition"
         >
-          Book Consultation <ArrowRight className="h-3.5 w-3.5" />
+          Book<span className="hidden sm:inline">&nbsp;Consultation</span> <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </div>
       <nav aria-label="Mobile navigation" className="flex justify-end border-t border-border/40 px-6 py-2 text-sm md:hidden">
@@ -234,7 +234,7 @@ function Hero() {
               Leadership · Wellness · Impact
             </span>
           </div>
-          <h1 className="font-display text-[2.5rem] sm:text-5xl lg:text-[4.25rem] leading-[1.05] text-foreground">
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[4.25rem] leading-[1.08] text-foreground">
             Great leadership is not built on pressure.
             <span className="block italic text-foreground/80">
               It is built on clarity, wellness, and structure.
@@ -279,7 +279,7 @@ function Problem() {
     <section id="problem" className="py-28 lg:py-36">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
-          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">01 — The Reality</span>
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">The Reality</span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Most leadership problems are not skill problems.
           </h2>
@@ -318,7 +318,7 @@ function Solution() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-3xl">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
-            02 — The Approach
+            The Approach
           </span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             A healthier way to lead and grow organizations.
@@ -385,7 +385,7 @@ function Services() {
         <div className="flex items-end justify-between flex-wrap gap-6 mb-16">
           <div className="max-w-2xl">
             <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-              03 — Services
+              Services
             </span>
             <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
               Engagements built around the leader and the system around them.
@@ -455,7 +455,7 @@ function About() {
         </div>
         <div className="lg:col-span-7">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-            04 — About
+            About
           </span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Leadership begins with the leader.
@@ -528,7 +528,7 @@ function Testimonials() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl mb-16">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-            05 — Impact
+            Impact
           </span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Outcomes leaders confidently describe.
@@ -578,7 +578,7 @@ function CTASection() {
     <section className="py-28 lg:py-36 bg-primary text-primary-foreground">
       <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
         <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
-          06 — Next Step
+          Next Step
         </span>
         <h2 className="font-display text-4xl lg:text-6xl mt-6 leading-[1.05]">
           If leadership is heavy, it may be time for a different approach.
@@ -618,7 +618,7 @@ function Contact() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
         <div className="lg:col-span-5">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-            07 — Contact
+            Contact
           </span>
           <h2 className="font-display text-4xl lg:text-5xl mt-6 leading-[1.1]">
             Begin a quiet conversation.
@@ -683,7 +683,7 @@ function Contact() {
             type="submit"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-sm text-sm tracking-wide hover:opacity-90 transition"
           >
-            {sent ? "Thank you — we’ll be in touch" : "Send & Request Booking"}
+            {sent ? "Thank you. We’ll be in touch" : "Send & Request Booking"}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
@@ -793,7 +793,7 @@ function LeadMagnet() {
               <div className="py-6">
                 <h3 className="font-display text-2xl mb-3">Your guide is ready.</h3>
                 <p className="text-muted-foreground mb-8">
-                  We have also sent a copy to {email}. Read it slowly — it is meant to
+                  We have also sent a copy to {email}. Read it slowly. It is meant to
                   be returned to.
                 </p>
                 <a
@@ -940,7 +940,7 @@ function GroundedEducator() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
         <div className="lg:col-span-7 order-2 lg:order-1">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-            06 — Social Impact
+            Social Impact
           </span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             The Grounded Educator Initiative.
@@ -986,6 +986,12 @@ function GroundedEducator() {
                 </div>
               ))}
             </div>
+            <Link
+              to="/tgei"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-gold transition"
+            >
+              Explore the Grounded Educator Initiative <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
           <div className="mt-10 grid sm:grid-cols-3 gap-8">
             {pillars.map((p) => (
@@ -1011,7 +1017,7 @@ function GroundedEducator() {
             />
             <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background/80 to-transparent">
               <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-                3–4 editions a year · Oyo State
+                3 to 4 editions a year · Oyo State
               </p>
             </div>
           </div>
@@ -1027,7 +1033,7 @@ function SupportInitiative() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-3xl">
           <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-            07 — Get Involved
+            Get Involved
           </span>
           <h2 className="font-display lg:text-5xl mt-6 leading-[1.1] text-3xl">
             Stand with the teachers.

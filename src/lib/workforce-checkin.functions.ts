@@ -43,6 +43,21 @@ async function hashToken(token: string) {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// Abuse limits are counted from rows already stored, so no extra table or IP logging is needed.
+// Counts are read before each insert, so two requests landing at the same moment can overshoot slightly.
+const WINDOW_MS = 60 * 60 * 1000;
+const LIMITS = {
+  teamResponsesPerHour: 200, // per team link
+  anonymousResponsesPerHour: 100, // responses without a team link, all visitors combined
+  teamsCreatedPerHour: 10, // new team links, all visitors combined
+};
+
+function windowStart() {
+  return new Date(Date.now() - WINDOW_MS).toISOString();
+}
+
+const LIMITED_MESSAGE = "Too many requests right now. Please try again in a little while.";
+
 function readStoredAnswers(value: Json): CheckinAnswer[] {
   if (!Array.isArray(value)) return Array.from({ length: 33 }, () => null);
   return Array.from({ length: 33 }, (_, index) => {
@@ -79,6 +94,29 @@ export const submitWorkforceCheckin = createServerFn({ method: "POST" })
       groupId = group.id;
     }
 
+    const since = windowStart();
+    const recentCount = groupId
+      ? supabaseAdmin
+          .from("workforce_checkin_responses")
+          .select("id", { count: "exact", head: true })
+          .eq("group_id", groupId)
+          .gte("created_at", since)
+      : supabaseAdmin
+          .from("workforce_checkin_responses")
+          .select("id", { count: "exact", head: true })
+          .is("group_id", null)
+          .gte("created_at", since);
+    const { count, error: countError } = await recentCount;
+    // Fail closed: if the count cannot be read, do not accept the write.
+    if (countError) {
+      console.error("Workforce check-in rate-limit count could not be read.");
+      return { success: false as const, error: LIMITED_MESSAGE };
+    }
+    const limit = groupId ? LIMITS.teamResponsesPerHour : LIMITS.anonymousResponsesPerHour;
+    if ((count ?? 0) >= limit) {
+      return { success: false as const, error: LIMITED_MESSAGE };
+    }
+
     const { error } = await supabaseAdmin.from("workforce_checkin_responses").insert({
       group_id: groupId,
       answers: data.answers as NonNullable<Json>,
@@ -97,6 +135,20 @@ export const createWorkforceTeam = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => createGroupSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { count, error: countError } = await supabaseAdmin
+      .from("workforce_checkin_groups")
+      .select("id", { count: "exact", head: true })
+      .gte("created_at", windowStart());
+    // Fail closed: if the count cannot be read, do not create the team.
+    if (countError) {
+      console.error("Workforce team rate-limit count could not be read.");
+      return { success: false as const, participantToken: null, leaderToken: null, error: LIMITED_MESSAGE };
+    }
+    if ((count ?? 0) >= LIMITS.teamsCreatedPerHour) {
+      return { success: false as const, participantToken: null, leaderToken: null, error: LIMITED_MESSAGE };
+    }
+
     const participantToken = createToken();
     const leaderToken = createToken();
 
@@ -130,7 +182,8 @@ export type WorkforceTeamSummary = {
   };
 };
 
-export const getWorkforceTeamSummary = createServerFn({ method: "GET" })
+// POST keeps the leader token out of the request URL (GET puts inputs in the query string).
+export const getWorkforceTeamSummary = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leaderTokenSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -174,6 +227,12 @@ export const getWorkforceTeamSummary = createServerFn({ method: "GET" })
 
     if (responseError || !rows) {
       console.error("Workforce team summary could not be read.");
+      return null;
+    }
+
+    // Never show a summary built from part of the responses: the read is capped, so refuse rather than mislead.
+    if (rows.length < responseCount) {
+      console.error("Workforce team summary is too large to read in one request.");
       return null;
     }
 

@@ -22,9 +22,9 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) {
       return {
         meta: [
-          { title: "Unavailable Article — The Esther Festus Consultancy" },
+          { title: "Unavailable Article | The Esther Festus Consultancy" },
           { name: "description", content: "This article is currently unavailable in The Esther Festus Consultancy Journal." },
-          { property: "og:title", content: "Unavailable Article — The Esther Festus Consultancy" },
+          { property: "og:title", content: "Unavailable Article | The Esther Festus Consultancy" },
           { property: "og:description", content: "This article is currently unavailable in the Journal." },
           { property: "og:type", content: "article" },
           { name: "twitter:card", content: "summary" },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/blog/$slug")({
         links: [{ rel: "canonical", href: url }],
       };
     }
-    const fullTitle = `${post.title} — Esther Festus`;
+    const fullTitle = `${post.title} | Esther Festus`;
     return {
       meta: [
         { title: fullTitle },

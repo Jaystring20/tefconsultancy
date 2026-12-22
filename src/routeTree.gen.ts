@@ -15,6 +15,7 @@ import { Route as PartnershipRouteImport } from './routes/partnership'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SchoolsRouteImport } from './routes/schools'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TgeiRouteImport } from './routes/tgei'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -52,6 +53,11 @@ const SchoolsRoute = SchoolsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TgeiRoute = TgeiRouteImport.update({
+  id: '/tgei',
+  path: '/tgei',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/schools': typeof SchoolsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tgei': typeof TgeiRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/resources/workforce-check-in': typeof ResourcesWorkforceCheckInRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/schools'
     | '/sitemap.xml'
+    | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
     | '/resources/workforce-check-in'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/schools'
     | '/sitemap.xml'
+    | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
     | '/resources/workforce-check-in'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/schools'
     | '/sitemap.xml'
+    | '/tgei'
     | '/api/leads'
     | '/blog/$slug'
     | '/resources/workforce-check-in'
@@ -203,6 +215,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SchoolsRoute: typeof SchoolsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TgeiRoute: typeof TgeiRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ResourcesWorkforceCheckInRoute: typeof ResourcesWorkforceCheckInRoute
@@ -255,6 +268,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tgei': {
+      id: '/tgei'
+      path: '/tgei'
+      fullPath: '/tgei'
+      preLoaderRoute: typeof TgeiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/leads': {
@@ -323,6 +343,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SchoolsRoute: SchoolsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TgeiRoute: TgeiRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   BlogSlugRoute: BlogSlugRoute,
   ResourcesWorkforceCheckInRoute: ResourcesWorkforceCheckInRoute,

@@ -37,14 +37,14 @@ export const Route = createFileRoute("/blog/category/$category")({
     const url = `https://tefconsultancy.lovable.app/blog/category/${params.category}`;
     return {
       meta: [
-        { title: `${meta.label} — The Esther Festus Consultancy Journal` },
+        { title: `${meta.label} | The Esther Festus Consultancy Journal` },
         { name: "description", content: meta.description },
-        { property: "og:title", content: `${meta.label} — Articles by Esther Festus` },
+        { property: "og:title", content: `${meta.label} | Articles by Esther Festus` },
         { property: "og:description", content: meta.description },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
-        { name: "twitter:title", content: `${meta.label} — Articles by Esther Festus` },
+        { name: "twitter:title", content: `${meta.label} | Articles by Esther Festus` },
         { name: "twitter:description", content: meta.description },
       ],
       links: [{ rel: "canonical", href: url }],

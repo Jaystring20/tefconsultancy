@@ -18,15 +18,15 @@ export const Route = createFileRoute("/blog/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(blogIndexQuery),
   head: () => ({
     meta: [
-      { title: "Leadership & Wellness Blog — The Esther Festus Consultancy" },
+      { title: "Leadership & Wellness Blog | The Esther Festus Consultancy" },
       {
         name: "description",
         content:
-          "Articles and essays on leadership, wellness, burnout prevention, organizational culture, and personal growth — by Esther Festus.",
+          "Articles and essays on leadership, wellness, burnout prevention, organizational culture, and personal growth , written by Esther Festus.",
       },
       {
         property: "og:title",
-        content: "Leadership & Wellness Blog — The Esther Festus Consultancy",
+        content: "Leadership & Wellness Blog | The Esther Festus Consultancy",
       },
       {
         property: "og:description",
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/blog/")({
       { name: "twitter:card", content: "summary" },
       {
         name: "twitter:title",
-        content: "Leadership & Wellness Blog — The Esther Festus Consultancy",
+        content: "Leadership & Wellness Blog | The Esther Festus Consultancy",
       },
     ],
     links: [
