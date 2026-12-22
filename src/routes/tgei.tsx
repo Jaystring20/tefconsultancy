@@ -38,9 +38,9 @@ export const Route = createFileRoute("/tgei")({
 // Palette, from the updated brochure. Teal is the main colour. Navy is an accent only.
 // Gold stays distinct and is used for numbers, frames and buttons.
 const PALETTE = {
-  "--teal": "#0F6E6E",
-  "--teal-deep": "#0A4D4F",
-  "--teal-ink": "#0B2F31",
+  "--teal": "#0E1B36",
+  "--teal-deep": "#16294F",
+  "--teal-ink": "#0E1B36",
   "--cream": "#FBF8F1",
   "--sand": "#EFE4CE",
   "--gold": "#D4A437",
@@ -293,9 +293,16 @@ function TgeiPage() {
               </div>
             ))}
           </div>
-          <blockquote className="mt-16 max-w-3xl border-l-[6px] border-[var(--gold)] pl-8 text-2xl font-semibold leading-snug text-[var(--teal)] sm:text-3xl" style={{ fontFamily: DISPLAY }}>
-            Burnout is not weakness. It is what happens when people give for years and nobody gives back.
-          </blockquote>
+          <figure className="mt-16 max-w-4xl bg-[var(--teal)] p-10 text-[var(--cream)] sm:p-14">
+            <span aria-hidden="true" className="block text-7xl font-bold leading-none text-[var(--gold)]" style={{ fontFamily: DISPLAY }}>&ldquo;</span>
+            <blockquote className="mt-2 text-2xl font-semibold leading-snug sm:text-3xl" style={{ fontFamily: DISPLAY }}>
+              Burnout is not weakness. It is what happens when people give for years and nobody gives back.
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4 text-sm text-[#D7DCE8]">
+              <span aria-hidden="true" className="h-px w-12 bg-[var(--gold)]" />
+              From the Initiative&rsquo;s concept note
+            </figcaption>
+          </figure>
         </section>
 
         {/* Programme */}
